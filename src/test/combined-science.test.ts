@@ -6,9 +6,9 @@ describe("Cambridge IGCSE Combined Science (0653) Core & Extended", () => {
     ["Core", COMBINED_SCIENCE_CORE, "combined-science-core"],
     ["Extended", COMBINED_SCIENCE_EXTENDED, "combined-science"],
   ] as const) {
-    it(`${tierLabel} tier should have correct metadata and 6 sequential chapters`, () => {
+    it(`${tierLabel} tier should have correct metadata and 33 sequential chapters`, () => {
       expect(subj.id).toBe(expectedId);
-      expect(subj.chapters.length).toBe(6);
+      expect(subj.chapters.length).toBe(33);
       subj.chapters.forEach((ch, idx) => {
         expect(ch.number).toBe(idx + 1);
         expect(ch.title.length).toBeGreaterThan(5);

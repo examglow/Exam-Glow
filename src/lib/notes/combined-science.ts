@@ -1,624 +1,543 @@
 import type { SubjectNotes, Chapter } from "./types";
 
 /**
- * Cambridge IGCSE Combined Science (0653) 2028–2029 Syllabus Notes
- * Core (Papers 1, 3) and Extended (Papers 2, 4) tiers covering Biology (B1–B16), Chemistry (C1–C12), and Physics (P1–P5).
+ * Cambridge IGCSE Combined Science (0653) Syllabus Notes
+ * Exact 1-chapter-per-topic structure (33 chapters each) for Core and Extended tiers.
  * Strictly text-only with zero figures.
  */
 
 const CORE_CHAPTERS: Chapter[] = [
   {
     number: 1,
-    title: "Biology B1–B8: Cells, Nutrition & Transport (Core)",
-    section: "Biology — Core",
-    topic: "MRS GREN, Cells, Diffusion/Osmosis, Biomolecules, Enzymes, Photosynthesis & Digestion",
-    intro:
-      "Core Biology B1–B8 covers the building blocks of life: characteristics of living organisms, plant/animal cell structure, diffusion and osmosis, food tests, enzyme temperature/pH curves, leaf photosynthesis, human balanced diet, and plant/root water uptake.",
-    subheadings: [
-      {
-        title: "Cells, Movement, Biomolecules & Enzymes (B1–B5)",
-        body: "Cell membranes regulate transport, while protein enzymes catalyze metabolic reactions.",
-        groups: [
-          {
-            subTitle: "Core Cell Biology",
-            bullets: [
-              "**MRS GREN & Cells**: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition; Animal (nucleus, cytoplasm, membrane, mitochondria, ribosomes) + Plant (+ cell wall, chloroplasts, large vacuole); Magnification $= \frac{\text{image}}{\text{actual}}$.",
-              "**Diffusion & Osmosis**: Diffusion (net movement down concentration gradient); **Osmosis** (water molecules across a partially permeable membrane from high to low water potential).",
-              "**Biomolecules & Enzymes**: Starch (**iodine** -> blue-black), Reducing sugar (**Benedict's** + heat -> brick-red), Protein (**biuret** -> purple), Fat (**ethanol emulsion** -> cloudy white); **Enzymes** are biological catalysts (optimum temp/pH; **denatured** by high heat/extreme pH).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Never say enzymes are 'killed' at high temperatures—enzymes are proteins, not living cells, so they are **denatured** (active site changes shape).",
-          "Convert $\text{mm}$ to $\mu\text{m}$ ($\times 1000$) before computing magnification.",
-        ],
-        commonMistakes: [
-          "Forgetting heat is required for Benedict's test.",
-          "Saying osmosis moves *solute* molecules instead of **water molecules**.",
-        ],
-        recap: [
-          "Cell organelles, osmosis, food tests, and enzyme active-site denaturation anchor B1–B5 Core.",
-        ],
-      },
-      {
-        title: "Plant & Human Nutrition and Transport (B6–B8)",
-        body: "Photosynthesis supplies carbohydrates for plants, while human digestion breaks polymers into absorbable monomers.",
-        groups: [
-          {
-            subTitle: "Core Nutrition & Plant Transport",
-            bullets: [
-              "**Photosynthesis**: $6\text{CO}_2 + 6\text{H}_2\text{O} \to \text{C}_6\text{H}_{12}\text{O}_6 + 6\text{O}_2$; **xylem** carries water/minerals up (transpiration), **phloem** transports sucrose/amino acids.",
-              "**Human Diet & Digestion**: Balanced diet (carbs, fats, proteins, vitamins C/D, Fe/Ca, fibre, water); **amylase** (starch -> maltose/glucose), **protease** (protein -> amino acids), **lipase** (fats -> fatty acids + glycerol); **bile** emulsifies fats & neutralizes stomach acid.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Clarify that **bile** is NOT an enzyme—it mechanically **emulsifies** fats into tiny droplets to increase surface area for lipase.",
-          "Link root hair cells' large surface area directly to faster water absorption by osmosis.",
-        ],
-        commonMistakes: [
-          "Saying bile digests fat chemically.",
-          "Confusing xylem (water up) with phloem (sugars).",
-        ],
-        recap: [
-          "Photosynthesis, xylem/phloem transport, and mechanical/chemical digestion cover B6–B8 Core.",
-        ],
-      },
-    ],
+    title: 'B1 Characteristics of living organisms',
+    section: 'Biology — Section B1',
+    topic: 'B1.1 Characteristics of living organisms',
+    intro: 'Living organisms share seven defining life processes summarized by **MRS GREN**.',
+    subheadings: [{'title': 'B1.1 Characteristics of Living Organisms (MRS GREN)', 'body': 'Every living cell and organism carries out movement, respiration, sensitivity, growth, reproduction, excretion, and nutrition.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Movement**: Action by an organism or part of an organism causing a change of position or place.', '**Respiration**: Chemical reactions in cells that break down nutrient molecules and release energy for metabolism.', '**Sensitivity**: Ability to detect and respond to changes in the internal or external environment.', '**Growth**: Permanent increase in size and dry mass.', '**Reproduction**: Processes that make more of the same kind of organism.', '**Excretion**: Removal of waste products of metabolism and substances in excess of requirements.', '**Nutrition**: Taking in materials for energy, growth, and development.']}], 'examinerTips': ['Define **respiration** as a chemical reaction inside cells releasing energy—never define it as breathing.'], 'commonMistakes': ['Calling faeces an excretory product (faeces are undigested food removed by egestion, not metabolic waste).'], 'recap': ['State the seven characteristics of living organisms. [7]', 'Explain why removing faeces is not excretion. [2]']}],
   },
   {
     number: 2,
-    title: "Biology B9–B16: Circulation, Respiration, Reproduction & Ecology (Core)",
-    section: "Biology — Core",
-    topic: "Heart, Immunity, Breathing, Aerobic/Anaerobic Respiration, Drugs, Reproduction & Ecosystems",
-    intro:
-      "Core Biology B9–B16 covers double circulation, white blood cells, gas exchange, respiration, antibiotics, human/plant reproduction, food chains, and human environmental impacts.",
-    subheadings: [
-      {
-        title: "Transport in Animals, Gas Exchange, Respiration & Drugs (B9–B13)",
-        body: "The heart pumps blood to lungs and body, delivering oxygen and glucose for cellular respiration.",
-        groups: [
-          {
-            subTitle: "Core Animal Physiology",
-            bullets: [
-              "**Heart & Blood**: **Arteries** (thick muscular walls, high pressure), **Veins** (valves, low pressure), **Capillaries** (1-cell wall); **RBCs** (haemoglobin, no nucleus), **WBCs** (phagocytes/lymphocytes), **Platelets** (clotting).",
-              "**Gas Exchange & Respiration**: Alveoli (large surface area, thin, moist, rich blood supply); **Aerobic** ($\text{C}_6\text{H}_{12}\text{O}_6 + 6\text{O}_2 \to 6\text{CO}_2 + 6\text{H}_2\text{O}$); **Anaerobic** in muscle -> lactic acid; in yeast -> ethanol + $\text{CO}_2$.",
-              "**Drugs**: **Antibiotics** treat bacterial infections only—ineffective against viruses.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Always state that **antibiotics kill bacteria** and do NOT kill viruses (such as colds/flu).",
-          "Name the four features making alveoli efficient: huge surface area, thin 1-cell walls, moist lining, steep concentration gradient.",
-        ],
-        commonMistakes: [
-          "Saying veins carry *only* deoxygenated blood—the **pulmonary vein** carries oxygenated blood from lungs to left atrium.",
-          "Using antibiotics for viral illnesses.",
-        ],
-        recap: [
-          "Heart/blood vessels, alveoli, respiration equations, and antibiotic specificity anchor B9–B13 Core.",
-        ],
-      },
-      {
-        title: "Reproduction & Ecology (B14–B16)",
-        body: "Sexual/asexual reproduction, food webs, carbon cycle, and human conservation.",
-        groups: [
-          {
-            subTitle: "Core Reproduction & Ecosystems",
-            bullets: [
-              "**Reproduction**: Insect vs wind-pollinated flowers; human gametes (sperm/egg), fertilization in oviduct, placenta nutrient/gas exchange.",
-              "**Ecology & Human Impact**: Sun -> producers -> consumers -> decomposers; **carbon cycle** (photosynthesis, respiration, combustion); **deforestation**, **eutrophication**, **greenhouse effect**.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Compare **insect-pollinated** (bright petals, scent, nectar, sticky pollen) vs **wind-pollinated** (dull/small petals, feathery stigmas, light smooth pollen).",
-          "Remember ~90% of energy is lost between trophic levels via respiration/heat and waste.",
-        ],
-        commonMistakes: [
-          "Confusing **pollination** (pollen transfer) with **fertilization** (fusion of nuclei).",
-          "Saying plants only photosynthesize—plants **respire 24 hours a day**.",
-        ],
-        recap: [
-          "Flower/human reproduction, carbon cycling, and pollution impacts complete Core Biology.",
-        ],
-      },
-    ],
+    title: 'B2 Cells',
+    section: 'Biology — Section B2',
+    topic: 'B2.1 Cell structure & B2.2 Size of specimens',
+    intro: 'Cells are the structural units of life; specialized cells adapt shape and organelles to their function.',
+    subheadings: [{'title': 'B2.1 Cell Structure & Specialised Cells', 'body': 'Animal and plant cells share core organelles, while plant cells add a cellulose wall, chloroplasts, and a permanent vacuole.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Shared Organelles**: Nucleus (DNA/activities), cytoplasm (metabolic reactions), cell membrane (controls entry/exit), mitochondria (aerobic respiration), ribosomes (protein synthesis).', '**Plant-Only**: Cellulose cell wall (support), chloroplasts (photosynthesis), permanent vacuole (cell sap / turgor).', '**Specialised Cells**: Ciliated (sweep mucus), root hair (large SA for water/ions), palisade mesophyll (chloroplasts), red blood cells (haemoglobin, biconcave, no nucleus), sperm & egg.']}], 'examinerTips': ['Always name **mitochondria** as the site of aerobic respiration and **ribosomes** as the site of protein synthesis.'], 'commonMistakes': ['Claiming root hair cells contain chloroplasts—they live underground in the dark!'], 'recap': ['State three structures found in plant cells but absent in animal cells. [3]']}, {'title': 'B2.2 Size of Specimens (Magnification)', 'body': 'Light micrographs require accurate unit conversion between millimetres ($\\text{mm}$) and micrometres ($\\mu\\text{m}$).', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Formula**: $\\text{Magnification} = \\frac{\\text{image size}}{\\text{actual size}}$ ($1\\text{ mm} = 1000\\,\\mu\\text{m}$).']}], 'examinerTips': ['Convert both image and actual sizes into the **same unit** before dividing.'], 'commonMistakes': ['Forgetting to multiply $\\text{mm}$ by $1000$ to get $\\mu\\text{m}$.'], 'recap': ['A cell image is $45\\text{ mm}$ wide at $\\times 1500$. Calculate actual size in $\\mu\\text{m}$. [2]']}],
   },
   {
     number: 3,
-    title: "Chemistry C1–C6: Matter, Bonding, Electrochemistry & Rates (Core)",
-    section: "Chemistry — Core",
-    topic: "States, Atoms, Ionic/Covalent, Formulae, Electrolysis, Energetics & Rates",
-    intro:
-      "Core Chemistry C1–C6 covers kinetic particle theory, separation techniques, atomic structure, ionic and covalent bonding, simple equations, basic electrolysis, exothermic/endothermic reactions, and factors controlling reaction rate.",
-    subheadings: [
-      {
-        title: "States, Atoms, Bonding & Equations (C1–C3)",
-        body: "Atomic electron configurations explain ionic electron transfer and covalent sharing.",
-        groups: [
-          {
-            subTitle: "Core C1–C3",
-            bullets: [
-              "**States & Purity**: Sharp melting/boiling point = pure; **chromatography** ($R_f$), distillation, filtration.",
-              "**Atoms & Bonding**: Protons, neutrons, electrons; isotopes; **Ionic** (metal + non-metal, high m.p.) vs **Covalent** (non-metals sharing electrons, low m.p.).",
-              "**Stoichiometry**: Balanced symbol equations and $M_r$ calculations.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Explain covalent low boiling points using **weak intermolecular forces**, not covalent bond strength.",
-          "Always count atoms on both sides of an equation after balancing.",
-        ],
-        commonMistakes: [
-          "Saying ionic solids conduct electricity—they only conduct when **molten or dissolved**.",
-          "Changing formula subscripts while balancing.",
-        ],
-        recap: [
-          "Atomic structure, ionic vs covalent bonding, and balanced equations anchor C1–C3 Core.",
-        ],
-      },
-      {
-        title: "Electrolysis, Energetics & Rates (C4–C6)",
-        body: "Electrical decomposition, heat release/absorption, and collision rate factors.",
-        groups: [
-          {
-            subTitle: "Core C4–C6",
-            bullets: [
-              "**Electrolysis**: Positive ions -> **cathode (-)**; negative ions -> **anode (+)**; molten $\text{PbBr}_2$ and $\text{NaCl}(aq)$.",
-              "**Energetics & Rates**: Exothermic (heat out) vs Endothermic (heat in); rates speed up with higher temperature, concentration, surface area, or catalyst.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Use **PANIC** (Positive Anode, Negative Is Cathode) to never mix up electrodes.",
-          "Link rate increases to **more frequent collisions**.",
-        ],
-        commonMistakes: [
-          "Saying electrons travel through the solution—**ions** move in solution.",
-          "Confusing exothermic with temperature drop.",
-        ],
-        recap: [
-          "Electrode ion movement, energy signs, and collision rate cover C4–C6 Core.",
-        ],
-      },
-    ],
+    title: 'B3 Movement into and out of cells',
+    section: 'Biology — Section B3',
+    topic: 'B3.1 Diffusion, B3.2 Osmosis & B3.3 Active transport',
+    intro: 'Substances cross cell membranes passively down gradients or actively against gradients.',
+    subheadings: [{'title': 'B3.1 Diffusion & B3.2 Osmosis', 'body': 'Passive transport relies on random kinetic energy of particles without using cellular respiration.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Diffusion**: Net movement of particles from higher concentration to lower concentration down a concentration gradient (faster with steeper gradient, higher temp, larger SA, shorter distance).', '**Osmosis**: Net movement of **water molecules** from a region of **higher water potential** to **lower water potential** through a **partially permeable membrane**.']}], 'examinerTips': ['In Extended papers, always use the exact phrase **water potential** and **partially permeable membrane**.'], 'commonMistakes': ['Saying osmosis moves sugar or salt molecules instead of **water molecules**.'], 'recap': ['Explain why a potato strip gains mass in distilled water. [3]']}, {'title': 'B3.3 Active Transport', 'body': 'Cells absorb mineral ions or glucose against concentration gradients using energy from respiration.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Definition**: Movement of particles through a cell membrane from lower concentration to higher concentration (**against** a concentration gradient) using energy from **respiration**.']}], 'examinerTips': ['Always state **respiration** as the energy source for active transport.'], 'commonMistakes': ["Saying active transport moves particles 'down' a gradient."], 'recap': ['Explain how root hair cells absorb nitrate ions from dilute soil water. [3]']}],
   },
   {
     number: 4,
-    title: "Chemistry C7–C12: Acids, Periodic Table, Metals & Organics (Core)",
-    section: "Chemistry — Core",
-    topic: "Acids/Bases, Group I/VII/VIII, Metals, Air/Water & Alkanes/Alkenes",
-    intro:
-      "Core Chemistry C7–C12 covers acids, alkalis, gas/ion tests, Periodic Table trends, metal reactivity and rusting, air pollutants, water treatment, fractional distillation, and alkanes vs alkenes.",
-    subheadings: [
-      {
-        title: "Acids, Periodic Trends, Metals & Air/Water (C7–C11)",
-        body: "Neutralization, group reactivity patterns, metal extraction, and atmospheric chemistry.",
-        groups: [
-          {
-            subTitle: "Core C7–C11",
-            bullets: [
-              "**Acids & Gas Tests**: Acid + metal/base/carbonate; **H₂** pop, **O₂** relights splint, **CO₂** milky limewater.",
-              "**Periodic Table**: Group I (soft, reactive down group); Group VII (halogens, less reactive down group); Group VIII (inert).",
-              "**Metals & Environment**: Alloys harder than pure metals; iron rusts with **O₂ + water**; greenhouse gases (**CO₂, CH₄**), **SO₂** acid rain.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Explain alloy hardness using **different-sized atoms** preventing layers from **sliding**.",
-          "Remember Group I and Group VII reactivity go in **opposite** directions down the table.",
-        ],
-        commonMistakes: [
-          "Omitting water or oxygen when stating conditions for rusting.",
-          "Forgetting $\text{CO}_2$ effervescence in acid + carbonate.",
-        ],
-        recap: [
-          "Acids, gas tests, opposite group trends, and metal/environmental chemistry anchor C7–C11.",
-        ],
-      },
-      {
-        title: "Organic Chemistry Basics (C12 Core)",
-        body: "Crude oil separation, cracking, and the bromine water test for unsaturation.",
-        groups: [
-          {
-            subTitle: "Core C12",
-            bullets: [
-              "**Fractional Distillation**: Separates crude oil by **boiling point**.",
-              "**Alkanes vs Alkenes**: Alkanes ($C_nH_{2n+2}$, saturated); Alkenes ($C_nH_{2n}$, $C=C$ double bond, made by **cracking**, turn **orange bromine water colourless**).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Write **orange to colourless** (never 'clear') for the alkene bromine water test.",
-          "Know uses of key fractions (gasoline = cars, kerosene = jet fuel, bitumen = roads).",
-        ],
-        commonMistakes: [
-          "Saying bromine water turns 'clear' instead of colourless.",
-          "Mixing up saturated alkanes and unsaturated alkenes.",
-        ],
-        recap: [
-          "Fractional distillation, cracking, and bromine water decolorization cover Core Organic Chemistry.",
-        ],
-      },
-    ],
+    title: 'B4 Biological molecules',
+    section: 'Biology — Section B4',
+    topic: 'B4.1 Biological molecules & food tests',
+    intro: 'Carbohydrates, fats, proteins, and water form cellular structures and energy stores.',
+    subheadings: [{'title': 'B4.1 Carbohydrates, Fats, Proteins & Food Tests', 'body': 'Polymers are built from small monomers and identified by standard laboratory reagent tests.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Monomers -> Polymers**: Simple sugars (glucose) -> starch/glycogen/cellulose; Amino acids -> proteins; Fatty acids + glycerol -> fats/oils.', "**Food Tests**: Starch (**iodine**: brown -> blue-black); Reducing sugar (**Benedict's + heat**: blue -> brick-red); Protein (**biuret**: blue -> purple); Fat (**ethanol + water**: clear -> cloudy white emulsion)."]}], 'examinerTips': ["Remember **Benedict's test** requires **heating** (e.g., $80\\,^\\circ\\text{C}$ water bath) to turn brick-red."], 'commonMistakes': ['Using iodine to test for glucose (iodine tests **starch** only).'], 'recap': ['Describe how to test a food sample for protein and reducing sugar. [4]']}],
   },
   {
     number: 5,
-    title: "Physics P1–P3: Mechanics, Thermal Physics & Waves (Core)",
-    section: "Physics — Core",
-    topic: "Motion, Density, Forces, Energy, Heat Transfer, Light & Sound",
-    intro:
-      "Core Physics P1–P3 covers speed/acceleration graphs, $W = mg$, density, moments, energy resources, thermal conduction/convection/radiation, wave properties, reflection/refraction, EM spectrum, and sound.",
-    subheadings: [
-      {
-        title: "Motion, Forces, Energy & Thermal Transfer (P1–P2)",
-        body: "Quantifying motion, equilibrium, energy efficiency, and heat transfer mechanisms.",
-        groups: [
-          {
-            subTitle: "Core P1–P2",
-            bullets: [
-              "**Motion & Density**: $v = d/t$; speed–time area = distance; $W = mg$; $\rho = m/V$; $\text{Moment} = F \times d_\perp$.",
-              "**Energy & Heat**: Conservation of energy; **conduction** (metals/free electrons), **convection** (warm less-dense fluid rises), **radiation** (IR in vacuum; black = best emitter/absorber).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Explain convection via **expansion -> lower density -> rising**.",
-          "Always state **perpendicular** distance in moment definitions.",
-        ],
-        commonMistakes: [
-          "Confusing mass (kg) and weight (N).",
-          "Reading area under a distance–time graph.",
-        ],
-        recap: [
-          "Motion graphs, density, moments, and thermal transfer cover Core P1–P2.",
-        ],
-      },
-      {
-        title: "Waves, Light, EM Spectrum & Sound (P3)",
-        body: "Wave speed, normal-referenced optics, EM uses, and echoes.",
-        groups: [
-          {
-            subTitle: "Core P3",
-            bullets: [
-              "**Waves & Light**: $v = f\lambda$; reflection ($i=r$); refraction toward normal in denser glass; converging lens focal point.",
-              "**EM & Sound**: Radio–Gamma order; sound $20–20\,000\text{ Hz}$, needs a medium, echo $d = vt/2$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Measure all light angles from the **normal**.",
-          "Divide by 2 in echo calculations ($d = vt/2$).",
-        ],
-        commonMistakes: [
-          "Measuring angles from the mirror/glass surface.",
-          "Linking sound pitch to amplitude instead of **frequency**.",
-        ],
-        recap: [
-          "Wave equation, normal optics, EM order, and echoes anchor Core P3.",
-        ],
-      },
-    ],
+    title: 'B5 Enzymes',
+    section: 'Biology — Section B5',
+    topic: 'B5.1 Enzymes',
+    intro: 'Enzymes are protein biological catalysts that speed up metabolic reactions.',
+    subheadings: [{'title': 'B5.1 Enzyme Specificity, Temperature & pH', 'body': 'Substrate fits into the complementary active site; extreme heat or pH alters active-site shape.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Mechanism**: Substrate binds complementary **active site** -> **enzyme–substrate complex** -> products released.', '**Temperature & pH**: Rate rises with kinetic energy/collisions to **optimum**; above optimum or extreme pH, enzyme **denatures** (active site permanently loses shape).']}], 'examinerTips': ["Never say high temperature 'kills' an enzyme—say the enzyme is **denatured**."], 'commonMistakes': ['Saying enzymes denature at $0\\,^\\circ\\text{C}$—low temperature only slows kinetic collisions reversibly.'], 'recap': ['Explain why enzyme activity drops sharply above $50\\,^\\circ\\text{C}$. [3]']}],
   },
   {
     number: 6,
-    title: "Physics P4–P5: Electricity, Space/Atomic Physics & Exam Skills (Core)",
-    section: "Physics — Core & Exam Mastery",
-    topic: "Circuits, Safety, Magnetism, Radioactivity, Half-Life & Papers 1, 3, 5/6",
-    intro:
-      "Core Physics P4–P5 covers $V = IR$, series/parallel circuits, electrical safety, magnets/electromagnets, $\alpha/\beta/\gamma$ radiation, half-life, and exam strategy across Papers 1, 3, and 5/6.",
-    subheadings: [
-      {
-        title: "Electricity, Magnetism & Radioactivity (P4–P5 Core)",
-        body: "Circuit rules, safety fuses, electromagnets, and ionizing radiation properties.",
-        groups: [
-          {
-            subTitle: "Core P4–P5",
-            bullets: [
-              "**Electricity**: $I = Q/t$, $R = V/I$; series ($I$ same, $V$ splits) vs parallel ($V$ same, $I$ splits, lower $R_T$); fuses & earthing.",
-              "**Magnetism & Nuclear**: Electromagnets (soft iron core); $\alpha$ (paper), $\beta$ (Al), $\gamma$ (lead); half-life after subtracting background.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Always subtract **background count** before calculating half-life.",
-          "Remember parallel branches reduce total circuit resistance.",
-        ],
-        commonMistakes: [
-          "Forgetting background subtraction in half-life.",
-          "Putting voltmeters in series.",
-        ],
-        recap: [
-          "Series/parallel rules, soft-iron electromagnets, and half-life cover Core P4–P5.",
-        ],
-      },
-    ],
+    title: 'B6 Plant nutrition',
+    section: 'Biology — Section B6',
+    topic: 'B6.1 Photosynthesis & B6.2 Leaf structure',
+    intro: 'Green plants fix carbon dioxide and water into glucose using light energy absorbed by chlorophyll.',
+    subheadings: [{'title': 'B6.1 Photosynthesis & Limiting Factors', 'body': 'Word and balanced symbol equations govern autotrophic nutrition in chloroplasts.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Equation**: $\\text{carbon dioxide} + \\text{water} \\xrightarrow{\\text{light, chlorophyll}} \\text{glucose} + \\text{oxygen}$ ($6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\to \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$).', '**Mineral Ions**: **Nitrate** (amino acids/proteins for growth), **Magnesium** (chlorophyll synthesis; deficiency -> yellow leaves).']}], 'examinerTips': ['Identify plateau limiting factors by noticing which variable no longer increases rate.'], 'commonMistakes': ['Saying plants photosynthesize in the dark.'], 'recap': ['State the balanced symbol equation for photosynthesis. [2]', 'Explain the effect of magnesium deficiency on a plant. [2]']}, {'title': 'B6.2 Leaf Structure', 'body': 'Leaf tissues are adapted for maximum light capture, gas diffusion, and vascular transport.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Adaptations**: Waxy cuticle (reduces water loss), upper epidermis (transparent), **palisade mesophyll** (packed with chloroplasts), **spongy mesophyll** (air spaces for $\\text{CO}_2$ diffusion), **stomata + guard cells**, **xylem & phloem**.']}], 'examinerTips': ['Link each tissue directly to its specific role in photosynthesis or gas exchange.'], 'commonMistakes': ['Saying chloroplasts are mainly in the upper epidermis—most sit in **palisade mesophyll**.'], 'recap': ['Explain two structural adaptations of palisade mesophyll cells. [2]']}],
   },
+  {
+    number: 7,
+    title: 'B7 Human nutrition',
+    section: 'Biology — Section B7',
+    topic: 'B7.1 Diet, B7.2 Digestive system & B7.3 Digestion',
+    intro: 'A balanced diet supplies energy and nutrients, while mechanical and chemical digestion prepare food for absorption.',
+    subheadings: [{'title': 'B7.1 Balanced Diet & Malnutrition', 'body': 'Nutrient needs vary with age, activity, and pregnancy.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Nutrients**: Carbohydrates, fats, proteins, vitamins (**C** prevents scurvy; **D** aids calcium absorption/prevents rickets), minerals (**Calcium** bones/teeth; **Iron** haemoglobin), fibre (peristalsis), water.']}], 'examinerTips': ['Link **iron** to **haemoglobin** and **vitamin D** to **calcium** absorption/rickets.'], 'commonMistakes': ['Confusing vitamin C deficiency (scurvy) with vitamin D deficiency (rickets).'], 'recap': ['State the cause and symptom of iron deficiency. [2]']}, {'title': 'B7.2–B7.3 Digestive System, Enzymes & Absorption', 'body': 'Alimentary canal organs secrete enzymes and absorb monomers in the small intestine.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Enzymes**: **Amylase** (mouth/pancreas: starch -> maltose); **Protease / Pepsin & Trypsin** (stomach/pancreas: protein -> amino acids); **Lipase** (pancreas: fats -> fatty acids + glycerol).', '**Bile**: Made in liver, stored in gall bladder; **emulsifies fats** (increases SA) and neutralizes stomach acid.', '**Small Intestine (Villi)**: Huge surface area, 1-cell wall, blood capillaries (glucose/amino acids).']}], 'examinerTips': ['Always clarify **bile is NOT an enzyme**—it physically emulsifies fats.'], 'commonMistakes': ['Saying protease is made only in the stomach (pancreas also secretes trypsin).'], 'recap': ['Explain the role of bile in fat digestion. [3]']}],
+  },
+  {
+    number: 8,
+    title: 'B8 Transport in plants',
+    section: 'Biology — Section B8',
+    topic: 'B8.1 Xylem/phloem, B8.2 Water uptake, B8.3 Transpiration & B8.4 Translocation',
+    intro: 'Vascular bundles move water upward in xylem and sugars throughout the plant in phloem.',
+    subheadings: [{'title': 'B8.1–B8.3 Xylem, Water Uptake & Transpiration', 'body': 'Transpiration pull draws water from root hair cells through xylem to stomata.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Pathway**: Root hair cell (osmosis) -> root cortex -> **xylem** (dead hollow lignified tubes) -> leaf mesophyll -> evaporation -> diffusion out **stomata**.', '**Transpiration Rate**: Increases with **temperature**, **wind speed**, and **light**; decreases with high **humidity**.']}], 'examinerTips': ['Explain high **humidity** slows transpiration because it reduces the water-vapour concentration gradient.'], 'commonMistakes': ['Saying high humidity speeds up transpiration.'], 'recap': ['Explain how temperature and humidity affect transpiration rate. [4]']}, {'title': 'B8.4 Translocation (Phloem)', 'body': 'Living phloem tubes transport sucrose and amino acids from sources to sinks.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Translocation**: Bidirectional movement of **sucrose** and **amino acids** in **phloem**.']}], 'examinerTips': ['Remember phloem transports **sucrose**, not glucose.'], 'commonMistakes': ['Mixing up xylem (water/minerals) and phloem (sucrose/amino acids).'], 'recap': ['Define translocation. [2]']}],
+  },
+  {
+    number: 9,
+    title: 'B9 Transport in animals',
+    section: 'Biology — Section B9',
+    topic: 'B9.1 Circulatory systems, B9.2 Heart, B9.3 Blood vessels & B9.4 Blood',
+    intro: 'Mammals use a double circulatory system pumping blood through arteries, capillaries, and veins.',
+    subheadings: [{'title': 'B9.1–B9.2 Double Circulation & The Heart', 'body': 'Right side pumps deoxygenated blood to lungs; left side pumps oxygenated blood to the body.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Double Circulation**: Blood passes through the heart twice per circuit (pulmonary + systemic).', '**Heart**: Atria -> ventricles -> **valves** prevent backflow; **left ventricle** has thicker muscular wall to pump blood all around the body; **coronary arteries** feed heart muscle (blockage -> CHD).']}], 'examinerTips': ["Remember left and right on heart diagrams are **patient's** left and right (mirror image!)."], 'commonMistakes': ['Saying the left ventricle pumps *more volume*—both pump equal volume, left generates higher **pressure**.'], 'recap': ['Explain why the left ventricle wall is thicker than the right ventricle wall. [2]']}, {'title': 'B9.3–B9.4 Blood Vessels & Blood Components', 'body': 'Arteries, veins, and capillaries match structure to pressure and exchange.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Vessels**: **Arteries** (thick elastic/muscular walls, narrow lumen, high pressure); **Veins** (thin walls, wide lumen, **valves**); **Capillaries** (1-cell-thick walls for diffusion).', '**Blood**: **RBCs** (haemoglobin carries O₂, biconcave, no nucleus); **WBCs** (phagocytes engulf, lymphocytes make antibodies); **Platelets** (fibrinogen -> fibrin clotting); **Plasma**.']}], 'examinerTips': ['State clearly that **pulmonary artery** carries deoxygenated blood and **pulmonary vein** carries oxygenated blood.'], 'commonMistakes': ['Saying all veins carry deoxygenated blood.'], 'recap': ['Compare the structure of an artery and a vein. [3]']}],
+  },
+  {
+    number: 10,
+    title: 'B10 Diseases and immunity',
+    section: 'Biology — Section B10',
+    topic: 'B10.1 Pathogens, B10.2 Defences & Immunity',
+    intro: 'Pathogens spread via direct or indirect contact and are countered by physical barriers and immune memory.',
+    subheadings: [{'title': 'B10.1–B10.2 Pathogens, Barriers & Vaccination', 'body': 'Clean water, hygiene, and vaccination prevent transmissible diseases.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Pathogens**: Disease-causing organisms (bacteria, viruses, fungi, protoctists) transmitted via blood/body fluids, contaminated food/water, airborne droplets, or vectors.', '**Defences**: Mechanical (skin, nose hairs) & chemical (mucus, stomach HCl) + **WBCs**.']}], 'examinerTips': ['Always mention **memory cells** when explaining why vaccination gives long-term protection.'], 'commonMistakes': ['Saying vaccines contain antibiotics.'], 'recap': ['Explain how vaccination provides long-term active immunity. [4]']}],
+  },
+  {
+    number: 11,
+    title: 'B11 Gas exchange in humans',
+    section: 'Biology — Section B11',
+    topic: 'B11.1 Gas exchange in humans',
+    intro: 'Alveoli maximize oxygen uptake and carbon dioxide removal across moist, thin membranes.',
+    subheadings: [{'title': 'B11.1 Alveoli, Breathing & Exercise', 'body': 'Ventilation changes thoracic pressure, while exercise increases breathing rate and depth.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Alveoli Adaptations**: Huge surface area, 1-cell-thick wall, moist lining, dense capillary network.', '**Inspired vs Expired Air**: Expired air has lower O₂ (~16% vs 21%), higher CO₂ (~4% vs 0.04%), more water vapour (tested with **limewater** turning milky).']}], 'examinerTips': ['Know the four alveolar adaptations cold—they appear on almost every Biology paper.'], 'commonMistakes': ['Saying expired air contains *zero* oxygen (it still has ~16% O₂).'], 'recap': ['State three adaptations of alveoli for efficient gas exchange. [3]']}],
+  },
+  {
+    number: 12,
+    title: 'B12 Respiration',
+    section: 'Biology — Section B12',
+    topic: 'B12.1 Aerobic respiration & B12.2 Anaerobic respiration',
+    intro: 'Cells release energy aerobically with oxygen or anaerobically without oxygen.',
+    subheadings: [{'title': 'B12.1–B12.2 Aerobic, Anaerobic & Oxygen Debt', 'body': 'Aerobic respiration yields far more energy per glucose molecule than anaerobic respiration.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Aerobic**: $\\text{glucose} + \\text{oxygen} \\to \\text{carbon dioxide} + \\text{water}$ ($\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O}$).', '**Anaerobic**: Muscle ($\\text{glucose} \\to \\text{lactic acid}$); Yeast ($\\text{glucose} \\to \\text{ethanol} + \\text{CO}_2$).']}], 'examinerTips': ['Specify the **liver** as the organ breaking down lactic acid after vigorous exercise.'], 'commonMistakes': ['Saying muscle anaerobic respiration produces $\\text{CO}_2$—it produces **lactic acid only**.'], 'recap': ['Compare aerobic and anaerobic respiration in human muscle. [3]']}],
+  },
+  {
+    number: 13,
+    title: 'B13 Drugs',
+    section: 'Biology — Section B13',
+    topic: 'Antibiotics & Antibiotic Resistance',
+    intro: 'Medicinal drugs alter chemical reactions in the body; antibiotics target bacteria specifically.',
+    subheadings: [{'title': 'Antibiotics & Resistance', 'body': 'Overuse of antibiotics selects for resistant bacterial strains.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Antibiotics**: Kill bacteria (e.g., penicillin damages cell walls); **ineffective against viruses** (viruses lack cell walls/own metabolism).']}], 'examinerTips': ["Emphasize bacteria mutate **randomly**, NOT 'because they want to survive'."], 'commonMistakes': ['Saying antibiotics cure viral colds or flu.'], 'recap': ['Explain why antibiotics cannot be used to treat viral infections. [2]']}],
+  },
+  {
+    number: 14,
+    title: 'B14 Reproduction',
+    section: 'Biology — Section B14',
+    topic: 'B14.1 Asexual/Sexual, B14.2 Plants & B14.3 Humans',
+    intro: 'Asexual reproduction produces genetically identical clones; sexual reproduction fuses haploid gametes.',
+    subheadings: [{'title': 'B14.1–B14.3 Plant & Human Reproduction', 'body': 'Pollination, fertilization, fetal development, and reproductive hormones.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Asexual vs Sexual**: 1 parent, mitosis, identical clones vs 2 parents, gamete fusion, genetic variation.', '**Flowers**: Insect-pollinated (bright petals, nectar, sticky pollen) vs wind-pollinated (feathery stigmas, light smooth pollen).', '**Humans**: Sperm + egg fuse in **oviduct** -> zygote -> embryo; **placenta** exchanges nutrients/O₂/urea without mixing blood.']}], 'examinerTips': ['Distinguish **pollination** (pollen landing on stigma) from **fertilisation** (nuclei fusing).'], 'commonMistakes': ['Saying maternal and fetal blood mix in the placenta.'], 'recap': ['State two functions of the placenta. [2]']}],
+  },
+  {
+    number: 15,
+    title: 'B15 Organisms and their environment',
+    section: 'Biology — Section B15',
+    topic: 'Energy flow, Food webs & Nutrient cycles',
+    intro: 'The Sun is the principal energy source flowing through trophic levels while carbon (and nitrogen) cycle.',
+    subheadings: [{'title': 'B15.1–B15.3 Food Webs, Pyramids & Cycles', 'body': 'Energy dissipates at every trophic step while decomposers recycle minerals.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Food Webs & Energy**: ~90% lost between levels (respiration/heat, movement, faeces/uneaten).', '**Carbon Cycle**: Photosynthesis fixes $\\text{CO}_2$; respiration, decomposition, and combustion release $\\text{CO}_2$.']}], 'examinerTips': ["Explain energy loss via **respiration** and **indigestible parts** rather than just saying 'energy is used up'."], 'commonMistakes': ['Saying energy is recycled in food chains (only **nutrients** cycle; energy flows one way).'], 'recap': ['Explain why food chains rarely have more than five trophic levels. [3]']}],
+  },
+  {
+    number: 16,
+    title: 'B16 Human influences on ecosystems',
+    section: 'Biology — Section B16',
+    topic: 'Deforestation, Pollution, Eutrophication & Conservation',
+    intro: 'Human activities alter habitats and climate, requiring active conservation and sustainable resource management.',
+    subheadings: [{'title': 'B16.1–B16.3 Habitat Destruction, Pollution & Conservation', 'body': 'Deforestation, greenhouse gases, plastics, and fertilizer runoff threaten biodiversity.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Deforestation & Climate**: Loss of biodiversity, soil erosion, flooding, increased $\\text{CO}_2$; **enhanced greenhouse effect** ($\\text{CO}_2, \\text{CH}_4$).', '**Eutrophication**: Excess nitrates -> algal bloom -> light blocked -> submerged plants die -> bacterial decomposition respires and depletes dissolved $\\text{O}_2$ -> fish suffocate.', '**Conservation**: Protected reserves, quotas, replanting forests, recycling, captive breeding.']}], 'examinerTips': ['Trace **eutrophication** all the way to **decomposer bacteria consuming O₂**.'], 'commonMistakes': ['Saying algae poison fish directly instead of bacterial decay removing oxygen.'], 'recap': ['Describe how excess nitrate fertilizer leads to fish death in a river. [4]']}],
+  },
+  {
+    number: 17,
+    title: 'C1 States of matter',
+    section: 'Chemistry — Section C1',
+    topic: 'C1.1 Solids, liquids and gases & C1.2 Diffusion',
+    intro: 'Kinetic particle theory explains the properties, phase changes, and diffusion rates of solids, liquids, and gases.',
+    subheadings: [{'title': 'C1.1–C1.2 Kinetic Theory, State Changes & Diffusion', 'body': 'Particle spacing, arrangement, and kinetic energy govern melting, boiling, evaporation, and diffusion.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**States**: Solid (regular lattice, vibrate), Liquid (touching, random, slide), Gas (far apart, rapid random motion).', '**Diffusion**: Net movement from high to low concentration; faster at higher temperature and **lower relative molecular mass ($M_r$)**.']}], 'examinerTips': ['Explain temperature plateaus during melting/boiling as energy overcoming **intermolecular forces**.'], 'commonMistakes': ['Saying gas particles stop moving at room temperature.'], 'recap': ['Explain why $\\text{NH}_3$ ($M_r=17$) diffuses faster than $\\text{HCl}$ ($M_r=36.5$). [2]']}],
+  },
+  {
+    number: 18,
+    title: 'C2 Atoms, elements and compounds',
+    section: 'Chemistry — Section C2',
+    topic: 'C2.1–C2.6 Atomic Structure, Isotopes, Ionic, Covalent & Metallic Bonding',
+    intro: 'Atomic structure and outer-shell electrons govern ionic, simple molecular, giant covalent, and metallic structures.',
+    subheadings: [{'title': 'C2.1–C2.3 Elements, Atomic Structure & Isotopes', 'body': 'Protons, neutrons, and electrons define atomic number, mass number, and isotopes.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Subatomic Particles**: Proton ($+1$, $1$), Neutron ($0$, $1$), Electron ($-1$, $\\sim 1/1840$); shells $2,8,8$.', '**Isotopes**: Same number of **protons**, different numbers of **neutrons** -> identical chemical properties.']}], 'examinerTips': ['Always state BOTH parts of the isotope definition (same protons, different neutrons).'], 'commonMistakes': ['Saying isotopes have different chemical properties.'], 'recap': ['Explain why $^{35}\\text{Cl}$ and $^{37}\\text{Cl}$ have the same chemical properties. [2]']}, {'title': 'C2.4–C2.6 Ionic, Covalent & Giant Structures', 'body': 'Bonding type explains melting points, hardness, and electrical conductivity.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Ionic**: Electron transfer (metal -> non-metal); giant lattice; high m.p.; conducts ONLY when **molten or aqueous** (mobile ions).', '**Simple Covalent**: Shared electron pairs; low m.p. due to **weak intermolecular forces**; non-conductors.']}], 'examinerTips': ['Never say covalent bonds break when water boils—**intermolecular forces** break.'], 'commonMistakes': ["Saying molten ionic compounds conduct because 'electrons move' (ions move!)."], 'recap': ['Explain why graphite conducts electricity whereas diamond does not. [3]']}],
+  },
+  {
+    number: 19,
+    title: 'C3 Stoichiometry',
+    section: 'Chemistry — Section C3',
+    topic: 'C3.1 Formulae, Equations, Relative Masses',
+    intro: 'Chemical formulae and balanced equations conserve atoms and enable quantitative yield calculations.',
+    subheadings: [{'title': 'C3.1 Formulae, Equations & Relative Masses', 'body': 'Balancing equations and computing $M_r$.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Equations & $M_r$**: Balance coefficients only; state symbols $(s),(l),(g),(aq)$; $M_r = \\sum A_r$.']}], 'examinerTips': ['Never alter subscript numbers inside a chemical formula when balancing.'], 'commonMistakes': ['Forgetting diatomic $\\text{H}_2, \\text{O}_2, \\text{Cl}_2$.'], 'recap': ['Calculate the $M_r$ of $\\text{CaCO}_3$ ($\\text{Ca}=40, \\text{C}=12, \\text{O}=16$). [1]']}],
+  },
+  {
+    number: 20,
+    title: 'C4 Electrochemistry',
+    section: 'Chemistry — Section C4',
+    topic: 'C4.1 Electrolysis & Fuel Cells',
+    intro: 'Electrolysis decomposes molten or aqueous ionic compounds using direct current.',
+    subheadings: [{'title': 'C4.1 Electrolysis Products', 'body': 'Cations move to the negative cathode; anions move to the positive anode.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Core Products**: Molten $\\text{PbBr}_2$ -> Pb (cathode), $\\text{Br}_2$ (anode); Conc. $\\text{NaCl}(aq)$ -> $\\text{H}_2$ (cathode), $\\text{Cl}_2$ (anode); Dilute $\\text{H}_2\\text{SO}_4$ -> $\\text{H}_2$ & $\\text{O}_2$.', '**Hydrogen–Oxygen Fuel Cell**: Produces electricity + water only.']}], 'examinerTips': ['Remember **PANIC**: Positive Anode, Negative Is Cathode.'], 'commonMistakes': ['Saying electrons flow through the electrolyte—**ions** carry charge through the liquid.'], 'recap': ['State the products at each electrode during electrolysis of molten lead(II) bromide. [2]']}],
+  },
+  {
+    number: 21,
+    title: 'C5 Chemical energetics',
+    section: 'Chemistry — Section C5',
+    topic: 'C5.1 Exothermic & Endothermic Reactions',
+    intro: 'Chemical reactions transfer thermal energy between system and surroundings.',
+    subheadings: [{'title': 'C5.1 Exo/Endothermic & Bond Energies', 'body': 'Exothermic reactions release heat ($\\Delta H < 0$); endothermic reactions absorb heat ($\\Delta H > 0$).', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Energy Profiles**: Exothermic (products lower than reactants, temp rises); Endothermic (products higher, temp drops); **activation energy $E_a$**.']}], 'examinerTips': ['Use **BEND–MEX**: Breaking = Endothermic ($+$), Making = Exothermic ($-$).'], 'commonMistakes': ['Confusing exothermic (surroundings get hotter) with endothermic.'], 'recap': ['Define activation energy. [2]']}],
+  },
+  {
+    number: 22,
+    title: 'C6 Chemical reactions',
+    section: 'Chemistry — Section C6',
+    topic: 'C6.1 Rates, C6.2 Reversible Reactions & C6.3 Redox',
+    intro: 'Collision theory explains reaction rates; reversible reactions reach dynamic equilibrium in closed systems.',
+    subheadings: [{'title': 'C6.1–C6.3 Rates, Equilibrium & Redox', 'body': 'Concentration, temperature, surface area, and catalysts govern collision rate and energy.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Rates**: Increase with higher temp, concentration/pressure, surface area, catalyst (lowers $E_a$).', '**Reversible & Redox**: Hydrated/anhydrous $\\text{CuSO}_4$; **OILRIG** (Oxidation Is Loss, Reduction Is Gain of electrons / oxygen).']}], 'examinerTips': ['Explain catalysts via an **alternative pathway with lower activation energy**.'], 'commonMistakes': ['Saying a catalyst increases total product yield.'], 'recap': ['State two factors that increase the rate of reaction between marble chips and HCl. [2]']}],
+  },
+  {
+    number: 23,
+    title: 'C7 Acids, bases and salts',
+    section: 'Chemistry — Section C7',
+    topic: 'C7.1 Properties of acids/bases, C7.2 Oxides & C7.3 Salt preparation',
+    intro: 'Acids donate $\\text{H}^+$ ions and react with bases, metals, and carbonates to form salts.',
+    subheadings: [{'title': 'C7.1–C7.3 Acids, Oxides & Salt Preparation', 'body': 'Neutralization, oxide classification, and matched synthesis routes.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Reactions**: Acid + Metal -> Salt + $\\text{H}_2$; Acid + Base -> Salt + $\\text{H}_2\\text{O}$; Acid + Carbonate -> Salt + $\\text{H}_2\\text{O} + \\text{CO}_2$.', '**Oxides & Salts**: Basic (metal), Acidic (non-metal); Salts via **titration** (Group I), **excess solid + filter** (CuSO₄).']}], 'examinerTips': ['Always use **titration** for soluble Group I/ammonium salts.'], 'commonMistakes': ['Forgetting $\\text{CO}_2$ gas in acid + carbonate.'], 'recap': ['Describe how to prepare pure dry crystals of copper(II) sulfate from copper(II) oxide. [4]']}],
+  },
+  {
+    number: 24,
+    title: 'C8 The Periodic Table',
+    section: 'Chemistry — Section C8',
+    topic: 'C8.1 Arrangement, C8.2 Group I, C8.3 Group VII, C8.4 Transition & C8.5 Noble Gases',
+    intro: 'Elements are arranged by proton number; group number equals outer-shell electrons.',
+    subheadings: [{'title': 'C8.1–C8.5 Group I, Group VII, Transition Metals & Noble Gases', 'body': 'Electronic configuration predicts reactivity trends across the Periodic Table.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Group I**: Soft, float, vigorous with water -> $\\text{MOH} + \\text{H}_2$; **more reactive down group**.', '**Group VII**: Diatomic, darker/higher b.p. down group; **less reactive down group**; halogen displacement.', '**Transition & Group VIII**: Transition metals (high density/m.p., **coloured compounds**, **catalysts**, variable oxidation states); Noble gases (full outer shell, unreactive).']}], 'examinerTips': ['Note Group I and Group VII reactivity trends run in **opposite** directions.'], 'commonMistakes': ['Saying halogens get more reactive down Group VII.'], 'recap': ['Explain why potassium is more reactive than sodium. [3]']}],
+  },
+  {
+    number: 25,
+    title: 'C9 Metals',
+    section: 'Chemistry — Section C9',
+    topic: 'C9.1 Properties, C9.2 Reactivity series, C9.3 Extraction & C9.4 Corrosion',
+    intro: 'Metal reactivity dictates extraction method (carbon reduction vs electrolysis) and rust protection.',
+    subheadings: [{'title': 'C9.1–C9.4 Alloys, Reactivity, Extraction & Rusting', 'body': 'Disrupting metallic layers hardens alloys, while zinc protects iron sacrificially.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Alloys**: Harder than pure metals because **different-sized atoms** stop layers from **sliding**.', '**Extraction**: Above carbon (Al via **cryolite** electrolysis) vs below carbon (Fe in **blast furnace** with coke & limestone).', '**Rusting**: Iron + **oxygen + water**; prevented by barrier (paint/oil) or **galvanizing** (zinc sacrificial protection).']}], 'examinerTips': ['Explain cryolite lowers $\\text{Al}_2\\text{O}_3$ melting point and saves electrical energy.'], 'commonMistakes': ['Omitting water or oxygen when stating conditions for rusting.'], 'recap': ['Explain why steel is harder than pure iron. [2]']}],
+  },
+  {
+    number: 26,
+    title: 'C10 Chemistry of the environment',
+    section: 'Chemistry — Section C10',
+    topic: 'C10.1 Water & C10.2 Air quality and climate',
+    intro: 'Clean water tests, water treatment, air pollutants, and greenhouse warming.',
+    subheadings: [{'title': 'C10.1–C10.2 Water, Pollutants & Greenhouse Effect', 'body': 'Chemical tests verify water purity while catalytic converters and low-sulfur fuels curb pollution.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Water**: Turns anhydrous $\\text{CuSO}_4$ white->blue or $\\text{CoCl}_2$ blue->pink; purified via **filtration + carbon + chlorination**.', '**Air**: 78% $\\text{N}_2$, 21% $\\text{O}_2$, 1% Ar/CO₂; pollutants **CO** (toxic), **SO₂/NOₓ** (acid rain), **CO₂/CH₄** (greenhouse gases).']}], 'examinerTips': ['Distinguish **CO** (toxic, incomplete combustion) from **CO₂** (greenhouse gas).'], 'commonMistakes': ['Saying chlorine filters dirt out of water—chlorine **kills bacteria**.'], 'recap': ['State the two chemical tests for the presence of water. [2]']}],
+  },
+  {
+    number: 27,
+    title: 'C11 Experimental techniques and chemical analysis',
+    section: 'Chemistry — Section C11',
+    topic: 'C11.1–C11.3 Apparatus, Separation, Chromatography & Ion/Gas Tests',
+    intro: 'Laboratory separation methods and qualitative cation/anion/gas identification.',
+    subheadings: [{'title': 'C11.1–C11.3 Separation & Qualitative Analysis', 'body': 'Distillation, crystallization, chromatography ($R_f$), flame tests, and precipitate tests.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Separation**: Simple/fractional distillation, filtration, crystallization, chromatography ($R_f = \\frac{\\text{spot}}{\\text{solvent}}$).', '**Gas Tests**: $\\text{H}_2$ (pop), $\\text{O}_2$ (relights), $\\text{CO}_2$ (milky limewater), $\\text{Cl}_2$ (bleaches damp litmus), $\\text{NH}_3$ (damp red litmus blue).', '**Ion Tests**: $\\text{NaOH}(aq)$ ($\\text{Cu}^{2+}$ blue, $\\text{Fe}^{2+}$ green, $\\text{Fe}^{3+}$ red-brown); $\\text{AgNO}_3 + \\text{HNO}_3$ ($\\text{Cl}^-$ white, $\\text{Br}^-$ cream, $\\text{I}^-$ yellow); $\\text{BaCl}_2 + \\text{HCl}$ ($\\text{SO}_4^{2-}$ white).']}], 'examinerTips': ['Draw chromatography baselines in **pencil**, never ink.'], 'commonMistakes': ['Forgetting to acidify silver nitrate or barium chloride tests.'], 'recap': ['Describe a chemical test to distinguish chloride ions from sulfate ions. [3]']}],
+  },
+  {
+    number: 28,
+    title: 'C12 Organic chemistry',
+    section: 'Chemistry — Section C12',
+    topic: 'C12.1 Fuels, C12.2 Alkanes, C12.3 Alkenes',
+    intro: 'Crude oil fractional distillation, homologous series, cracking, and hydrocarbon testing.',
+    subheadings: [{'title': 'C12.1–C12.5 Hydrocarbons, Alcohols & Polymers', 'body': 'Fractional distillation separates crude oil by boiling point; alkenes decolorize bromine water.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Fractional Distillation & Cracking**: Refinery gas -> gasoline -> kerosene -> diesel -> bitumen; cracking breaks long alkanes into short alkanes + **alkenes**.', '**Alkanes ($C_nH_{2n+2}$) vs Alkenes ($C_nH_{2n}$)**: Alkenes have $C=C$ and turn **orange bromine water colourless**.']}], 'examinerTips': ["Write **orange to colourless** (never 'clear') for the bromine water test."], 'commonMistakes': ['Leaving a $C=C$ double bond inside an addition polymer repeat unit.'], 'recap': ['Describe how to distinguish ethane from ethene chemically. [2]']}],
+  },
+  {
+    number: 29,
+    title: 'P1 Motion, forces and energy',
+    section: 'Physics — Section P1',
+    topic: 'P1.1–P1.8 Measurement, Motion, Mass/Weight, Density, Forces, Energy & Pressure',
+    intro: 'Quantifying motion graphs, forces ($F=ma$), momentum, energy conservation, efficiency, and pressure.',
+    subheadings: [{'title': 'P1.1–P1.4 Measurement, Motion Graphs, Mass/Weight & Density', 'body': 'Scalar/vector quantities, speed–time graphs, gravitational weight, and density.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Motion**: $v = d/t$, $a = (v-u)/t$; distance–time gradient = speed; speed–time gradient = acceleration & area = distance.', '**Mass, Weight & Density**: $W = mg$ ($g \\approx 9.8$ or $10\\text{ N/kg}$); $\\rho = m/V$.']}], 'examinerTips': ['Remember area under a **speed–time** graph gives distance, NOT under a distance–time graph.'], 'commonMistakes': ['Confusing mass ($\text{kg}$) with weight ($\text{N}$).'], 'recap': ['Calculate the density of a $250\\text{ g}$ block of volume $50\\text{ cm}^3$. [2]']}, {'title': 'P1.5–P1.8 Forces, Momentum, Energy, Power & Pressure', 'body': "Resultant forces, moments, Hooke's law, energy conservation, and fluid pressure.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Forces & Moments**: $\\text{Moment} = F d_\\perp$ (equilibrium: clockwise = anticlockwise); Hooke's Law $F = kx$.", '**Energy & Pressure**: $W = Fd$, $P = E/t$, $P = F/A$.']}], 'examinerTips': ['Use **perpendicular** distance from the pivot in moment calculations.'], 'commonMistakes': ['Forgetting to square $v$ in $\\frac{1}{2}mv^2$.'], 'recap': ['State the principle of moments for a body in equilibrium. [2]']}],
+  },
+  {
+    number: 30,
+    title: 'P2 Thermal physics',
+    section: 'Physics — Section P2',
+    topic: 'P2.1 Kinetic particle model, P2.2 Thermal properties & P2.3 Transfer',
+    intro: 'Particle motion explains gas pressure, evaporation, specific heat capacity, and heat transfer.',
+    subheadings: [{'title': 'P2.1–P2.3 Gas Pressure, Heat Capacity & Heat Transfer', 'body': 'Molecular collisions, phase plateaus, conduction, convection, and infrared radiation.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Particle Model & Thermal**: Gas pressure from wall collisions; evaporation cools via highest-energy escape.', '**Heat Transfer**: **Conduction** (metals/free electrons), **Convection** (warm less-dense fluid rises), **Radiation** (IR in vacuum; dull black = best emitter/absorber, shiny = best reflector).']}], 'examinerTips': ['Explain convection via **expansion -> lower density -> rising**.'], 'commonMistakes': ["Saying 'heat rises' without mentioning **less-dense fluid rising**."], 'recap': ['Explain why a vacuum flask has silvered walls and a vacuum gap. [3]']}],
+  },
+  {
+    number: 31,
+    title: 'P3 Waves',
+    section: 'Physics — Section P3',
+    topic: 'P3.1 General waves, P3.2 Light, P3.3 EM spectrum & P3.4 Sound',
+    intro: 'Waves transfer energy via $v=f\\lambda$, exhibiting reflection, refraction, diffraction, and sound echoes.',
+    subheadings: [{'title': 'P3.1–P3.4 Waves, Light Optics, EM Spectrum & Sound', 'body': "Transverse/longitudinal waves, Snell's Law, TIR, lenses, EM uses, and echoes.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Waves & Light**: $v=f\\lambda$; reflection ($i=r$); refraction toward normal in denser glass; converging lens.', '**EM & Sound**: Radio–Gamma order (all $3\\times 10^8\\text{ m/s}$ in vacuum); Sound $20–20\\,000\\text{ Hz}$, needs medium, echo $d = vt/2$.']}], 'examinerTips': ['Measure all light angles from the **normal** and divide by $2$ in echoes.'], 'commonMistakes': ['Linking loudness to frequency instead of **amplitude**.'], 'recap': ['State the two conditions required for total internal reflection. [2]']}],
+  },
+  {
+    number: 32,
+    title: 'P4 Electricity and magnetism',
+    section: 'Physics — Section P4',
+    topic: 'P4.1–P4.5 Magnetism, Circuits, Power, Safety & Electromagnetism',
+    intro: "Series/parallel circuits, Ohm's law, electrical safety, motors, and transformers.",
+    subheadings: [{'title': 'P4.1–P4.3 Charge, Circuits & Electrical Safety', 'body': 'Current, potential difference, resistance, and fuse/breaker protection.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Circuits**: $I=Q/t$, $R=V/I$; series ($I$ same, $V$ splits) vs parallel ($V$ same, $I$ splits, lower $R_T$).', '**Safety**: Fuses, circuit breakers, earthing metal cases, double insulation.']}], 'examinerTips': ['Ammeters connect in **series**; voltmeters in **parallel**.'], 'commonMistakes': ['Saying parallel resistors increase total resistance.'], 'recap': ['Calculate the total resistance of a $6\\,\\Omega$ and $3\\,\\Omega$ resistor in parallel. [2]']}, {'title': 'P4.4–P4.5 Magnetism, Motors & Transformers', 'body': "Electromagnets, Fleming's Left-Hand Rule, induction, and high-voltage grid transmission.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Magnetism & Induction**: Soft iron electromagnets; motor effect & basic AC transformer principle.']}], 'examinerTips': ['Explain transformers require **AC** to produce changing magnetic flux.'], 'commonMistakes': ['Saying transformers work with steady DC.'], 'recap': ['Explain why electrical power is transmitted at high voltage. [3]']}],
+  },
+  {
+    number: 33,
+    title: 'P5 Nuclear physics',
+    section: 'Physics — Section P5',
+    topic: 'P5.1 Nuclear atom & P5.2 Radioactivity',
+    intro: 'Atomic nuclei emit $\\alpha, \\beta, \\gamma$ radiation randomly with a fixed half-life.',
+    subheadings: [{'title': 'P5.1–P5.2 Nuclide Notation, Radiation & Half-Life', 'body': 'Ionizing/penetration properties, background correction, and balanced decay equations.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Emissions**: $\\alpha$ ($^4_2\\text{He}$, paper, high ionizing); $\\beta^-$ (fast $e^-$, Al, medium); $\\gamma$ (EM wave, thick lead, weak).', '**Half-Life**: Time for count rate/undecayed nuclei to halve (subtract **background** first!).']}], 'examinerTips': ['Always subtract **background radiation** before halving count rates.'], 'commonMistakes': ['Decreasing $Z$ instead of adding $+1$ in $\\beta^-$ decay.'], 'recap': ['A sample reads $210\\text{ cpm}$ (background $10\\text{ cpm}$) and has half-life $4\\text{ h}$. Find reading after $8\\text{ h}$. [3]']}],
+  }
 ];
 
 const EXTENDED_CHAPTERS: Chapter[] = [
   {
     number: 1,
-    title: "Biology B1–B8: Ultrastructure, Active Transport, Limiting Factors & Translocation (Extended)",
-    section: "Biology — Extended",
-    topic: "Osmosis/Water Potential, Active Transport, Enzyme Kinetics, Limiting Factors & Phloem",
-    intro:
-      "Extended Biology B1–B8 deepens cellular biology with water-potential osmosis, active transport against concentration gradients, enzyme collision theory, limiting factors of photosynthesis, villus absorption, and xylem/phloem transport.",
-    subheadings: [
-      {
-        title: "Water Potential, Active Transport & Enzyme Kinetics (B1–B5)",
-        body: "Explaining membrane transport and enzyme curves with precise molecular terminology.",
-        groups: [
-          {
-            subTitle: "Extended Cell Biology",
-            bullets: [
-              "**Osmosis & Water Potential**: Net water movement from **higher water potential** to **lower water potential**; plant cells become **turgid** in pure water vs **plasmolysed/flaccid** in concentrated sugar.",
-              "**Active Transport**: Movement of ions/molecules **against** a concentration gradient using energy from **respiration** and carrier proteins (e.g., root hair nitrate uptake).",
-              "**Enzyme Kinetics**: Higher temp -> more kinetic energy -> more **enzyme–substrate complexes** until optimum; beyond optimum, active site **denatures** irreversibly.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Use **water potential** (not just 'water concentration') in Extended osmosis answers.",
-          "Mention **respiration** as the energy source whenever defining active transport.",
-        ],
-        commonMistakes: [
-          "Saying active transport uses 'energy from food' vaguely instead of **ATP/respiration**.",
-          "Saying plant cells burst in pure water—the rigid **cellulose cell wall** prevents bursting.",
-        ],
-        recap: [
-          "Water potential gradients, respiration-driven active transport, and enzyme–substrate complexes define B1–B5 Extended.",
-        ],
-      },
-      {
-        title: "Limiting Factors, Villi & Plant Transport (B6–B8)",
-        body: "Identifying rate-limiting factors in photosynthesis and explaining transpiration pull.",
-        groups: [
-          {
-            subTitle: "Extended Nutrition & Transport",
-            bullets: [
-              "**Limiting Factors**: Light intensity, $\text{CO}_2$ concentration, or temperature (whichever is in shortest supply limits rate on plateau graphs).",
-              "**Transpiration & Translocation**: **Transpiration pull** draws water up xylem via cohesion; faster with higher temp, wind, lower humidity; **phloem** translocates sucrose/amino acids from **sources** to **sinks**.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "On a photosynthesis rate graph, where the curve slopes up, the x-axis factor is limiting; where it plateaus, another factor (temp or $\text{CO}_2$) has become limiting.",
-          "Explain why high **humidity** slows transpiration: it reduces the water-vapour diffusion gradient out of the stomata.",
-        ],
-        commonMistakes: [
-          "Saying high humidity *increases* transpiration.",
-          "Forgetting **lacteals** in villi absorb fatty acids and glycerol.",
-        ],
-        recap: [
-          "Limiting-factor plateaus and source-to-sink translocation complete B6–B8 Extended.",
-        ],
-      },
-    ],
+    title: 'B1 Characteristics of living organisms',
+    section: 'Biology — Section B1',
+    topic: 'B1.1 Characteristics of living organisms',
+    intro: 'Living organisms share seven defining life processes summarized by **MRS GREN**.',
+    subheadings: [{'title': 'B1.1 Characteristics of Living Organisms (MRS GREN)', 'body': 'Every living cell and organism carries out movement, respiration, sensitivity, growth, reproduction, excretion, and nutrition.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Movement**: Action by an organism or part of an organism causing a change of position or place.', '**Respiration**: Chemical reactions in cells that break down nutrient molecules and release energy for metabolism.', '**Sensitivity**: Ability to detect and respond to changes in the internal or external environment.', '**Growth**: Permanent increase in size and dry mass (increase in cell number, cell size, or both).', '**Reproduction**: Processes that make more of the same kind of organism.', '**Excretion**: Removal of waste products of metabolism and substances in excess of requirements.', '**Nutrition**: Taking in materials for energy, growth, and development.']}], 'examinerTips': ['Define **respiration** as a chemical reaction inside cells releasing energy—never define it as breathing.'], 'commonMistakes': ['Calling faeces an excretory product (faeces are undigested food removed by egestion, not metabolic waste).'], 'recap': ['State the seven characteristics of living organisms. [7]', 'Explain why removing faeces is not excretion. [2]']}],
   },
   {
     number: 2,
-    title: "Biology B9–B16: Immunity, Oxygen Debt, Hormones & Eutrophication (Extended)",
-    section: "Biology — Extended",
-    topic: "Heart Valves/Coronary Disease, Active/Passive Immunity, Oxygen Debt, Auxin & Eutrophication",
-    intro:
-      "Extended Biology B9–B16 covers double circulation pressure differences, lymphocyte antibodies and vaccination, breathing control, lactic acid oxygen debt, plant/animal reproduction, carbon/nitrogen cycles, and eutrophication.",
-    subheadings: [
-      {
-        title: "Circulation, Immunity & Oxygen Debt (B9–B13)",
-        body: "Physiological mechanisms regulating blood pressure, immune memory, and post-exercise recovery.",
-        groups: [
-          {
-            subTitle: "Extended Physiology",
-            bullets: [
-              "**Double Circulation**: Left ventricle has thicker muscular wall than right ventricle to pump blood at high pressure to the whole body (vs lungs only); **coronary arteries** supply heart muscle.",
-              "**Immunity & Vaccination**: **Lymphocytes** produce specific **antibodies** complementary to **antigens**; **memory cells** give rapid secondary response (**active immunity**).",
-              "**Oxygen Debt (EPOC)**: Extra oxygen inhaled after vigorous anaerobic exercise oxidizes **lactic acid** in the **liver** back to glucose/$	ext{CO}_2 + \text{H}_2\text{O}$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Always state that **antibodies have a specific complementary shape to the antigen**.",
-          "Specify that lactic acid is broken down in the **liver** after exercise.",
-        ],
-        commonMistakes: [
-          "Saying the left ventricle pumps *more* blood—both ventricles pump the exact same volume per beat, but the left generates **higher pressure**.",
-          "Confusing **antigens** (surface markers on pathogens) with **antibodies** (proteins made by lymphocytes).",
-        ],
-        recap: [
-          "Ventricular pressure adaptation, antibody–antigen specificity, and liver lactic-acid removal anchor B9–B13 Extended.",
-        ],
-      },
-      {
-        title: "Reproduction, Energy Pyramids & Eutrophication (B14–B16)",
-        body: "Quantitative trophic efficiency and full causal chains in aquatic pollution.",
-        groups: [
-          {
-            subTitle: "Extended Ecology",
-            bullets: [
-              "**Placenta & Hormones**: FSH/LH/oestrogen/progesterone regulate menstrual cycle; placenta exchanges nutrients/O₂/wastes without mixing maternal and fetal blood.",
-              "**Pyramids & Eutrophication**: Pyramids of **energy** are always upright; **eutrophication** (nitrate runoff -> algal bloom -> light blocked -> plant death -> bacterial decomposition consumes O₂ -> fish die).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "In eutrophication, always name **bacterial respiration/decomposition** as the step that removes dissolved oxygen.",
-          "Note that **pyramids of energy** can never be inverted.",
-        ],
-        commonMistakes: [
-          "Saying algae consume all oxygen directly instead of **decomposer bacteria** decaying dead plants.",
-          "Saying maternal and fetal blood mix in the placenta.",
-        ],
-        recap: [
-          "Hormonal control, upright energy pyramids, and microbial oxygen depletion complete B14–B16 Extended.",
-        ],
-      },
-    ],
+    title: 'B2 Cells',
+    section: 'Biology — Section B2',
+    topic: 'B2.1 Cell structure & B2.2 Size of specimens',
+    intro: 'Cells are the structural units of life; specialized cells adapt shape and organelles to their function.',
+    subheadings: [{'title': 'B2.1 Cell Structure & Specialised Cells', 'body': 'Animal and plant cells share core organelles, while plant cells add a cellulose wall, chloroplasts, and a permanent vacuole.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Shared Organelles**: Nucleus (DNA/activities), cytoplasm (metabolic reactions), cell membrane (controls entry/exit), mitochondria (aerobic respiration), ribosomes (protein synthesis).', '**Plant-Only**: Cellulose cell wall (support), chloroplasts (photosynthesis), permanent vacuole (cell sap / turgor).', '**Specialised Cells**: Ciliated (sweep mucus), root hair (large SA for water/ions), palisade mesophyll (chloroplasts), red blood cells (haemoglobin, biconcave, no nucleus), sperm & egg.']}], 'examinerTips': ['Always name **mitochondria** as the site of aerobic respiration and **ribosomes** as the site of protein synthesis.'], 'commonMistakes': ['Claiming root hair cells contain chloroplasts—they live underground in the dark!'], 'recap': ['State three structures found in plant cells but absent in animal cells. [3]']}, {'title': 'B2.2 Size of Specimens (Magnification)', 'body': 'Light micrographs require accurate unit conversion between millimetres ($\\text{mm}$) and micrometres ($\\mu\\text{m}$).', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Formula**: $\\text{Magnification} = \\frac{\\text{image size}}{\\text{actual size}}$ ($1\\text{ mm} = 1000\\,\\mu\\text{m}$).']}], 'examinerTips': ['Convert both image and actual sizes into the **same unit** before dividing.'], 'commonMistakes': ['Forgetting to multiply $\\text{mm}$ by $1000$ to get $\\mu\\text{m}$.'], 'recap': ['A cell image is $45\\text{ mm}$ wide at $\\times 1500$. Calculate actual size in $\\mu\\text{m}$. [2]']}],
   },
   {
     number: 3,
-    title: "Chemistry C1–C6: Giant Lattices, Moles, Redox & Bond Enthalpy (Extended)",
-    section: "Chemistry — Extended",
-    topic: "Diamond/Graphite/Metallic, Mole Calculations, Half-Equations & Bond Energies",
-    intro:
-      "Extended Chemistry C1–C6 covers giant covalent and metallic structures, mole stoichiometry ($n = m/M_r$, $cV$, $24\text{ dm}^3$), electrode half-equations, collision-energy rate theory, and $\Delta H$ bond energy calculations.",
-    subheadings: [
-      {
-        title: "Giant Structures & Mole Stoichiometry (C1–C3)",
-        body: "Linking lattice bonding to conductivity and solving quantitative mole/gas/solution problems.",
-        groups: [
-          {
-            subTitle: "Extended C1–C3",
-            bullets: [
-              "**Giant Lattices**: Diamond (4 covalent bonds/C, hard insulator); Graphite (3 bonds/C, **delocalized electrons**, sliding layers); Metals (positive ions in **sea of delocalized electrons**).",
-              "**Mole Calculations**: $n = m/M_r$; $n = c \times V(\text{dm}^3)$; $n = V(\text{dm}^3)/24$ at RTP; limiting reactants.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Always divide $\text{cm}^3$ by $1000$ to get $\text{dm}^3$ in concentration and gas volume questions.",
-          "Distinguish **mobile ions** (molten/aqueous ionic) from **delocalized electrons** (metals/graphite).",
-        ],
-        commonMistakes: [
-          "Forgetting the $1000$ conversion between $\text{cm}^3$ and $\text{dm}^3$.",
-          "Saying graphite conducts because ions move.",
-        ],
-        recap: [
-          "Lattice conductivity and mole ratios form the quantitative core of C1–C3 Extended.",
-        ],
-      },
-      {
-        title: "Half-Equations, Bond Energies & Collision Theory (C4–C6)",
-        body: "Writing balanced redox half-equations and calculating reaction enthalpy from bond energies.",
-        groups: [
-          {
-            subTitle: "Extended C4–C6",
-            bullets: [
-              "**Half-Equations & OILRIG**: Cathode gains $e^-$ (reduction); Anode loses $e^-$ (oxidation).",
-              "**Bond Energy & Collision Theory**: $\Delta H = \sum(\text{broken}) - \sum(\text{formed})$; higher temp increases both collision **frequency** AND proportion of particles with $E \ge E_a$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "For temperature effects on rate, state BOTH: particles move faster (**more frequent collisions**) AND a higher fraction have energy $\ge E_a$ (**more successful collisions**).",
-          "Use BEND–MEX: Breaking = Endothermic ($+$), Making = Exothermic ($-$).",
-        ],
-        commonMistakes: [
-          "Subtracting reactants from products in bond-energy sums.",
-          "Omitting charge balance in half-equations.",
-        ],
-        recap: [
-          "Balanced half-equations, $\Delta H$ bond sums, and $E_a$ collision theory define C4–C6 Extended.",
-        ],
-      },
-    ],
+    title: 'B3 Movement into and out of cells',
+    section: 'Biology — Section B3',
+    topic: 'B3.1 Diffusion, B3.2 Osmosis & B3.3 Active transport',
+    intro: 'Substances cross cell membranes passively down gradients or actively against gradients.',
+    subheadings: [{'title': 'B3.1 Diffusion & B3.2 Osmosis', 'body': 'Passive transport relies on random kinetic energy of particles without using cellular respiration.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Diffusion**: Net movement of particles from higher concentration to lower concentration down a concentration gradient (faster with steeper gradient, higher temp, larger SA, shorter distance).', '**Osmosis**: Net movement of **water molecules** from a region of **higher water potential** to **lower water potential** through a **partially permeable membrane**. Plant cells become **turgid** in pure water vs **plasmolysed/flaccid** in concentrated sugar.']}], 'examinerTips': ['In Extended papers, always use the exact phrase **water potential** and **partially permeable membrane**.'], 'commonMistakes': ['Saying osmosis moves sugar or salt molecules instead of **water molecules**.'], 'recap': ['Explain why a potato strip gains mass in distilled water. [3]']}, {'title': 'B3.3 Active Transport', 'body': 'Cells absorb mineral ions or glucose against concentration gradients using energy from respiration.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Definition**: Movement of particles through a cell membrane from lower concentration to higher concentration (**against** a concentration gradient) using energy from **respiration** and **carrier proteins**.']}], 'examinerTips': ['Always state **respiration** as the energy source for active transport.'], 'commonMistakes': ["Saying active transport moves particles 'down' a gradient."], 'recap': ['Explain how root hair cells absorb nitrate ions from dilute soil water. [3]']}],
   },
   {
     number: 4,
-    title: "Chemistry C7–C12: Salt Prep, Extraction, Catalytic Converters & Polymers (Extended)",
-    section: "Chemistry — Extended",
-    topic: "Oxides, Precipitation/Titration, Blast Furnace, Cryolite & Addition Polymerization",
-    intro:
-      "Extended Chemistry C7–C12 covers amphoteric oxides, salt synthesis routes, transition metals, blast-furnace redox and slag, aluminium electrolysis in cryolite, catalytic converters, ethanol synthesis, and addition polymerization.",
-    subheadings: [
-      {
-        title: "Salt Synthesis, Metal Extraction & Polymers (C7–C12)",
-        body: "Matching synthesis and extraction methods to solubility, reactivity, and monomer structure.",
-        groups: [
-          {
-            subTitle: "Extended C7–C12",
-            bullets: [
-              "**Salts & Oxides**: Titration (Group I/ammonium), Excess insoluble solid (soluble salts), Precipitation (insoluble salts, ionic equations); amphoteric oxides ($\text{Al}_2\text{O}_3, \text{ZnO}$).",
-              "**Iron & Aluminium**: Blast furnace ($\text{Fe}_2\text{O}_3 + 3\text{CO} \to 2\text{Fe} + 3\text{CO}_2$; limestone removes $\text{SiO}_2$ as slag); $\text{Al}_2\text{O}_3$ dissolved in **molten cryolite** to lower m.p.",
-              "**Organics & Polymers**: Ethanol by hydration vs fermentation; addition polymerization opens $C=C$ double bonds.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Explain cryolite's purpose clearly: lowers melting point of aluminium oxide, reducing electricity cost.",
-          "Extend polymer repeat-unit bonds outside the brackets with $n$.",
-        ],
-        commonMistakes: [
-          "Leaving a $C=C$ double bond inside a polymer repeat unit.",
-          "Using excess solid method for a sodium salt.",
-        ],
-        recap: [
-          "Targeted salt prep, industrial extraction redox, and addition polymerization complete C7–C12 Extended.",
-        ],
-      },
-    ],
+    title: 'B4 Biological molecules',
+    section: 'Biology — Section B4',
+    topic: 'B4.1 Biological molecules & food tests',
+    intro: 'Carbohydrates, fats, proteins, and water form cellular structures and energy stores.',
+    subheadings: [{'title': 'B4.1 Carbohydrates, Fats, Proteins & Food Tests', 'body': 'Polymers are built from small monomers and identified by standard laboratory reagent tests.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Monomers -> Polymers**: Simple sugars (glucose) -> starch/glycogen/cellulose; Amino acids -> proteins; Fatty acids + glycerol -> fats/oils.', "**Food Tests**: Starch (**iodine**: brown -> blue-black); Reducing sugar (**Benedict's + heat**: blue -> brick-red); Protein (**biuret**: blue -> purple); Fat (**ethanol + water**: clear -> cloudy white emulsion). **DCPIP** tests Vitamin C (blue -> colourless)."]}], 'examinerTips': ["Remember **Benedict's test** requires **heating** (e.g., $80\\,^\\circ\\text{C}$ water bath) to turn brick-red."], 'commonMistakes': ['Using iodine to test for glucose (iodine tests **starch** only).'], 'recap': ['Describe how to test a food sample for protein and reducing sugar. [4]']}],
   },
   {
     number: 5,
-    title: "Physics P1–P3: Dynamics, Energy, Latent Heat & Optics (Extended)",
-    section: "Physics — Extended",
-    topic: "F=ma, Terminal Velocity, KE/GPE, Boyle's Law, Snell's Law & TIR",
-    intro:
-      "Extended Physics P1–P3 covers $F = ma$, terminal velocity, $E_k = \frac{1}{2}mv^2$, $E_p = mg\Delta h$, fluid pressure, Boyle's Law, specific heat capacity, Snell's Law, Total Internal Reflection, and wave diffraction.",
-    subheadings: [
-      {
-        title: "Dynamics, Energy, Thermal & Optics (P1–P3 Extended)",
-        body: "Applying quantitative physics laws to forces, energy transfers, gases, and optical fibres.",
-        groups: [
-          {
-            subTitle: "Extended P1–P3",
-            bullets: [
-              "**Dynamics & Energy**: $F = ma$; terminal velocity ($\text{drag} = \text{weight}$); $E_k = \frac{1}{2}mv^2$; $E_p = mg\Delta h$; Efficiency.",
-              "**Thermal**: $p_1 V_1 = p_2 V_2$; $E = mc\Delta T$; latent heat breaks intermolecular bonds at constant temperature.",
-              "**Optics & Waves**: $n = \frac{\sin i}{\sin r} = \frac{1}{\sin c}$; TIR (denser -> less dense, $i > c$); diffraction strongest when gap $\approx \lambda$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Put the **air angle** in the numerator of $n = \sin i / \sin r$ so $n > 1$.",
-          "State both TIR conditions explicitly.",
-        ],
-        commonMistakes: [
-          "Forgetting to square $v$ in $\frac{1}{2}mv^2$.",
-          "Saying temperature rises during boiling.",
-        ],
-        recap: [
-          "$F=ma$, $E_k/E_p$, $mc\Delta T$, and Snell's Law / TIR define P1–P3 Extended.",
-        ],
-      },
-    ],
+    title: 'B5 Enzymes',
+    section: 'Biology — Section B5',
+    topic: 'B5.1 Enzymes',
+    intro: 'Enzymes are protein biological catalysts that speed up metabolic reactions.',
+    subheadings: [{'title': 'B5.1 Enzyme Specificity, Temperature & pH', 'body': 'Substrate fits into the complementary active site; extreme heat or pH alters active-site shape.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Mechanism**: Substrate binds complementary **active site** -> **enzyme–substrate complex** -> products released. Explained by **lock-and-key** specificity.', '**Temperature & pH**: Rate rises with kinetic energy/collisions to **optimum**; above optimum or extreme pH, enzyme **denatures** (active site permanently loses shape).']}], 'examinerTips': ["Never say high temperature 'kills' an enzyme—say the enzyme is **denatured**."], 'commonMistakes': ['Saying enzymes denature at $0\\,^\\circ\\text{C}$—low temperature only slows kinetic collisions reversibly.'], 'recap': ['Explain why enzyme activity drops sharply above $50\\,^\\circ\\text{C}$. [3]']}],
   },
   {
     number: 6,
-    title: "Physics P4–P5: Power, Transformers, Decay Equations & Exam Mastery (Extended)",
-    section: "Physics — Extended & Exam Mastery",
-    topic: "Parallel R, P=IV, Fleming's Rule, Transformers, Alpha/Beta Equations & Papers 2, 4, 5/6",
-    intro:
-      "Extended Physics P4–P5 covers parallel resistance, electrical power/energy, Fleming's Left-Hand Rule, transformers ($V_p/V_s = N_p/N_s$), balanced $\alpha/\beta$ nuclear equations, and Paper 2/4/5/6 strategy.",
-    subheadings: [
-      {
-        title: "Extended Electricity, Transformers & Nuclear Decay (P4–P5)",
-        body: "Solving multi-step electrical power, grid transmission, and nuclear decay problems.",
-        groups: [
-          {
-            subTitle: "Extended P4–P5",
-            bullets: [
-              "**Circuits & Power**: $\frac{1}{R_T} = \frac{1}{R_1} + \frac{1}{R_2}$; $P = IV = I^2R$; $E = IVt$; potential dividers.",
-              "**Transformers & Motors**: Fleming's Left-Hand Rule; $\frac{V_p}{V_s} = \frac{N_p}{N_s}$ and $V_p I_p = V_s I_s$; high voltage cuts current and $I^2 R$ cable heat loss.",
-              "**Nuclear Equations**: $\alpha$ ($A-4, Z-2$); $\beta^-$ ($A$ unchanged, $Z+1$); $\beta^-$ deflects more sharply than heavy $\alpha$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "In grid-transmission questions, link **higher voltage -> lower current -> much lower $I^2R$ power loss**.",
-          "Check nucleon ($A$) and proton ($Z$) sums on both sides of nuclear decay equations.",
-        ],
-        commonMistakes: [
-          "Decreasing $Z$ in $\beta^-$ decay instead of adding $+1$.",
-          "Forgetting to invert $1/R_T$ in parallel circuits.",
-        ],
-        recap: [
-          "Electrical power, high-voltage transformers, and balanced decay equations complete Extended Combined Science.",
-        ],
-      },
-    ],
+    title: 'B6 Plant nutrition',
+    section: 'Biology — Section B6',
+    topic: 'B6.1 Photosynthesis & B6.2 Leaf structure',
+    intro: 'Green plants fix carbon dioxide and water into glucose using light energy absorbed by chlorophyll.',
+    subheadings: [{'title': 'B6.1 Photosynthesis & Limiting Factors', 'body': 'Word and balanced symbol equations govern autotrophic nutrition in chloroplasts.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Equation**: $\\text{carbon dioxide} + \\text{water} \\xrightarrow{\\text{light, chlorophyll}} \\text{glucose} + \\text{oxygen}$ ($6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\to \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$).', '**Mineral Ions**: **Nitrate** (amino acids/proteins for growth), **Magnesium** (chlorophyll synthesis; deficiency -> yellow leaves). **Limiting Factors**: Light intensity, $\\text{CO}_2$ concentration, or temperature.']}], 'examinerTips': ['Identify plateau limiting factors by noticing which variable no longer increases rate.'], 'commonMistakes': ['Saying plants photosynthesize in the dark.'], 'recap': ['State the balanced symbol equation for photosynthesis. [2]', 'Explain the effect of magnesium deficiency on a plant. [2]']}, {'title': 'B6.2 Leaf Structure', 'body': 'Leaf tissues are adapted for maximum light capture, gas diffusion, and vascular transport.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Adaptations**: Waxy cuticle (reduces water loss), upper epidermis (transparent), **palisade mesophyll** (packed with chloroplasts), **spongy mesophyll** (air spaces for $\\text{CO}_2$ diffusion), **stomata + guard cells**, **xylem & phloem**.']}], 'examinerTips': ['Link each tissue directly to its specific role in photosynthesis or gas exchange.'], 'commonMistakes': ['Saying chloroplasts are mainly in the upper epidermis—most sit in **palisade mesophyll**.'], 'recap': ['Explain two structural adaptations of palisade mesophyll cells. [2]']}],
   },
+  {
+    number: 7,
+    title: 'B7 Human nutrition',
+    section: 'Biology — Section B7',
+    topic: 'B7.1 Diet, B7.2 Digestive system & B7.3 Digestion',
+    intro: 'A balanced diet supplies energy and nutrients, while mechanical and chemical digestion prepare food for absorption.',
+    subheadings: [{'title': 'B7.1 Balanced Diet & Malnutrition', 'body': 'Nutrient needs vary with age, activity, and pregnancy.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Nutrients**: Carbohydrates, fats, proteins, vitamins (**C** prevents scurvy; **D** aids calcium absorption/prevents rickets), minerals (**Calcium** bones/teeth; **Iron** haemoglobin), fibre (peristalsis), water.']}], 'examinerTips': ['Link **iron** to **haemoglobin** and **vitamin D** to **calcium** absorption/rickets.'], 'commonMistakes': ['Confusing vitamin C deficiency (scurvy) with vitamin D deficiency (rickets).'], 'recap': ['State the cause and symptom of iron deficiency. [2]']}, {'title': 'B7.2–B7.3 Digestive System, Enzymes & Absorption', 'body': 'Alimentary canal organs secrete enzymes and absorb monomers in the small intestine.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Enzymes**: **Amylase** (mouth/pancreas: starch -> maltose; **maltase** -> glucose); **Protease / Pepsin & Trypsin** (stomach/pancreas: protein -> amino acids); **Lipase** (pancreas: fats -> fatty acids + glycerol).', '**Bile**: Made in liver, stored in gall bladder; **emulsifies fats** (increases SA) and neutralizes stomach acid.', '**Small Intestine (Villi)**: Huge surface area, 1-cell wall, blood capillaries (glucose/amino acids) and **lacteals** (fatty acids/glycerol).']}], 'examinerTips': ['Always clarify **bile is NOT an enzyme**—it physically emulsifies fats.'], 'commonMistakes': ['Saying protease is made only in the stomach (pancreas also secretes trypsin).'], 'recap': ['Explain the role of bile in fat digestion. [3]']}],
+  },
+  {
+    number: 8,
+    title: 'B8 Transport in plants',
+    section: 'Biology — Section B8',
+    topic: 'B8.1 Xylem/phloem, B8.2 Water uptake, B8.3 Transpiration & B8.4 Translocation',
+    intro: 'Vascular bundles move water upward in xylem and sugars throughout the plant in phloem.',
+    subheadings: [{'title': 'B8.1–B8.3 Xylem, Water Uptake & Transpiration', 'body': 'Transpiration pull draws water from root hair cells through xylem to stomata.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Pathway**: Root hair cell (osmosis) -> root cortex -> **xylem** (dead hollow lignified tubes) -> leaf mesophyll -> evaporation -> diffusion out **stomata**.', '**Transpiration Rate**: Increases with **temperature**, **wind speed**, and **light**; decreases with high **humidity**. Explained by **transpiration pull** and water cohesion.']}], 'examinerTips': ['Explain high **humidity** slows transpiration because it reduces the water-vapour concentration gradient.'], 'commonMistakes': ['Saying high humidity speeds up transpiration.'], 'recap': ['Explain how temperature and humidity affect transpiration rate. [4]']}, {'title': 'B8.4 Translocation (Phloem)', 'body': 'Living phloem tubes transport sucrose and amino acids from sources to sinks.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Translocation**: Bidirectional movement of **sucrose** and **amino acids** in **phloem** from **sources** (photosynthesizing leaves/storage organs) to **sinks** (roots, growing shoots, fruits).']}], 'examinerTips': ['Remember phloem transports **sucrose**, not glucose.'], 'commonMistakes': ['Mixing up xylem (water/minerals) and phloem (sucrose/amino acids).'], 'recap': ['Define translocation. [2]']}],
+  },
+  {
+    number: 9,
+    title: 'B9 Transport in animals',
+    section: 'Biology — Section B9',
+    topic: 'B9.1 Circulatory systems, B9.2 Heart, B9.3 Blood vessels & B9.4 Blood',
+    intro: 'Mammals use a double circulatory system pumping blood through arteries, capillaries, and veins.',
+    subheadings: [{'title': 'B9.1–B9.2 Double Circulation & The Heart', 'body': 'Right side pumps deoxygenated blood to lungs; left side pumps oxygenated blood to the body.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Double Circulation**: Blood passes through the heart twice per circuit (pulmonary + systemic) maintaining high systemic pressure.', '**Heart**: Atria -> ventricles -> **valves** prevent backflow; **left ventricle** has thicker muscular wall to pump blood all around the body; **coronary arteries** feed heart muscle (blockage -> CHD).']}], 'examinerTips': ["Remember left and right on heart diagrams are **patient's** left and right (mirror image!)."], 'commonMistakes': ['Saying the left ventricle pumps *more volume*—both pump equal volume, left generates higher **pressure**.'], 'recap': ['Explain why the left ventricle wall is thicker than the right ventricle wall. [2]']}, {'title': 'B9.3–B9.4 Blood Vessels & Blood Components', 'body': 'Arteries, veins, and capillaries match structure to pressure and exchange.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Vessels**: **Arteries** (thick elastic/muscular walls, narrow lumen, high pressure); **Veins** (thin walls, wide lumen, **valves**); **Capillaries** (1-cell-thick walls for diffusion).', '**Blood**: **RBCs** (haemoglobin carries O₂, biconcave, no nucleus); **WBCs** (phagocytes engulf, lymphocytes make antibodies); **Platelets** (fibrinogen -> fibrin clotting); **Plasma**.']}], 'examinerTips': ['State clearly that **pulmonary artery** carries deoxygenated blood and **pulmonary vein** carries oxygenated blood.'], 'commonMistakes': ['Saying all veins carry deoxygenated blood.'], 'recap': ['Compare the structure of an artery and a vein. [3]']}],
+  },
+  {
+    number: 10,
+    title: 'B10 Diseases and immunity',
+    section: 'Biology — Section B10',
+    topic: 'B10.1 Pathogens, B10.2 Defences & Immunity',
+    intro: 'Pathogens spread via direct or indirect contact and are countered by physical barriers and immune memory.',
+    subheadings: [{'title': 'B10.1–B10.2 Pathogens, Barriers & Vaccination', 'body': 'Clean water, hygiene, and vaccination prevent transmissible diseases.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Pathogens**: Disease-causing organisms (bacteria, viruses, fungi, protoctists) transmitted via blood/body fluids, contaminated food/water, airborne droplets, or vectors.', '**Defences**: Mechanical (skin, nose hairs) & chemical (mucus, stomach HCl) + **WBCs**. **Active immunity**: **lymphocytes** make complementary **antibodies** against **antigens** + **memory cells** (vaccination gives harmless/dead pathogen); **Passive immunity**: ready-made antibodies (short-term, no memory cells).']}], 'examinerTips': ['Always mention **memory cells** when explaining why vaccination gives long-term protection.'], 'commonMistakes': ['Saying vaccines contain antibiotics.'], 'recap': ['Explain how vaccination provides long-term active immunity. [4]']}],
+  },
+  {
+    number: 11,
+    title: 'B11 Gas exchange in humans',
+    section: 'Biology — Section B11',
+    topic: 'B11.1 Gas exchange in humans',
+    intro: 'Alveoli maximize oxygen uptake and carbon dioxide removal across moist, thin membranes.',
+    subheadings: [{'title': 'B11.1 Alveoli, Breathing & Exercise', 'body': 'Ventilation changes thoracic pressure, while exercise increases breathing rate and depth.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Alveoli Adaptations**: Huge surface area, 1-cell-thick wall, moist lining, dense capillary network.', '**Inspired vs Expired Air**: Expired air has lower O₂ (~16% vs 21%), higher CO₂ (~4% vs 0.04%), more water vapour (tested with **limewater** turning milky). **Diaphragm & Intercostals**: External intercostals contract & diaphragm flattens during inhalation.']}], 'examinerTips': ['Know the four alveolar adaptations cold—they appear on almost every Biology paper.'], 'commonMistakes': ['Saying expired air contains *zero* oxygen (it still has ~16% O₂).'], 'recap': ['State three adaptations of alveoli for efficient gas exchange. [3]']}],
+  },
+  {
+    number: 12,
+    title: 'B12 Respiration',
+    section: 'Biology — Section B12',
+    topic: 'B12.1 Aerobic respiration & B12.2 Anaerobic respiration',
+    intro: 'Cells release energy aerobically with oxygen or anaerobically without oxygen.',
+    subheadings: [{'title': 'B12.1–B12.2 Aerobic, Anaerobic & Oxygen Debt', 'body': 'Aerobic respiration yields far more energy per glucose molecule than anaerobic respiration.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Aerobic**: $\\text{glucose} + \\text{oxygen} \\to \\text{carbon dioxide} + \\text{water}$ ($\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\to 6\\text{CO}_2 + 6\\text{H}_2\\text{O}$).', '**Anaerobic**: Muscle ($\\text{glucose} \\to \\text{lactic acid}$); Yeast ($\\text{glucose} \\to \\text{ethanol} + \\text{CO}_2$). **Oxygen debt (EPOC)**: Extra O₂ after exercise oxidizes lactic acid in the **liver**.']}], 'examinerTips': ['Specify the **liver** as the organ breaking down lactic acid after vigorous exercise.'], 'commonMistakes': ['Saying muscle anaerobic respiration produces $\\text{CO}_2$—it produces **lactic acid only**.'], 'recap': ['Compare aerobic and anaerobic respiration in human muscle. [3]']}],
+  },
+  {
+    number: 13,
+    title: 'B13 Drugs',
+    section: 'Biology — Section B13',
+    topic: 'Antibiotics & Antibiotic Resistance',
+    intro: 'Medicinal drugs alter chemical reactions in the body; antibiotics target bacteria specifically.',
+    subheadings: [{'title': 'Antibiotics & Resistance', 'body': 'Overuse of antibiotics selects for resistant bacterial strains.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Antibiotics**: Kill bacteria (e.g., penicillin damages cell walls); **ineffective against viruses** (viruses lack cell walls/own metabolism). **MRSA Resistance**: Random mutation -> antibiotic kills non-resistant -> resistant survive and reproduce.']}], 'examinerTips': ["Emphasize bacteria mutate **randomly**, NOT 'because they want to survive'."], 'commonMistakes': ['Saying antibiotics cure viral colds or flu.'], 'recap': ['Explain why antibiotics cannot be used to treat viral infections. [2]']}],
+  },
+  {
+    number: 14,
+    title: 'B14 Reproduction',
+    section: 'Biology — Section B14',
+    topic: 'B14.1 Asexual/Sexual, B14.2 Plants & B14.3 Humans',
+    intro: 'Asexual reproduction produces genetically identical clones; sexual reproduction fuses haploid gametes.',
+    subheadings: [{'title': 'B14.1–B14.3 Plant & Human Reproduction', 'body': 'Pollination, fertilization, fetal development, and reproductive hormones.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Asexual vs Sexual**: 1 parent, mitosis, identical clones vs 2 parents, gamete fusion, genetic variation.', '**Flowers**: Insect-pollinated (bright petals, nectar, sticky pollen) vs wind-pollinated (feathery stigmas, light smooth pollen).', '**Humans**: Sperm + egg fuse in **oviduct** -> zygote -> embryo; **placenta** exchanges nutrients/O₂/urea without mixing blood. FSH, LH, oestrogen & progesterone regulate menstrual cycle.']}], 'examinerTips': ['Distinguish **pollination** (pollen landing on stigma) from **fertilisation** (nuclei fusing).'], 'commonMistakes': ['Saying maternal and fetal blood mix in the placenta.'], 'recap': ['State two functions of the placenta. [2]']}],
+  },
+  {
+    number: 15,
+    title: 'B15 Organisms and their environment',
+    section: 'Biology — Section B15',
+    topic: 'Energy flow, Food webs & Nutrient cycles',
+    intro: 'The Sun is the principal energy source flowing through trophic levels while carbon (and nitrogen) cycle.',
+    subheadings: [{'title': 'B15.1–B15.3 Food Webs, Pyramids & Cycles', 'body': 'Energy dissipates at every trophic step while decomposers recycle minerals.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Food Webs & Energy**: ~90% lost between levels (respiration/heat, movement, faeces/uneaten). **Pyramids of energy** are always upright.', '**Carbon Cycle**: Photosynthesis fixes $\\text{CO}_2$; respiration, decomposition, and combustion release $\\text{CO}_2$.']}], 'examinerTips': ["Explain energy loss via **respiration** and **indigestible parts** rather than just saying 'energy is used up'."], 'commonMistakes': ['Saying energy is recycled in food chains (only **nutrients** cycle; energy flows one way).'], 'recap': ['Explain why food chains rarely have more than five trophic levels. [3]']}],
+  },
+  {
+    number: 16,
+    title: 'B16 Human influences on ecosystems',
+    section: 'Biology — Section B16',
+    topic: 'Deforestation, Pollution, Eutrophication & Conservation',
+    intro: 'Human activities alter habitats and climate, requiring active conservation and sustainable resource management.',
+    subheadings: [{'title': 'B16.1–B16.3 Habitat Destruction, Pollution & Conservation', 'body': 'Deforestation, greenhouse gases, plastics, and fertilizer runoff threaten biodiversity.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Deforestation & Climate**: Loss of biodiversity, soil erosion, flooding, increased $\\text{CO}_2$; **enhanced greenhouse effect** ($\\text{CO}_2, \\text{CH}_4$).', '**Eutrophication**: Excess nitrates -> algal bloom -> light blocked -> submerged plants die -> bacterial decomposition respires and depletes dissolved $\\text{O}_2$ -> fish suffocate.', '**Conservation**: Protected reserves, quotas, replanting forests, recycling, captive breeding.']}], 'examinerTips': ['Trace **eutrophication** all the way to **decomposer bacteria consuming O₂**.'], 'commonMistakes': ['Saying algae poison fish directly instead of bacterial decay removing oxygen.'], 'recap': ['Describe how excess nitrate fertilizer leads to fish death in a river. [4]']}],
+  },
+  {
+    number: 17,
+    title: 'C1 States of matter',
+    section: 'Chemistry — Section C1',
+    topic: 'C1.1 Solids, liquids and gases & C1.2 Diffusion',
+    intro: 'Kinetic particle theory explains the properties, phase changes, and diffusion rates of solids, liquids, and gases.',
+    subheadings: [{'title': 'C1.1–C1.2 Kinetic Theory, State Changes & Diffusion', 'body': 'Particle spacing, arrangement, and kinetic energy govern melting, boiling, evaporation, and diffusion.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**States**: Solid (regular lattice, vibrate), Liquid (touching, random, slide), Gas (far apart, rapid random motion).', '**Diffusion**: Net movement from high to low concentration; faster at higher temperature and **lower relative molecular mass ($M_r$)**.']}], 'examinerTips': ['Explain temperature plateaus during melting/boiling as energy overcoming **intermolecular forces**.'], 'commonMistakes': ['Saying gas particles stop moving at room temperature.'], 'recap': ['Explain why $\\text{NH}_3$ ($M_r=17$) diffuses faster than $\\text{HCl}$ ($M_r=36.5$). [2]']}],
+  },
+  {
+    number: 18,
+    title: 'C2 Atoms, elements and compounds',
+    section: 'Chemistry — Section C2',
+    topic: 'C2.1–C2.6 Atomic Structure, Isotopes, Ionic, Covalent & Metallic Bonding',
+    intro: 'Atomic structure and outer-shell electrons govern ionic, simple molecular, giant covalent, and metallic structures.',
+    subheadings: [{'title': 'C2.1–C2.3 Elements, Atomic Structure & Isotopes', 'body': 'Protons, neutrons, and electrons define atomic number, mass number, and isotopes.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Subatomic Particles**: Proton ($+1$, $1$), Neutron ($0$, $1$), Electron ($-1$, $\\sim 1/1840$); shells $2,8,8$.', '**Isotopes**: Same number of **protons**, different numbers of **neutrons** -> identical chemical properties.']}], 'examinerTips': ['Always state BOTH parts of the isotope definition (same protons, different neutrons).'], 'commonMistakes': ['Saying isotopes have different chemical properties.'], 'recap': ['Explain why $^{35}\\text{Cl}$ and $^{37}\\text{Cl}$ have the same chemical properties. [2]']}, {'title': 'C2.4–C2.6 Ionic, Covalent & Giant Structures', 'body': 'Bonding type explains melting points, hardness, and electrical conductivity.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Ionic**: Electron transfer (metal -> non-metal); giant lattice; high m.p.; conducts ONLY when **molten or aqueous** (mobile ions).', '**Simple Covalent**: Shared electron pairs; low m.p. due to **weak intermolecular forces**; non-conductors. **Giant Covalent**: Diamond (4 bonds/C, hard insulator), Graphite (3 bonds/C, **delocalized electrons**, sliding layers), $\\text{SiO}_2$; **Metallic**: positive ions in sea of **delocalized electrons**.']}], 'examinerTips': ['Never say covalent bonds break when water boils—**intermolecular forces** break.'], 'commonMistakes': ["Saying molten ionic compounds conduct because 'electrons move' (ions move!)."], 'recap': ['Explain why graphite conducts electricity whereas diamond does not. [3]']}],
+  },
+  {
+    number: 19,
+    title: 'C3 Stoichiometry',
+    section: 'Chemistry — Section C3',
+    topic: 'C3.1 Formulae, Equations, Relative Masses & C3.2 The Mole',
+    intro: 'Chemical formulae and balanced equations conserve atoms and enable quantitative yield calculations.',
+    subheadings: [{'title': 'C3.1 Formulae, Equations & Relative Masses + Mole Calculations (Extended)', 'body': 'Balancing equations and computing $M_r$ plus mole, solution, and gas volume conversions.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Equations & $M_r$**: Balance coefficients only; state symbols $(s),(l),(g),(aq)$; $M_r = \\sum A_r$.', '**Moles (Extended)**: $n = \\frac{m}{M_r}$; $n = c \\times V(\\text{dm}^3)$; $n = \\frac{V(\\text{dm}^3)}{24}$ at RTP; empirical formulae & limiting reactants.']}], 'examinerTips': ['Never alter subscript numbers inside a chemical formula when balancing.'], 'commonMistakes': ['Forgetting to divide $\\text{cm}^3$ by $1000$ to get $\\text{dm}^3$.'], 'recap': ['Calculate the $M_r$ of $\\text{CaCO}_3$ ($\\text{Ca}=40, \\text{C}=12, \\text{O}=16$). [1]']}],
+  },
+  {
+    number: 20,
+    title: 'C4 Electrochemistry',
+    section: 'Chemistry — Section C4',
+    topic: 'C4.1 Electrolysis & Fuel Cells',
+    intro: 'Electrolysis decomposes molten or aqueous ionic compounds using direct current.',
+    subheadings: [{'title': 'C4.1 Electrolysis Products & Half-Equations (Extended)', 'body': 'Cations move to the negative cathode; anions move to the positive anode.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Core Products**: Molten $\\text{PbBr}_2$ -> Pb (cathode), $\\text{Br}_2$ (anode); Conc. $\\text{NaCl}(aq)$ -> $\\text{H}_2$ (cathode), $\\text{Cl}_2$ (anode); Dilute $\\text{H}_2\\text{SO}_4$ -> $\\text{H}_2$ & $\\text{O}_2$.', '**Hydrogen–Oxygen Fuel Cell**: Produces electricity + water only. **Half-Equations**: Cathode reduction ($+ e^-$); Anode oxidation ($- e^-$).']}], 'examinerTips': ['Remember **PANIC**: Positive Anode, Negative Is Cathode.'], 'commonMistakes': ['Saying electrons flow through the electrolyte—**ions** carry charge through the liquid.'], 'recap': ['State the products at each electrode during electrolysis of molten lead(II) bromide. [2]']}],
+  },
+  {
+    number: 21,
+    title: 'C5 Chemical energetics',
+    section: 'Chemistry — Section C5',
+    topic: 'C5.1 Exothermic & Endothermic Reactions',
+    intro: 'Chemical reactions transfer thermal energy between system and surroundings.',
+    subheadings: [{'title': 'C5.1 Exo/Endothermic & Bond Energies', 'body': 'Exothermic reactions release heat ($\\Delta H < 0$); endothermic reactions absorb heat ($\\Delta H > 0$).', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Energy Profiles**: Exothermic (products lower than reactants, temp rises); Endothermic (products higher, temp drops); **activation energy $E_a$**. **Bond Energies**: $\\Delta H = \\sum(\\text{broken}) - \\sum(\\text{formed})$.']}], 'examinerTips': ['Use **BEND–MEX**: Breaking = Endothermic ($+$), Making = Exothermic ($-$).'], 'commonMistakes': ['Confusing exothermic (surroundings get hotter) with endothermic.'], 'recap': ['Define activation energy. [2]']}],
+  },
+  {
+    number: 22,
+    title: 'C6 Chemical reactions',
+    section: 'Chemistry — Section C6',
+    topic: 'C6.1 Rates, C6.2 Reversible Reactions & C6.3 Redox',
+    intro: 'Collision theory explains reaction rates; reversible reactions reach dynamic equilibrium in closed systems.',
+    subheadings: [{'title': 'C6.1–C6.3 Rates, Equilibrium & Redox', 'body': 'Concentration, temperature, surface area, and catalysts govern collision rate and energy.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Rates**: Increase with higher temp, concentration/pressure, surface area, catalyst (lowers $E_a$). Temp increases BOTH collision frequency AND fraction with $E \\ge E_a$.', '**Reversible & Redox**: Hydrated/anhydrous $\\text{CuSO}_4$; **OILRIG** (Oxidation Is Loss, Reduction Is Gain of electrons / oxygen). **Equilibrium**: Forward rate $=$ reverse rate; Le Chatelier shifts.']}], 'examinerTips': ['Explain catalysts via an **alternative pathway with lower activation energy**.'], 'commonMistakes': ['Saying a catalyst increases total product yield.'], 'recap': ['State two factors that increase the rate of reaction between marble chips and HCl. [2]']}],
+  },
+  {
+    number: 23,
+    title: 'C7 Acids, bases and salts',
+    section: 'Chemistry — Section C7',
+    topic: 'C7.1 Properties of acids/bases, C7.2 Oxides & C7.3 Salt preparation',
+    intro: 'Acids donate $\\text{H}^+$ ions and react with bases, metals, and carbonates to form salts.',
+    subheadings: [{'title': 'C7.1–C7.3 Acids, Oxides & Salt Preparation', 'body': 'Neutralization, oxide classification, and matched synthesis routes.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Reactions**: Acid + Metal -> Salt + $\\text{H}_2$; Acid + Base -> Salt + $\\text{H}_2\\text{O}$; Acid + Carbonate -> Salt + $\\text{H}_2\\text{O} + \\text{CO}_2$.', '**Oxides & Salts**: Basic (metal), Acidic (non-metal), **Amphoteric** ($\\text{Al}_2\\text{O}_3, \\text{ZnO}$); Salts via **titration** (Group I), **excess solid + filter** (CuSO₄), or **precipitation** (insoluble salts).']}], 'examinerTips': ['Always use **titration** for soluble Group I/ammonium salts.'], 'commonMistakes': ['Forgetting $\\text{CO}_2$ gas in acid + carbonate.'], 'recap': ['Describe how to prepare pure dry crystals of copper(II) sulfate from copper(II) oxide. [4]']}],
+  },
+  {
+    number: 24,
+    title: 'C8 The Periodic Table',
+    section: 'Chemistry — Section C8',
+    topic: 'C8.1 Arrangement, C8.2 Group I, C8.3 Group VII, C8.4 Transition & C8.5 Noble Gases',
+    intro: 'Elements are arranged by proton number; group number equals outer-shell electrons.',
+    subheadings: [{'title': 'C8.1–C8.5 Group I, Group VII, Transition Metals & Noble Gases', 'body': 'Electronic configuration predicts reactivity trends across the Periodic Table.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Group I**: Soft, float, vigorous with water -> $\\text{MOH} + \\text{H}_2$; **more reactive down group**.', '**Group VII**: Diatomic, darker/higher b.p. down group; **less reactive down group**; halogen displacement.', '**Transition & Group VIII**: Transition metals (high density/m.p., **coloured compounds**, **catalysts**, variable oxidation states); Noble gases (full outer shell, unreactive).']}], 'examinerTips': ['Note Group I and Group VII reactivity trends run in **opposite** directions.'], 'commonMistakes': ['Saying halogens get more reactive down Group VII.'], 'recap': ['Explain why potassium is more reactive than sodium. [3]']}],
+  },
+  {
+    number: 25,
+    title: 'C9 Metals',
+    section: 'Chemistry — Section C9',
+    topic: 'C9.1 Properties, C9.2 Reactivity series, C9.3 Extraction & C9.4 Corrosion',
+    intro: 'Metal reactivity dictates extraction method (carbon reduction vs electrolysis) and rust protection.',
+    subheadings: [{'title': 'C9.1–C9.4 Alloys, Reactivity, Extraction & Rusting', 'body': 'Disrupting metallic layers hardens alloys, while zinc protects iron sacrificially.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Alloys**: Harder than pure metals because **different-sized atoms** stop layers from **sliding**.', '**Extraction**: Above carbon (Al via **cryolite** electrolysis) vs below carbon (Fe in **blast furnace** with coke & limestone).', '**Rusting**: Iron + **oxygen + water**; prevented by barrier (paint/oil) or **galvanizing** (zinc sacrificial protection).']}], 'examinerTips': ['Explain cryolite lowers $\\text{Al}_2\\text{O}_3$ melting point and saves electrical energy.'], 'commonMistakes': ['Omitting water or oxygen when stating conditions for rusting.'], 'recap': ['Explain why steel is harder than pure iron. [2]']}],
+  },
+  {
+    number: 26,
+    title: 'C10 Chemistry of the environment',
+    section: 'Chemistry — Section C10',
+    topic: 'C10.1 Water & C10.2 Air quality and climate',
+    intro: 'Clean water tests, water treatment, air pollutants, and greenhouse warming.',
+    subheadings: [{'title': 'C10.1–C10.2 Water, Pollutants & Greenhouse Effect', 'body': 'Chemical tests verify water purity while catalytic converters and low-sulfur fuels curb pollution.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Water**: Turns anhydrous $\\text{CuSO}_4$ white->blue or $\\text{CoCl}_2$ blue->pink; purified via **filtration + carbon + chlorination**.', '**Air**: 78% $\\text{N}_2$, 21% $\\text{O}_2$, 1% Ar/CO₂; pollutants **CO** (toxic), **SO₂/NOₓ** (acid rain), **CO₂/CH₄** (greenhouse gases). **Catalytic converter**: $2\\text{CO} + 2\\text{NO} \\to 2\\text{CO}_2 + \\text{N}_2$.']}], 'examinerTips': ['Distinguish **CO** (toxic, incomplete combustion) from **CO₂** (greenhouse gas).'], 'commonMistakes': ['Saying chlorine filters dirt out of water—chlorine **kills bacteria**.'], 'recap': ['State the two chemical tests for the presence of water. [2]']}],
+  },
+  {
+    number: 27,
+    title: 'C11 Experimental techniques and chemical analysis',
+    section: 'Chemistry — Section C11',
+    topic: 'C11.1–C11.3 Apparatus, Separation, Chromatography & Ion/Gas Tests',
+    intro: 'Laboratory separation methods and qualitative cation/anion/gas identification.',
+    subheadings: [{'title': 'C11.1–C11.3 Separation & Qualitative Analysis', 'body': 'Distillation, crystallization, chromatography ($R_f$), flame tests, and precipitate tests.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Separation**: Simple/fractional distillation, filtration, crystallization, chromatography ($R_f = \\frac{\\text{spot}}{\\text{solvent}}$).', '**Gas Tests**: $\\text{H}_2$ (pop), $\\text{O}_2$ (relights), $\\text{CO}_2$ (milky limewater), $\\text{Cl}_2$ (bleaches damp litmus), $\\text{NH}_3$ (damp red litmus blue).', '**Ion Tests**: $\\text{NaOH}(aq)$ ($\\text{Cu}^{2+}$ blue, $\\text{Fe}^{2+}$ green, $\\text{Fe}^{3+}$ red-brown); $\\text{AgNO}_3 + \\text{HNO}_3$ ($\\text{Cl}^-$ white, $\\text{Br}^-$ cream, $\\text{I}^-$ yellow); $\\text{BaCl}_2 + \\text{HCl}$ ($\\text{SO}_4^{2-}$ white).']}], 'examinerTips': ['Draw chromatography baselines in **pencil**, never ink.'], 'commonMistakes': ['Forgetting to acidify silver nitrate or barium chloride tests.'], 'recap': ['Describe a chemical test to distinguish chloride ions from sulfate ions. [3]']}],
+  },
+  {
+    number: 28,
+    title: 'C12 Organic chemistry',
+    section: 'Chemistry — Section C12',
+    topic: 'C12.1 Fuels, C12.2 Alkanes, C12.3 Alkenes, C12.4 Alcohols/Acids & C12.5 Polymers',
+    intro: 'Crude oil fractional distillation, homologous series, cracking, and hydrocarbon testing.',
+    subheadings: [{'title': 'C12.1–C12.5 Hydrocarbons, Alcohols & Polymers', 'body': 'Fractional distillation separates crude oil by boiling point; alkenes decolorize bromine water.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Fractional Distillation & Cracking**: Refinery gas -> gasoline -> kerosene -> diesel -> bitumen; cracking breaks long alkanes into short alkanes + **alkenes**.', '**Alkanes ($C_nH_{2n+2}$) vs Alkenes ($C_nH_{2n}$)**: Alkenes have $C=C$ and turn **orange bromine water colourless**.', '**Alcohols, Carboxylic Acids & Polymers**: Ethanol (hydration of ethene vs fermentation); ethanoic acid; **addition polymerization** opens $C=C$ double bonds.']}], 'examinerTips': ["Write **orange to colourless** (never 'clear') for the bromine water test."], 'commonMistakes': ['Leaving a $C=C$ double bond inside an addition polymer repeat unit.'], 'recap': ['Describe how to distinguish ethane from ethene chemically. [2]']}],
+  },
+  {
+    number: 29,
+    title: 'P1 Motion, forces and energy',
+    section: 'Physics — Section P1',
+    topic: 'P1.1–P1.8 Measurement, Motion, Mass/Weight, Density, Forces, Energy & Pressure',
+    intro: 'Quantifying motion graphs, forces ($F=ma$), momentum, energy conservation, efficiency, and pressure.',
+    subheadings: [{'title': 'P1.1–P1.4 Measurement, Motion Graphs, Mass/Weight & Density', 'body': 'Scalar/vector quantities, speed–time graphs, gravitational weight, and density.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Motion**: $v = d/t$, $a = (v-u)/t$; distance–time gradient = speed; speed–time gradient = acceleration & area = distance.', '**Mass, Weight & Density**: $W = mg$ ($g \\approx 9.8$ or $10\\text{ N/kg}$); $\\rho = m/V$.']}], 'examinerTips': ['Remember area under a **speed–time** graph gives distance, NOT under a distance–time graph.'], 'commonMistakes': ['Confusing mass ($\text{kg}$) with weight ($\text{N}$).'], 'recap': ['Calculate the density of a $250\\text{ g}$ block of volume $50\\text{ cm}^3$. [2]']}, {'title': 'P1.5–P1.8 Forces, Momentum, Energy, Power & Pressure', 'body': "Resultant forces, moments, Hooke's law, energy conservation, and fluid pressure.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Forces & Moments**: $\\text{Moment} = F d_\\perp$ (equilibrium: clockwise = anticlockwise); Hooke's Law $F = kx$. $F=ma$; terminal velocity; Momentum $p=mv$ conserved, impulse $F\\Delta t = \\Delta p$.", '**Energy & Pressure**: $W = Fd$, $P = E/t$, $P = F/A$. $E_k = \\frac{1}{2}mv^2$, $E_p = mg\\Delta h$; Liquid $P = h\\rho g$.']}], 'examinerTips': ['Use **perpendicular** distance from the pivot in moment calculations.'], 'commonMistakes': ['Forgetting to square $v$ in $\\frac{1}{2}mv^2$.'], 'recap': ['State the principle of moments for a body in equilibrium. [2]']}],
+  },
+  {
+    number: 30,
+    title: 'P2 Thermal physics',
+    section: 'Physics — Section P2',
+    topic: 'P2.1 Kinetic particle model, P2.2 Thermal properties & P2.3 Transfer',
+    intro: 'Particle motion explains gas pressure, evaporation, specific heat capacity, and heat transfer.',
+    subheadings: [{'title': 'P2.1–P2.3 Gas Pressure, Heat Capacity & Heat Transfer', 'body': 'Molecular collisions, phase plateaus, conduction, convection, and infrared radiation.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Particle Model & Thermal**: Gas pressure from wall collisions; evaporation cools via highest-energy escape. Boyle's Law $p_1 V_1 = p_2 V_2$; $E = mc\\Delta T$; latent heat breaks bonds at constant temp.", '**Heat Transfer**: **Conduction** (metals/free electrons), **Convection** (warm less-dense fluid rises), **Radiation** (IR in vacuum; dull black = best emitter/absorber, shiny = best reflector).']}], 'examinerTips': ['Explain convection via **expansion -> lower density -> rising**.'], 'commonMistakes': ["Saying 'heat rises' without mentioning **less-dense fluid rising**."], 'recap': ['Explain why a vacuum flask has silvered walls and a vacuum gap. [3]']}],
+  },
+  {
+    number: 31,
+    title: 'P3 Waves',
+    section: 'Physics — Section P3',
+    topic: 'P3.1 General waves, P3.2 Light, P3.3 EM spectrum & P3.4 Sound',
+    intro: 'Waves transfer energy via $v=f\\lambda$, exhibiting reflection, refraction, diffraction, and sound echoes.',
+    subheadings: [{'title': 'P3.1–P3.4 Waves, Light Optics, EM Spectrum & Sound', 'body': "Transverse/longitudinal waves, Snell's Law, TIR, lenses, EM uses, and echoes.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Waves & Light**: $v=f\\lambda$; reflection ($i=r$); refraction toward normal in denser glass; converging lens. **Snell's Law** $n = \\frac{\\sin i}{\\sin r} = \\frac{1}{\\sin c}$; **TIR** (denser->less dense, $i>c$); **Diffraction** max when gap $\\approx \\lambda$.", '**EM & Sound**: Radio–Gamma order (all $3\\times 10^8\\text{ m/s}$ in vacuum); Sound $20–20\\,000\\text{ Hz}$, needs medium, echo $d = vt/2$.']}], 'examinerTips': ['Measure all light angles from the **normal** and divide by $2$ in echoes.'], 'commonMistakes': ['Linking loudness to frequency instead of **amplitude**.'], 'recap': ['State the two conditions required for total internal reflection. [2]']}],
+  },
+  {
+    number: 32,
+    title: 'P4 Electricity and magnetism',
+    section: 'Physics — Section P4',
+    topic: 'P4.1–P4.5 Magnetism, Circuits, Power, Safety & Electromagnetism',
+    intro: "Series/parallel circuits, Ohm's law, electrical safety, motors, and transformers.",
+    subheadings: [{'title': 'P4.1–P4.3 Charge, Circuits & Electrical Safety', 'body': 'Current, potential difference, resistance, and fuse/breaker protection.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Circuits**: $I=Q/t$, $R=V/I$; series ($I$ same, $V$ splits) vs parallel ($V$ same, $I$ splits, lower $R_T$). $\\frac{1}{R_T}=\\frac{1}{R_1}+\\frac{1}{R_2}$; $P=IV=I^2R$; $E=IVt$; potential dividers.', '**Safety**: Fuses, circuit breakers, earthing metal cases, double insulation.']}], 'examinerTips': ['Ammeters connect in **series**; voltmeters in **parallel**.'], 'commonMistakes': ['Saying parallel resistors increase total resistance.'], 'recap': ['Calculate the total resistance of a $6\\,\\Omega$ and $3\\,\\Omega$ resistor in parallel. [2]']}, {'title': 'P4.4–P4.5 Magnetism, Motors & Transformers', 'body': "Electromagnets, Fleming's Left-Hand Rule, induction, and high-voltage grid transmission.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Magnetism & Induction**: Soft iron electromagnets; motor effect (**Fleming's Left-Hand Rule**); **Transformers** $\\frac{V_p}{V_s}=\\frac{N_p}{N_s}$; high voltage cuts $I$ and $I^2R$ heat loss."]}], 'examinerTips': ['Explain transformers require **AC** to produce changing magnetic flux.'], 'commonMistakes': ['Saying transformers work with steady DC.'], 'recap': ['Explain why electrical power is transmitted at high voltage. [3]']}],
+  },
+  {
+    number: 33,
+    title: 'P5 Nuclear physics',
+    section: 'Physics — Section P5',
+    topic: 'P5.1 Nuclear atom & P5.2 Radioactivity',
+    intro: 'Atomic nuclei emit $\\alpha, \\beta, \\gamma$ radiation randomly with a fixed half-life.',
+    subheadings: [{'title': 'P5.1–P5.2 Nuclide Notation, Radiation & Half-Life', 'body': 'Ionizing/penetration properties, background correction, and balanced decay equations.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Emissions**: $\\alpha$ ($^4_2\\text{He}$, paper, high ionizing); $\\beta^-$ (fast $e^-$, Al, medium); $\\gamma$ (EM wave, thick lead, weak).', '**Half-Life**: Time for count rate/undecayed nuclei to halve (subtract **background** first!). **Equations**: $\\alpha$ ($A-4, Z-2$); $\\beta^-$ ($A$ same, $Z+1$).']}], 'examinerTips': ['Always subtract **background radiation** before halving count rates.'], 'commonMistakes': ['Decreasing $Z$ instead of adding $+1$ in $\\beta^-$ decay.'], 'recap': ['A sample reads $210\\text{ cpm}$ (background $10\\text{ cpm}$) and has half-life $4\\text{ h}$. Find reading after $8\\text{ h}$. [3]']}],
+  }
 ];
 
 export const COMBINED_SCIENCE_CORE: SubjectNotes = {

@@ -6,9 +6,9 @@ describe("Cambridge IGCSE Co-ordinated Sciences (0973) Core & Extended", () => {
     ["Core", CO_ORDINATED_SCIENCES_CORE, "co-ordinated-sciences-core"],
     ["Extended", CO_ORDINATED_SCIENCES_EXTENDED, "co-ordinated-sciences"],
   ] as const) {
-    it(`${tierLabel} tier should have correct metadata and 6 sequential chapters`, () => {
+    it(`${tierLabel} tier should have correct metadata and 37 sequential chapters`, () => {
       expect(subj.id).toBe(expectedId);
-      expect(subj.chapters.length).toBe(6);
+      expect(subj.chapters.length).toBe(37);
       subj.chapters.forEach((ch, idx) => {
         expect(ch.number).toBe(idx + 1);
         expect(ch.title.length).toBeGreaterThan(5);

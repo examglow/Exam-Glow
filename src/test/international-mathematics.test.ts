@@ -6,9 +6,9 @@ describe("Cambridge IGCSE International Mathematics (0607) Core & Extended", () 
     ["Core", INTERNATIONAL_MATHEMATICS_CORE, "international-mathematics-core"],
     ["Extended", INTERNATIONAL_MATHEMATICS_EXTENDED, "international-mathematics"],
   ] as const) {
-    it(`${tierLabel} tier should have correct metadata and 6 sequential chapters`, () => {
+    it(`${tierLabel} tier should have correct metadata and 10 sequential chapters`, () => {
       expect(subj.id).toBe(expectedId);
-      expect(subj.chapters.length).toBe(6);
+      expect(subj.chapters.length).toBe(10);
       subj.chapters.forEach((ch, idx) => {
         expect(ch.number).toBe(idx + 1);
         expect(ch.title.length).toBeGreaterThan(5);

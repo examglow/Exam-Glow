@@ -1,680 +1,475 @@
 import type { SubjectNotes, Chapter } from "./types";
 
 /**
- * Cambridge IGCSE International Mathematics (0607) 2028–2030 Syllabus Notes
- * Both Core (Papers 1, 3, 5) and Extended (Papers 2, 4, 6) tiers.
- * Covers all 10 topics: Number, Algebra, Functions, Coordinate Geometry, Geometry,
- * Mensuration, Trigonometry, Transformations & Vectors, Probability, Statistics + Investigation/Modelling.
+ * Cambridge IGCSE International Mathematics (0607) Syllabus Notes
+ * Full 10-chapter specification (1 chapter per syllabus topic) for both Core and Extended tiers.
  * Strictly text-only with zero figures.
  */
 
 const CORE_CHAPTERS: Chapter[] = [
   {
     number: 1,
-    title: "Number & Algebra (Core)",
-    section: "Topics 1 & 2 — Core",
-    topic: "Number Operations, Percentages, Standard Form, Linear Equations & Inequalities",
-    intro:
-      "Core Topics 1 and 2 develop fluency in non-calculator arithmetic (Paper 1) and Graphic Display Calculator (GDC) problem-solving (Paper 3). Candidates master number properties, percentages, standard form, algebraic manipulation, linear/simultaneous equations, and sequences.",
+    title: 'Number (Core)',
+    section: 'Topic 1',
+    topic: '1.1–1.4 Number Systems, Percentages, Standard Form & Surds',
+    intro: 'Topic 1 covers Core/Extended number fluency for Paper 1/2 (non-calc) and Paper 3/4 (GDC).',
     subheadings: [
-      {
-        title: "Number Properties, Percentages & Standard Form",
-        body: "Exact arithmetic, rounding, percentages, and standard form underpin all numerical modelling.",
-        groups: [
-          {
-            subTitle: "Core Number Essentials",
-            bullets: [
-              "**Number Types**: Primes, HCF/LCM via prime factor trees, squares/cubes, rational vs irrational numbers.",
-              "**Fractions, Decimals, Percentages & Ratio**: Simple & compound interest ($A = P(1 + \frac{r}{100})^n$), percentage increase/decrease, reverse percentages, dividing in a ratio.",
-              "**Standard Form & Estimation**: $a \times 10^n$ ($1 \le a < 10$); rounding to decimal places and significant figures (1 s.f. estimation in Paper 1).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "In Paper 1 (non-calculator), use 1 significant figure rounding to verify whether answers are sensible.",
-          "For percentage change, always divide by the **original** value, never the new value.",
-        ],
-        commonMistakes: [
-          "Finding 15% of the final sale price instead of reversing a percentage discount (divide by $0.85$).",
-          "Leaving $a = 12.4 \times 10^3$ in non-standard form instead of $1.24 \times 10^4$.",
-        ],
-        recap: [
-          "Accurate fraction/percentage arithmetic, reverse percentages, and standard form anchor Core Number.",
-        ],
-      },
-      {
-        title: "Algebraic Manipulation, Equations & Sequences",
-        body: "Rearranging formulas and solving linear and simultaneous equations express quantitative relationships.",
-        groups: [
-          {
-            subTitle: "Core Algebra",
-            bullets: [
-              "**Expressions & Indices**: Expanding single/double brackets, factorizing common factors, integer index laws ($a^m \times a^n = a^{m+n}$, $(a^m)^n = a^{mn}$, $a^0 = 1$).",
-              "**Linear Equations, Inequalities & Simultaneous Equations**: Balancing linear equations, representing inequalities on number lines, solving two linear simultaneous equations by elimination/substitution.",
-              "**Sequences**: Linear ($n$-th term $= dn + c$), square, cube, and triangle sequences.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Check simultaneous equation solutions by substituting both $x$ and $y$ back into the second original equation.",
-          "Remember to flip the inequality sign whenever multiplying or dividing both sides by a negative number.",
-        ],
-        commonMistakes: [
-          "Expanding $(x + 3)^2$ as $x^2 + 9$ instead of $x^2 + 6x + 9$.",
-          "Forgetting to flip $<$ to $>$ when dividing by $-2$.",
-        ],
-        recap: [
-          "Index laws, bracket expansion, linear/simultaneous solving, and $n$-th term formulas form Core Algebra.",
-        ],
-      },
-    ],
+    {
+      title: '1.1 Types of Number, HCF/LCM & Powers/Roots',
+      body: 'Classify natural numbers, integers, primes, squares, cubes, rational and irrational numbers, and compute HCF/LCM via prime factor trees.',
+      groups: [{'subTitle': 'Number Classification & Prime Factors', 'bullets': ['**Sets of Numbers**: Natural ($1,2,3,\\dots$), Integers ($\\mathbb{Z}$), Primes ($2,3,5,7,11,\\dots$), Rational ($p/q$), Irrational ($\\sqrt{2}, \\pi$).', '**HCF & LCM**: Write prime factorizations; HCF = product of common lowest powers; LCM = product of all highest powers.']}],
+      examinerTips: ['Remember $1$ is NOT a prime number (primes have exactly two distinct factors).'],
+      commonMistakes: ['Confusing HCF (smaller, shared) with LCM (larger, multiple).'],
+      recap: ['Express $360$ as a product of prime factors. [2]', 'Find the HCF and LCM of $48$ and $180$. [3]'],
+    },
+    {
+      title: '1.2 Fractions, Decimals, Percentages, Interest & Ratio',
+      body: 'Convert between fractions, decimals, and percentages; calculate percentage change, reverse percentages, simple/compound interest, and proportional ratios.',
+      groups: [{'subTitle': 'Percentages & Interest', 'bullets': ['**Percentage Change**: $\\frac{\\text{change}}{\\text{original}} \\times 100\\%$; **Reverse Percentage**: divide final amount by $(1 \\pm r)$.', '**Interest**: Simple $I = \\frac{PRT}{100}$; Compound $A = P(1 + \\frac{r}{100})^n$.']}],
+      examinerTips: ['Always divide by the ORIGINAL value for percentage increase/decrease.'],
+      commonMistakes: ['Taking $15\\%$ of the discounted price instead of dividing by $0.85$.'],
+      recap: ['A jacket costs $\\$68$ after a $15\\%$ discount. Find the original price. [3]'],
+    },
+    {
+      title: '1.3 Standard Form (Scientific Notation), Estimation & Limits of Accuracy',
+      body: 'Write numbers as $a \\times 10^n$ ($1 \\le a < 10$), round to d.p. or s.f., and estimate non-calculator answers.',
+      groups: [{'subTitle': 'Standard Form & Accuracy', 'bullets': ['**Standard Form**: $a \\times 10^n$ where $1 \\le a < 10$ and $n \\in \\mathbb{Z}$.', '**Estimation**: Round every value to 1 significant figure in non-calculator checks.']}],
+      examinerTips: ['Adjust the power of 10 whenever shifting the decimal point after multiplying.'],
+      commonMistakes: ['Leaving $24 \\times 10^5$ unnormalized instead of $2.4 \\times 10^6$.'],
+      recap: ['Calculate $(3.2 \\times 10^4) \\times (5 \\times 10^{-2})$ in standard form. [2]'],
+    }
+  ],
   },
   {
     number: 2,
-    title: "Functions & Coordinate Geometry (Core)",
-    section: "Topics 3 & 4 — Core",
-    topic: "Function Notation, Linear/Quadratic Graphs, Gradient, Midpoint & Distance",
-    intro:
-      "Core Topics 3 and 4 connect algebraic rules to graphical behaviour using both manual sketching and the Graphic Display Calculator (GDC) to inspect intercepts, gradients, and vertices.",
+    title: 'Algebra (Core)',
+    section: 'Topic 2',
+    topic: '2.1–2.3 Expressions, Equations, Inequalities & Sequences',
+    intro: 'Topic 2 builds algebraic manipulation, equation solving, and sequence patterns.',
     subheadings: [
-      {
-        title: "Functions and GDC Graph Analysis",
-        body: "Understanding input-output mapping and recognizing linear, quadratic, and reciprocal curve shapes.",
-        groups: [
-          {
-            subTitle: "Core Functions & Graphs",
-            bullets: [
-              "**Function Notation**: $f(x) = 2x - 5$; evaluating $f(3) = 1$; domain (valid inputs $x$) and range (outputs $y$).",
-              "**Graph Shapes**: Linear ($y = mx + c$), Quadratic ($y = ax^2 + bx + c$ U-shape or n-shape parabola with line of symmetry and vertex), Reciprocal ($y = k/x$ hyperbola with asymptotes).",
-              "**GDC Skills**: Plotting $y = f(x)$, finding $x$-intercepts (zeros/roots), $y$-intercept, vertex, and solving $f(x) = g(x)$ by intersection.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "When sketching a GDC graph onto your exam paper, clearly label axes intercepts and turning points rather than drawing a rough curve.",
-          "Set an appropriate viewing window (Xmin/Xmax, Ymin/Ymax) on your GDC so the vertex and all intercepts are visible.",
-        ],
-        commonMistakes: [
-          "Evaluating $f(3)$ as $3 \times f$ instead of substituting $x = 3$ into the expression.",
-          "Forgetting that a reciprocal graph $y = 1/x$ never touches the axes (asymptotes at $x=0, y=0$).",
-        ],
-        recap: [
-          "Function evaluation and GDC intersection/vertex finding connect algebraic equations to visual graphs.",
-        ],
-      },
-      {
-        title: "Coordinate Geometry of Straight Lines",
-        body: "Calculating gradients, midpoints, segment lengths, and parallel line equations on the Cartesian plane.",
-        groups: [
-          {
-            subTitle: "Lines in 2D",
-            bullets: [
-              "**Gradient**: $m = \frac{y_2 - y_1}{x_2 - x_1}$; positive slopes up, negative slopes down, horizontal $m = 0$, vertical undefined.",
-              "**Midpoint & Distance**: Midpoint $(\frac{x_1+x_2}{2}, \frac{y_1+y_2}{2})$; Distance $\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$.",
-              "**Equation of a Line**: $y = mx + c$; **parallel lines** share the exact same gradient ($m_1 = m_2$).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Always rearrange equations like $2y + 4x = 10$ into $y = -2x + 5$ before reading off the gradient ($m = -2$).",
-          "Draw a quick coordinate sketch to check whether your gradient should be positive or negative.",
-        ],
-        commonMistakes: [
-          "Computing gradient upside down as $\frac{\Delta x}{\Delta y}$ instead of $\frac{\Delta y}{\Delta x}$.",
-          "Subtracting coordinates instead of adding them in the midpoint formula.",
-        ],
-        recap: [
-          "Gradient, midpoint, distance, and $y = mx + c$ describe straight-line geometry cleanly.",
-        ],
-      },
-    ],
+    {
+      title: '2.1 Algebraic Manipulation, Brackets & Factorisation',
+      body: 'Collect like terms, expand single/double brackets, and factorize linear and quadratic expressions.',
+      groups: [{'subTitle': 'Expanding & Factorising', 'bullets': ['**Common Factor & Difference of Two Squares**: $a^2 - b^2 = (a-b)(a+b)$.', '**Quadratics**: $x^2 + bx + c = (x+p)(x+q)$.']}],
+      examinerTips: ['Check factorizations by mentally expanding brackets back out.'],
+      commonMistakes: ['Expanding $(x+4)^2$ as $x^2+16$ instead of $x^2+8x+16$.'],
+      recap: ['Factorize completely $3x^2 - 27$. [2]'],
+    },
+    {
+      title: '2.2 Equations, Inequalities & Formulae',
+      body: 'Solve linear equations, simultaneous linear equations, linear inequalities, and change the subject of a formula.',
+      groups: [{'subTitle': 'Solving & Rearranging', 'bullets': ['**Simultaneous Linear**: Balance coefficients to eliminate or substitute.', '**Inequalities**: Flip sign when multiplying/dividing by a negative.']}],
+      examinerTips: ['Substitute both $x$ and $y$ back into the second equation to verify.'],
+      commonMistakes: ['Forgetting to reverse $<$ when dividing by $-3$.'],
+      recap: ['Solve $2x + 3y = 13$ and $5x - y = 7$. [3]'],
+    },
+    {
+      title: '2.3 Sequences & Indices',
+      body: 'Find $n$-th terms of linear and quadratic/geometric sequences and apply index laws.',
+      groups: [{'subTitle': 'Sequences, Indices & Proportion', 'bullets': ['**Index Laws**: $a^m a^n = a^{m+n}$, $a^0 = 1$, $a^{-n} = 1/a^n$.', '**Sequences**: Linear $dn+c$.']}],
+      examinerTips: ['Check your $n$-th term formula on $n=1, 2, 3$.'],
+      commonMistakes: ['Cancelling terms across $+$ signs in algebraic fractions.'],
+      recap: ['Find the $n$-th term of $5, 9, 13, 17, \\dots$ [2]'],
+    }
+  ],
   },
   {
     number: 3,
-    title: "Geometry & Mensuration (Core)",
-    section: "Topics 5 & 6 — Core",
-    topic: "Angle Properties, Polygons, Circles, Area, Volume & Surface Area",
-    intro:
-      "Core Topics 5 and 6 cover Euclidean angle rules, symmetry, similar triangles, circle basics, perimeter/area of 2D shapes, and surface area/volume of prisms, cylinders, and cones.",
+    title: 'Functions (Core)',
+    section: 'Topic 3',
+    topic: '3.1–3.2 Function Notation, GDC Graphs & Transformations',
+    intro: 'Topic 3 connects algebraic functions to GDC graph analysis.',
     subheadings: [
-      {
-        title: "Angles, Polygons, Similarity & Circle Basics",
-        body: "Geometric reasoning combines parallel-line rules, polygon sums, and similarity scale factors.",
-        groups: [
-          {
-            subTitle: "Core Geometry",
-            bullets: [
-              "**Angle Rules**: Straight line ($180^\circ$), around a point ($360^\circ$), vertically opposite (equal), parallel lines (alternate Z, corresponding F, co-interior C $= 180^\circ$).",
-              "**Polygons**: Interior angle sum $= (n-2)\times 180^\circ$; exterior angle sum $= 360^\circ$; regular exterior $= \frac{360^\circ}{n}$.",
-              "**Similarity & Congruence**: Congruent = identical shape & size (SSS, SAS, ASA, RHS); Similar = equal angles, corresponding sides in constant ratio $k$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Always state the exact geometric reason alongside your angle calculation (e.g., 'alternate angles are equal', 'angles on a straight line sum to 180°').",
-          "Use exterior angle $= 360^\circ / n$ to find the number of sides of a regular polygon quickly.",
-        ],
-        commonMistakes: [
-          "Calling co-interior angles 'equal'—they add up to $180^\circ$.",
-          "Confusing interior and exterior angles of a polygon.",
-        ],
-        recap: [
-          "Parallel-line rules, polygon sums, and similarity scale factors underpin Core Geometry.",
-        ],
-      },
-      {
-        title: "Perimeter, Area, Volume & Surface Area",
-        body: "Applying mensuration formulas accurately to compound shapes, sectors, and 3D solids.",
-        groups: [
-          {
-            subTitle: "Core Mensuration",
-            bullets: [
-              "**2D Shapes**: Trapezium $\frac{1}{2}(a+b)h$; Circle $C = 2\pi r$, $A = \pi r^2$; Arc length $= \frac{\theta}{360} \times 2\pi r$; Sector area $= \frac{\theta}{360} \times \pi r^2$.",
-              "**3D Solids**: Prism $V = \text{cross-sectional area} \times l$; Cylinder $V = \pi r^2 h$, curved $SA = 2\pi r h$; Pyramid/Cone $V = \frac{1}{3}Ah$; Sphere $V = \frac{4}{3}\pi r^3$, $SA = 4\pi r^2$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Check whether the question gives **diameter** or **radius** before substituting into $\pi r^2$ or $\pi r^2 h$.",
-          "Leave answers in exact form ($\pi$) when asked, or round to 3 significant figures at the very end.",
-        ],
-        commonMistakes: [
-          "Using diameter instead of radius in circle area and cylinder volume formulas.",
-          "Forgetting to include the flat circular base when asked for the **total** surface area of a closed cylinder ($2\pi r h + 2\pi r^2$) or cone.",
-        ],
-        recap: [
-          "Distinguishing radius from diameter and curved vs total surface area secures full mensuration marks.",
-        ],
-      },
-    ],
+    {
+      title: '3.1 Function Notation, Domain & Range',
+      body: 'Evaluate $f(x)$, identify domain (valid inputs) and range (outputs), and sketch linear, quadratic, and reciprocal curves.',
+      groups: [{'subTitle': 'Function Mapping', 'bullets': ['**Evaluation**: $f(3)$ substitutes $x=3$ into $f(x)$.', '**Curve Families**: Linear $mx+c$, Quadratic $ax^2+bx+c$ (parabola), Reciprocal $k/x$ (asymptotes $x=0, y=0$).']}],
+      examinerTips: ['Never draw sharp V-points at parabola vertices.'],
+      commonMistakes: ['Reading $f(3)$ as $3f$.'],
+      recap: ['Given $f(x) = 2x^2 - 3$, find $f(-2)$. [2]'],
+    }
+  ],
   },
   {
     number: 4,
-    title: "Trigonometry, Transformations & Vectors (Core)",
-    section: "Topics 7 & 8 — Core",
-    topic: "Pythagoras, Right-Angled SOHCAHTOA, Bearings, Transformations & 2D Vectors",
-    intro:
-      "Core Topics 7 and 8 apply Pythagoras's theorem and right-angled trigonometry to lengths, angles, and three-figure bearings, alongside geometric transformations and column vectors.",
+    title: 'Coordinate Geometry (Core)',
+    section: 'Topic 4',
+    topic: '4.1–4.2 Gradient, Length, Midpoint & Line Equations',
+    intro: 'Topic 4 connects algebra to Cartesian straight lines.',
     subheadings: [
-      {
-        title: "Pythagoras, SOHCAHTOA & Bearings",
-        body: "Right-angled triangles solve distances, heights, angles of elevation/depression, and compass bearings.",
-        groups: [
-          {
-            subTitle: "Core Trigonometry",
-            bullets: [
-              "**Pythagoras's Theorem**: $a^2 + b^2 = c^2$ ($c$ = hypotenuse opposite $90^\circ$).",
-              "**Right-Angled Trig**: $\sin\theta = \frac{O}{H}$, $\cos\theta = \frac{A}{H}$, $\tan\theta = \frac{O}{A}$; inverse trig ($\sin^{-1}, \cos^{-1}, \tan^{-1}$) finds angles.",
-              "**Bearings**: Always measured **clockwise from North** using **3 digits** (e.g., $045^\circ$).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Verify your GDC is set to **DEGREE** mode before every trigonometry question—radian mode ruins all trig answers!",
-          "Draw a North arrow at the 'FROM' point when finding a bearing 'of B from A'.",
-        ],
-        commonMistakes: [
-          "Adding squares instead of subtracting when finding a shorter side with Pythagoras ($a^2 = c^2 - b^2$).",
-          "Measuring bearings anticlockwise or writing 2 digits ($45^\circ$ instead of $045^\circ$).",
-        ],
-        recap: [
-          "Degree-mode SOHCAHTOA, Pythagoras, and clockwise 3-figure bearings solve right-angled spatial problems.",
-        ],
-      },
-      {
-        title: "Transformations & Column Vectors",
-        body: "Describing geometric movements precisely and adding/scaling 2D translation vectors.",
-        groups: [
-          {
-            subTitle: "Core Transformations & Vectors",
-            bullets: [
-              "**Four Transformations**: **Translation** (column vector $\binom{x}{y}$); **Reflection** (mirror line equation); **Rotation** (angle, clockwise/anticlockwise, centre); **Enlargement** (scale factor $k$, centre).",
-              "**Vectors**: Column notation $\binom{a}{b}$; addition/subtraction component-wise; scalar multiplication $k\binom{a}{b}$; magnitude $|\mathbf{v}| = \sqrt{a^2 + b^2}$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "When asked to *describe a single transformation*, always give ALL required details (e.g., 'Rotation, 90° clockwise, centre (1, 2)').",
-          "Never write two combined transformations when the question states 'single transformation'.",
-        ],
-        commonMistakes: [
-          "Omitting the centre of rotation or centre of enlargement.",
-          "Writing a translation vector horizontally like coordinates $(3, -2)$ instead of column form $\binom{3}{-2}$.",
-        ],
-        recap: [
-          "Complete transformation descriptions and component-wise vector arithmetic ensure full marks.",
-        ],
-      },
-    ],
+    {
+      title: '4.1 Gradient (Slope), Length & Midpoint',
+      body: 'Calculate gradient $m = \\frac{y_2-y_1}{x_2-x_1}$, segment length $\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$, and midpoint.',
+      groups: [{'subTitle': '2D Line Properties', 'bullets': ['**Equation**: $y = mx + c$ ($m$ = gradient, $c$ = $y$-intercept).', '**Parallel Lines**: $m_1 = m_2$.']}],
+      examinerTips: ['Rearrange $ax+by=c$ into $y=mx+c$ before reading off $m$.'],
+      commonMistakes: ['Computing $\\Delta x / \\Delta y$ upside down.'],
+      recap: ['Find the equation of the line through $(2, 5)$ parallel to $y = 3x - 1$. [3]'],
+    }
+  ],
   },
   {
     number: 5,
-    title: "Probability & Statistics (Core)",
-    section: "Topics 9 & 10 — Core",
-    topic: "Single/Combined Probability, Tree Diagrams, Averages, Scatter & Cumulative Diagrams",
-    intro:
-      "Core Topics 9 and 10 cover theoretical and relative probability, sample space and tree diagrams, measures of central tendency and spread, scatter diagrams with lines of best fit, and interpreting statistical charts.",
+    title: 'Geometry (Core)',
+    section: 'Topic 5',
+    topic: '5.1–5.2 Angles, Polygons, Similarity & Circle Theorems',
+    intro: 'Topic 5 develops Euclidean reasoning and geometric proof.',
     subheadings: [
-      {
-        title: "Probability & Tree Diagrams",
-        body: "Quantifying chance from $0$ to $1$ across independent and mutually exclusive events.",
-        groups: [
-          {
-            subTitle: "Core Probability",
-            bullets: [
-              "**Basic Laws**: $P(A') = 1 - P(A)$; **Mutually Exclusive (OR)** -> $P(A \text{ or } B) = P(A) + P(B)$; **Independent (AND)** -> $P(A \text{ and } B) = P(A) \times P(B)$.",
-              "**Relative Frequency & Expected Frequency**: $\text{Expected} = n \times P(A)$.",
-              "**Tree Diagrams**: Multiply along branches for 'AND' outcomes; add relevant final outcomes for 'OR'.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Check that probabilities on every set of branches from a single node sum to exactly $1$.",
-          "Write probabilities as exact fractions or decimals (never ratios like $1:4$ or words like '50-50').",
-        ],
-        commonMistakes: [
-          "Adding probabilities along tree branches instead of multiplying.",
-          "Giving expected frequency as a decimal fraction when whole-number estimates are requested, or forgetting $P(\text{at least one}) = 1 - P(\text{none})$.",
-        ],
-        recap: [
-          "Multiply along branches (AND) and add across outcomes (OR) to solve Core probability trees cleanly.",
-        ],
-      },
-      {
-        title: "Statistics: Averages, Spread & Scatter Graphs",
-        body: "Summarizing datasets and assessing bivariate correlation via GDC and hand-drawn charts.",
-        groups: [
-          {
-            subTitle: "Core Statistics",
-            bullets: [
-              "**Averages & Spread**: **Mean** ($\frac{\sum x}{n}$ or $\frac{\sum fx}{\sum f}$), **Median** (middle ordered value), **Mode** (most frequent), **Range** ($\max - \min$), **Interquartile Range** ($Q_3 - Q_1$).",
-              "**Scatter Diagrams**: Positive, negative, or zero correlation; line of best fit passes through $(\bar{x}, \bar{y})$ for **interpolation** (caution against **extrapolation**).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "In grouped frequency tables, calculate estimated mean using the **midpoint** of each class interval multiplied by its frequency.",
-          "Always use **mean/median** for comparing average performance and **range/IQR** for comparing consistency.",
-        ],
-        commonMistakes: [
-          "Dividing by the number of rows instead of total frequency $\sum f$ when finding the mean of a frequency table.",
-          "Finding the median without putting the numbers in ascending order first.",
-        ],
-        recap: [
-          "Accurate frequency-table means, IQR comparisons, and correlation analysis form Core Statistics.",
-        ],
-      },
-    ],
+    {
+      title: '5.1 Angles, Polygons & Parallel Lines',
+      body: 'Calculate unknown angles using straight-line, point, parallel-line (alternate, corresponding, co-interior), and polygon angle sum rules.',
+      groups: [{'subTitle': 'Angle Rules', 'bullets': ['**Parallel Lines**: Alternate (Z, equal), Corresponding (F, equal), Co-interior (C, sum $180^\\circ$).', '**Polygons**: Interior sum $(n-2)\\times 180^\\circ$; Exterior sum $360^\\circ$.']}],
+      examinerTips: ['Always state the exact geometric reason alongside every angle calculation.'],
+      commonMistakes: ['Saying co-interior angles are equal instead of summing to $180^\\circ$.'],
+      recap: ['Find the size of one interior angle of a regular octagon. [2]'],
+    },
+    {
+      title: '5.2 Congruence, Similarity & Symmetry',
+      body: 'Apply SSS/SAS/ASA/RHS congruence, similarity scale factors, and circle properties.',
+      groups: [{'subTitle': 'Similarity & Circles', 'bullets': ['**Similarity**: Equal angles and proportional sides $k$.', '**Circles**: Tangent $\\perp$ radius ($90^\\circ$), angle in semicircle $= 90^\\circ$.']}],
+      examinerTips: ['Spot isosceles triangles formed by two circle radii.'],
+      commonMistakes: ['Forgetting to square/cube $k$ for similar areas/volumes.'],
+      recap: ['Two similar cones have heights $4\\text{ cm}$ and $6\\text{ cm}$. Find their volume ratio. [2]'],
+    }
+  ],
   },
   {
     number: 6,
-    title: "Paper 5 Investigation & Exam Mastery (Core)",
-    section: "Assessment — Papers 1, 3 & 5",
-    topic: "Non-Calculator (P1), GDC Calculator (P3) & Investigation Skills (P5)",
-    intro:
-      "Core 0607 candidates sit Paper 1 (Non-Calculator, 1h 15m, 40%), Paper 3 (GDC Calculator, 1h 15m, 40%), and Paper 5 (Investigation, 1h 15m, 20%). Chapter 6 equips candidates to spot numerical patterns, generalize algebraic rules, and communicate clearly.",
+    title: 'Mensuration (Core)',
+    section: 'Topic 6',
+    topic: '6.1–6.2 Area, Perimeter, Surface Area & Volume',
+    intro: 'Topic 6 applies 2D and 3D mensuration formulas.',
     subheadings: [
-      {
-        title: "Mastering Paper 5 Investigation Tasks",
-        body: "Paper 5 tests mathematical exploration—computing specific cases, organizing tables, spotting patterns, and writing general $n$-th term formulas.",
-        groups: [
-          {
-            subTitle: "Investigation Workflow",
-            bullets: [
-              "**Step 1 — Systematic Cases**: Calculate small cases ($n=1, 2, 3, 4$) neatly in the given table.",
-              "**Step 2 — Differences**: Take first differences (if constant $d$, rule is linear $dn + c$); if second differences are constant $2a$, rule is quadratic $an^2 + bn + c$.",
-              "**Step 3 — Test & Communicate**: Verify your general formula on a brand-new case ($n=5$ or $6$) and explain each step clearly.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Never skip writing down the early table entries—Paper 5 awards method and communication marks for clear systematic working.",
-          "Test your formula against at least two values from your table before using it to predict $n=20$ or $n=100$.",
-        ],
-        commonMistakes: [
-          "Assuming a pattern is linear without checking second differences.",
-          "Writing 'add 4 each time' instead of giving an algebraic formula in terms of $n$.",
-        ],
-        recap: [
-          "Systematic case testing, difference tables, and verification turn Paper 5 investigations into high-scoring exercises.",
-        ],
-      },
-    ],
+    {
+      title: '6.1 Perimeter, Area, Arc Length & Sector Area',
+      body: 'Calculate perimeter and area of triangles, trapeziums, circles ($\\pi r^2$), arcs ($\\frac{\\theta}{360}2\\pi r$), and sectors.',
+      groups: [{'subTitle': '2D Mensuration', 'bullets': ['**Trapezium**: $\\frac{1}{2}(a+b)h$; **Circle**: $C=2\\pi r$, $A=\\pi r^2$.', '**Sectors**: Arc $= \\frac{\\theta}{360}\\times 2\\pi r$, Area $= \\frac{\\theta}{360}\\times \\pi r^2$.']}],
+      examinerTips: ['Verify whether the question gives radius or diameter first.'],
+      commonMistakes: ['Using diameter instead of radius in $\\pi r^2$.'],
+      recap: ['Find the area of a $60^\\circ$ sector of radius $9\\text{ cm}$ in terms of $\\pi$. [2]'],
+    },
+    {
+      title: '6.2 Volume & Surface Area of 3D Solids',
+      body: 'Calculate volume and surface area of prisms, cylinders, pyramids, cones, spheres, and compound solids.',
+      groups: [{'subTitle': '3D Mensuration', 'bullets': ['**Prism/Cylinder**: $V = A_{\\text{cross}} l$; Cylinder curved $SA = 2\\pi r h$.', '**Cone/Pyramid/Sphere**: $V_{\\text{cone}} = \\frac{1}{3}\\pi r^2 h$, $V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3$, $SA_{\\text{sphere}} = 4\\pi r^2$.']}],
+      examinerTips: ['Include flat circular bases when asked for TOTAL surface area.'],
+      commonMistakes: ['Omitting the $\\frac{1}{3}$ factor in cone or pyramid volume.'],
+      recap: ['Calculate the volume of a cylinder of radius $4\\text{ cm}$ and height $10\\text{ cm}$. [2]'],
+    }
+  ],
   },
+  {
+    number: 7,
+    title: 'Trigonometry (Core)',
+    section: 'Topic 7',
+    topic: '7.1–7.2 Pythagoras, SOHCAHTOA, Sine/Cosine Rules',
+    intro: 'Topic 7 solves right-angled and oblique triangles.',
+    subheadings: [
+    {
+      title: '7.1 Pythagoras, Right-Angled Trigonometry & Bearings',
+      body: 'Solve right-angled triangles using $a^2+b^2=c^2$, SOHCAHTOA, and clockwise 3-figure bearings.',
+      groups: [{'subTitle': 'Right-Angled Trig', 'bullets': ['**Pythagoras & SOHCAHTOA**: $a^2+b^2=c^2$; $\\sin=O/H, \\cos=A/H, \\tan=O/A$.', '**Bearings**: Measured clockwise from North with 3 digits ($045^\\circ$).']}],
+      examinerTips: ['Keep your calculator in DEGREE mode.'],
+      commonMistakes: ['Writing 2-digit bearings like $45^\\circ$ instead of $045^\\circ$.'],
+      recap: ['Find the angle of elevation of a $12\\text{ m}$ mast from $20\\text{ m}$ away. [3]'],
+    }
+  ],
+  },
+  {
+    number: 8,
+    title: 'Transformations and Vectors (Core)',
+    section: 'Topic 8',
+    topic: '8.1–8.2 Transformations & Column Vectors',
+    intro: 'Topic 8 covers geometric mappings and vector algebra.',
+    subheadings: [
+    {
+      title: '8.1 Transformations & Column Vectors',
+      body: 'Perform and describe translations, reflections, rotations, and enlargements/dilations, plus vector arithmetic.',
+      groups: [{'subTitle': 'Transformations & Vectors', 'bullets': ['**Transformations**: Translation $\\binom{x}{y}$, Reflection (line), Rotation (angle, direction, centre), Enlargement (scale factor, centre).', '**Vectors**: Component arithmetic $\\binom{a}{b}$; $|\\mathbf{v}| = \\sqrt{a^2+b^2}$.']}],
+      examinerTips: ['Always give ALL parameters when describing a single transformation.'],
+      commonMistakes: ['Omitting the centre of rotation or enlargement.'],
+      recap: ['Describe fully the single transformation mapping $(1,2)$ to $(-2,1)$ via $90^\\circ$ rotation about $(0,0)$. [3]'],
+    }
+  ],
+  },
+  {
+    number: 9,
+    title: 'Probability (Core)',
+    section: 'Topic 9',
+    topic: '9.1–9.2 Single, Combined & Conditional Probability',
+    intro: 'Topic 9 models chance via tree and Venn diagrams.',
+    subheadings: [
+    {
+      title: '9.1 Single, Combined & Tree Diagram Probability',
+      body: 'Compute probabilities, expected frequencies, and combined AND/OR outcomes on tree diagrams.',
+      groups: [{'subTitle': 'Probability Rules', 'bullets': ["**Laws**: $P(A') = 1-P(A)$; Mutually Exclusive $P(A\\text{ or }B)=P(A)+P(B)$; Independent $P(A\\text{ and }B)=P(A)\\times P(B)$."]}],
+      examinerTips: ['Check branches from every node sum to $1$.'],
+      commonMistakes: ['Adding probabilities along tree branches instead of multiplying.'],
+      recap: ['A bag has 3 red and 5 blue balls. Two are drawn with replacement. Find $P(\\text{same colour})$. [3]'],
+    }
+  ],
+  },
+  {
+    number: 10,
+    title: 'Statistics (Core)',
+    section: 'Topic 10',
+    topic: '10.1–10.2 Averages, Spread, Scatter, Cumulative Freq & Histograms',
+    intro: 'Topic 10 summarizes, visualizes, and compares datasets.',
+    subheadings: [
+    {
+      title: '10.1 Averages, Spread, Scatter Diagrams & Charts',
+      body: 'Compute mean, median, mode, range, IQR, and interpret scatter lines of best fit.',
+      groups: [{'subTitle': 'Descriptive Statistics', 'bullets': ['**Centre & Spread**: Mean ($\\sum fx / \\sum f$), Median, Mode, Range, IQR ($Q_3 - Q_1$).', '**Scatter**: Positive/negative/zero correlation; line of best fit through $(\\bar{x}, \\bar{y})$.']}],
+      examinerTips: ['Order data before finding median or quartiles.'],
+      commonMistakes: ['Plotting cumulative frequency at midpoints instead of upper boundaries.'],
+      recap: ['Explain why extrapolation beyond the data range on a scatter graph is unreliable. [1]'],
+    }
+  ],
+  }
 ];
 
 const EXTENDED_CHAPTERS: Chapter[] = [
   {
     number: 1,
-    title: "Number, Surds & Advanced Algebra (Extended)",
-    section: "Topics 1 & 2 — Extended",
-    topic: "Surds, Fractional/Negative Indices, Quadratics, Variation & Algebraic Fractions",
-    intro:
-      "Extended Topics 1 and 2 build beyond Core to include exact surd arithmetic, rationalizing denominators, fractional/negative indices, quadratic factorization and formula, direct/inverse variation, and algebraic fractions.",
+    title: 'Number (Extended)',
+    section: 'Topic 1',
+    topic: '1.1–1.4 Number Systems, Percentages, Standard Form & Surds',
+    intro: 'Topic 1 covers Core/Extended number fluency for Paper 1/2 (non-calc) and Paper 3/4 (GDC).',
     subheadings: [
-      {
-        title: "Surds, Exact Arithmetic & Variation",
-        body: "Non-calculator Paper 2 tests surd simplification, while Paper 4 applies power-law variation models.",
-        groups: [
-          {
-            subTitle: "Extended Number & Proportion",
-            bullets: [
-              "**Surds**: $\sqrt{ab} = \sqrt{a}\sqrt{b}$ (e.g., $\sqrt{72} = 6\sqrt{2}$); rationalizing denominators ($\frac{1}{\sqrt{a}} \times \frac{\sqrt{a}}{\sqrt{a}}$ or multiplying by conjugate $a \mp \sqrt{b}$).",
-              "**Fractional & Negative Indices**: $a^{-n} = \frac{1}{a^n}$, $a^{p/q} = (\sqrt[q]{a})^p$ (e.g., $27^{-2/3} = \frac{1}{9}$).",
-              "**Direct & Inverse Variation**: $y \propto x^n \implies y = kx^n$; $y \propto \frac{1}{x^n} \implies y = \frac{k}{x^n}$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "In Paper 2 (non-calculator), simplify roots first by pulling out largest square factors ($4, 9, 16, 25, 36...$) before collecting like surds.",
-          "For variation problems, ALWAYS find the constant $k$ explicitly first using the given pair $(x, y)$.",
-        ],
-        commonMistakes: [
-          "Writing $\sqrt{a + b} = \sqrt{a} + \sqrt{b}$ (invalid!).",
-          "Forgetting to flip the fraction for negative fractional powers like $(8/27)^{-2/3} = 9/4$.",
-        ],
-        recap: [
-          "Surds, fractional indices, and $k$-constant variation extend non-calculator and modelling precision.",
-        ],
-      },
-      {
-        title: "Quadratics, Algebraic Fractions & Logarithms/Exponentials",
-        body: "Solving non-linear equations algebraically and simplifying rational expressions.",
-        groups: [
-          {
-            subTitle: "Extended Algebra",
-            bullets: [
-              "**Quadratic Formula & Completing the Square**: $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$; $a(x+p)^2 + q$ gives vertex $(-p, q)$ directly.",
-              "**Algebraic Fractions**: Factorize numerators and denominators completely before cancelling common factors; use common denominators to add/subtract.",
-              "**Linear & Non-Linear Inequalities**: Solve quadratic inequalities via sketch/critical values; shade feasible regions for linear programming.",
-              "**Exponentials & Logs**: Solving $a^x = b$ via GDC or $x = \log_a b$; log laws ($\log(xy) = \log x + \log y$, $\log(x^k) = k\log x$).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "When solving $ax^2 + bx + c = 0$ by formula, bracket negative $b$ and $c$ values carefully (e.g., $(-5)^2 = +25$, not $-25$).",
-          "Notice the sign of $p$ in vertex form $a(x-h)^2 + k$: the vertex is $(+h, k)$.",
-        ],
-        commonMistakes: [
-          "Cancelling individual terms across a $+$ or $-$ sign in fractions like $\frac{x^2 + 3}{x + 3}$ (invalid; factorize first!).",
-          "Writing only one root when taking $\sqrt{\dots}$ in equations like $(x-2)^2 = 9$.",
-        ],
-        recap: [
-          "Factorization, completing the square, algebraic fractions, and log/exponential laws form Extended Algebra.",
-        ],
-      },
-    ],
+    {
+      title: '1.1 Types of Number, HCF/LCM & Powers/Roots',
+      body: 'Classify natural numbers, integers, primes, squares, cubes, rational and irrational numbers, and compute HCF/LCM via prime factor trees.',
+      groups: [{'subTitle': 'Number Classification & Prime Factors', 'bullets': ['**Sets of Numbers**: Natural ($1,2,3,\\dots$), Integers ($\\mathbb{Z}$), Primes ($2,3,5,7,11,\\dots$), Rational ($p/q$), Irrational ($\\sqrt{2}, \\pi$).', '**HCF & LCM**: Write prime factorizations; HCF = product of common lowest powers; LCM = product of all highest powers.']}],
+      examinerTips: ['Remember $1$ is NOT a prime number (primes have exactly two distinct factors).'],
+      commonMistakes: ['Confusing HCF (smaller, shared) with LCM (larger, multiple).'],
+      recap: ['Express $360$ as a product of prime factors. [2]', 'Find the HCF and LCM of $48$ and $180$. [3]'],
+    },
+    {
+      title: '1.2 Fractions, Decimals, Percentages, Interest & Ratio',
+      body: 'Convert between fractions, decimals, and percentages; calculate percentage change, reverse percentages, simple/compound interest, and proportional ratios.',
+      groups: [{'subTitle': 'Percentages & Interest', 'bullets': ['**Percentage Change**: $\\frac{\\text{change}}{\\text{original}} \\times 100\\%$; **Reverse Percentage**: divide final amount by $(1 \\pm r)$.', '**Interest**: Simple $I = \\frac{PRT}{100}$; Compound $A = P(1 + \\frac{r}{100})^n$.']}],
+      examinerTips: ['Always divide by the ORIGINAL value for percentage increase/decrease.'],
+      commonMistakes: ['Taking $15\\%$ of the discounted price instead of dividing by $0.85$.'],
+      recap: ['A jacket costs $\\$68$ after a $15\\%$ discount. Find the original price. [3]'],
+    },
+    {
+      title: '1.3 Standard Form (Scientific Notation), Estimation & Limits of Accuracy',
+      body: 'Write numbers as $a \\times 10^n$ ($1 \\le a < 10$), round to d.p. or s.f., and estimate non-calculator answers.',
+      groups: [{'subTitle': 'Standard Form & Accuracy', 'bullets': ['**Standard Form**: $a \\times 10^n$ where $1 \\le a < 10$ and $n \\in \\mathbb{Z}$.', '**Estimation**: Round every value to 1 significant figure in non-calculator checks. **Upper/Lower Bounds**: Half-unit $\\pm 0.5\\text{ step}$.']}],
+      examinerTips: ['Adjust the power of 10 whenever shifting the decimal point after multiplying.'],
+      commonMistakes: ['Leaving $24 \\times 10^5$ unnormalized instead of $2.4 \\times 10^6$.'],
+      recap: ['Calculate $(3.2 \\times 10^4) \\times (5 \\times 10^{-2})$ in standard form. [2]'],
+    },
+    {
+      title: '1.4 Surds (Radicals) & Exact Arithmetic (Extended)',
+      body: 'Simplify surds, expand surd brackets, and rationalize denominators for non-calculator papers.',
+      groups: [{'subTitle': 'Surd Laws', 'bullets': ['**Simplifying**: $\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$ (pull out largest square factor, e.g. $\\sqrt{72} = 6\\sqrt{2}$).', '**Rationalizing**: Multiply $\\frac{1}{\\sqrt{a}}$ by $\\frac{\\sqrt{a}}{\\sqrt{a}}$, or $\\frac{1}{a+\\sqrt{b}}$ by conjugate $\\frac{a-\\sqrt{b}}{a-\\sqrt{b}}$.']}],
+      examinerTips: ['Simplify surds before collecting like terms.'],
+      commonMistakes: ['Writing $\\sqrt{a+b} = \\sqrt{a} + \\sqrt{b}$.'],
+      recap: ['Simplify $\\sqrt{50} + \\sqrt{18}$ and rationalize $\\frac{6}{3 - \\sqrt{3}}$. [4]'],
+    }
+  ],
   },
   {
     number: 2,
-    title: "Functions, Transformations & Coordinate Geometry (Extended)",
-    section: "Topics 3 & 4 — Extended",
-    topic: "Inverse/Composite Functions, Asymptotes, Graph Transformations & Perpendicular Lines",
-    intro:
-      "Extended Topics 3 and 4 explore inverse and composite functions, domain/range restrictions, exponential/logarithmic/trigonometric graphs, horizontal/vertical asymptotes, and perpendicular line equations.",
+    title: 'Algebra (Extended)',
+    section: 'Topic 2',
+    topic: '2.1–2.3 Expressions, Equations, Inequalities & Sequences',
+    intro: 'Topic 2 builds algebraic manipulation, equation solving, and sequence patterns.',
     subheadings: [
-      {
-        title: "Composite, Inverse Functions & Graph Transformations",
-        body: "Combining functions, reversing mappings, and shifting/stretching graphs cleanly.",
-        groups: [
-          {
-            subTitle: "Extended Functions",
-            bullets: [
-              "**Composite & Inverse**: $fg(x) = f(g(x))$ (apply $g$ first, then $f$); $f^{-1}(x)$ swaps $x$ and $y$ and reflects $y = f(x)$ in $y = x$; domain of $f^{-1}$ = range of $f$.",
-              "**Asymptotes**: Vertical asymptotes where denominator $= 0$; horizontal asymptotes as $x \to \pm\infty$ (e.g., $y = \frac{2x}{x-1}$ has $x=1$ and $y=2$).",
-              "**Transformations of $y = f(x)$**: $f(x)+a$ (translate $\binom{0}{a}$); $f(x-a)$ (translate $\binom{a}{0}$); $af(x)$ (vertical stretch factor $a$); $f(ax)$ (horizontal stretch factor $1/a$); $-f(x)$ (reflect in $x$-axis); $f(-x)$ (reflect in $y$-axis).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Remember that horizontal changes inside $f(\dots)$ act **oppositely** to intuition: $f(x - 3)$ shifts **right** by 3, and $f(2x)$ compresses horizontally by factor $\frac{1}{2}$.",
-          "Use your GDC to check horizontal and vertical asymptotes visually before sketching.",
-        ],
-        commonMistakes: [
-          "Computing $fg(x)$ in the wrong order as $g(f(x))$.",
-          "Confusing $f^{-1}(x)$ (inverse function) with $\frac{1}{f(x)}$ (reciprocal).",
-        ],
-        recap: [
-          "Composite/inverse mappings, asymptotes, and inside-vs-outside graph transformations define Extended Functions.",
-        ],
-      },
-      {
-        title: "Perpendicular Lines & Coordinate Geometry",
-        body: "Finding perpendicular bisectors and normal lines via negative reciprocal gradients.",
-        groups: [
-          {
-            subTitle: "Perpendicular Condition",
-            bullets: [
-              "**Perpendicular Gradients**: $m_1 \times m_2 = -1 \implies m_2 = -\frac{1}{m_1}$.",
-              "**Perpendicular Bisector**: Find midpoint $M$, find gradient $m_{AB}$, take negative reciprocal $m_\perp = -1/m_{AB}$, substitute $M$ into $y = m_\perp x + c$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Always verify $m_1 \times m_2 = -1$ mentally after flipping and negating a gradient.",
-          "Remember a perpendicular bisector passes through the **midpoint**, not an endpoint.",
-        ],
-        commonMistakes: [
-          "Forgetting to negate the reciprocal (writing $+1/m$ instead of $-1/m$).",
-          "Using an endpoint instead of the midpoint when finding a perpendicular bisector.",
-        ],
-        recap: [
-          "Negative reciprocal gradients ($m_1 m_2 = -1$) solve perpendicular bisector and tangent/normal geometry.",
-        ],
-      },
-    ],
+    {
+      title: '2.1 Algebraic Manipulation, Brackets & Factorisation',
+      body: 'Collect like terms, expand single/double brackets, and factorize linear and quadratic expressions.',
+      groups: [{'subTitle': 'Expanding & Factorising', 'bullets': ['**Common Factor & Difference of Two Squares**: $a^2 - b^2 = (a-b)(a+b)$.', '**Quadratics**: $x^2 + bx + c = (x+p)(x+q)$ and $ax^2 + bx + c$ splitting middle term.']}],
+      examinerTips: ['Check factorizations by mentally expanding brackets back out.'],
+      commonMistakes: ['Expanding $(x+4)^2$ as $x^2+16$ instead of $x^2+8x+16$.'],
+      recap: ['Factorize completely $3x^2 - 27$. [2]'],
+    },
+    {
+      title: '2.2 Equations, Inequalities & Formulae',
+      body: 'Solve linear equations, simultaneous linear equations, linear inequalities, and change the subject of a formula.',
+      groups: [{'subTitle': 'Solving & Rearranging', 'bullets': ['**Simultaneous Linear**: Balance coefficients to eliminate or substitute.', '**Inequalities**: Flip sign when multiplying/dividing by a negative. **Quadratics**: Formula $x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}$ & completing the square.']}],
+      examinerTips: ['Substitute both $x$ and $y$ back into the second equation to verify.'],
+      commonMistakes: ['Forgetting to reverse $<$ when dividing by $-3$.'],
+      recap: ['Solve $2x + 3y = 13$ and $5x - y = 7$. [3]'],
+    },
+    {
+      title: '2.3 Sequences & Indices + Variation & Algebraic Fractions (Extended)',
+      body: 'Find $n$-th terms of linear and quadratic/geometric sequences and apply index laws.',
+      groups: [{'subTitle': 'Sequences, Indices & Proportion', 'bullets': ['**Index Laws**: $a^m a^n = a^{m+n}$, $a^0 = 1$, $a^{-n} = 1/a^n$, $a^{p/q} = (\\sqrt[q]{a})^p$.', '**Sequences**: Linear $dn+c$; quadratic $an^2+bn+c$ via 2nd differences; geometric $ar^{n-1}$.', '**Variation & Fractions**: $y = kx^n$ / $y = k/x^n$; factorize before cancelling rational expressions.']}],
+      examinerTips: ['Check your $n$-th term formula on $n=1, 2, 3$.'],
+      commonMistakes: ['Cancelling terms across $+$ signs in algebraic fractions.'],
+      recap: ['Find the $n$-th term of $5, 9, 13, 17, \\dots$ [2]'],
+    }
+  ],
   },
   {
     number: 3,
-    title: "Circle Theorems, Similar Solids & Mensuration (Extended)",
-    section: "Topics 5 & 6 — Extended",
-    topic: "All Circle Theorems, Alternate Segment, Similar Areas/Volumes & Frustums",
-    intro:
-      "Extended Topics 5 and 6 extend geometry to all circle theorems (including alternate segment theorem), similar area and volume scaling ($k^2, k^3$), and compound 3D mensuration.",
+    title: 'Functions (Extended)',
+    section: 'Topic 3',
+    topic: '3.1–3.2 Function Notation, GDC Graphs & Transformations',
+    intro: 'Topic 3 connects algebraic functions to GDC graph analysis.',
     subheadings: [
-      {
-        title: "Circle Theorems & Geometric Proof",
-        body: "Deductive angle chasing around circles using precise Cambridge theorem statements.",
-        groups: [
-          {
-            subTitle: "Extended Circle Theorems",
-            bullets: [
-              "**Centre & Semicircle**: Angle at centre $= 2 \times$ angle at circumference; angle in a semicircle $= 90^\circ$.",
-              "**Same Segment & Cyclic Quad**: Angles in the same segment are equal; opposite angles of a cyclic quadrilateral sum to $180^\circ$.",
-              "**Tangents**: Tangent $\perp$ radius ($90^\circ$); two tangents from an external point are equal; **Alternate Segment Theorem** (angle between tangent and chord equals angle in the alternate segment).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Look for **isosceles triangles** formed by two radii from the centre—they appear in almost every circle theorem question!",
-          "Always write the full theorem name when asked to give reasons (e.g., 'opposite angles of a cyclic quadrilateral sum to 180°').",
-        ],
-        commonMistakes: [
-          "Assuming a quadrilateral is cyclic when one vertex sits at the *centre* instead of the circumference.",
-          "Confusing angle at centre ($2\times$) with cyclic quadrilateral ($180^\circ$).",
-        ],
-        recap: [
-          "All seven circle theorems plus radius-isosceles triangles unlock deductive angle proofs.",
-        ],
-      },
-      {
-        title: "Similarity Scaling ($k, k^2, k^3$) & Compound Mensuration",
-        body: "Connecting linear, area, and volume scale factors and solving frustum/compound solid problems.",
-        groups: [
-          {
-            subTitle: "Extended Mensuration",
-            bullets: [
-              "**Similar Solids**: Linear ratio $k \implies$ Area ratio $k^2 \implies$ Volume ratio $k^3$.",
-              "**Frustums & Radians/Sectors**: Frustum volume = large cone/pyramid minus small top cone/pyramid; compound arc/chord segment area $= \text{sector area} - \frac{1}{2}r^2\sin\theta$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Given volume ratio $V_1 : V_2$, always take the **cube root** first to get $k$, then **square** $k$ to find the area ratio $k^2$.",
-          "Draw a clear triangle inside a circle sector when finding segment area or chord length.",
-        ],
-        commonMistakes: [
-          "Multiplying an area by $k$ instead of $k^2$, or a volume by $k^2$ instead of $k^3$.",
-          "Subtracting radii directly instead of using similar triangles to find the height of a removed cone.",
-        ],
-        recap: [
-          "$k : k^2 : k^3$ similarity scaling and subtracting sub-solids solve advanced mensuration cleanly.",
-        ],
-      },
-    ],
+    {
+      title: '3.1 Function Notation, Domain & Range',
+      body: 'Evaluate $f(x)$, identify domain (valid inputs) and range (outputs), and sketch linear, quadratic, and reciprocal curves.',
+      groups: [{'subTitle': 'Function Mapping', 'bullets': ['**Evaluation**: $f(3)$ substitutes $x=3$ into $f(x)$.', '**Curve Families**: Linear $mx+c$, Quadratic $ax^2+bx+c$ (parabola), Reciprocal $k/x$ (asymptotes $x=0, y=0$).']}],
+      examinerTips: ['Never draw sharp V-points at parabola vertices.'],
+      commonMistakes: ['Reading $f(3)$ as $3f$.'],
+      recap: ['Given $f(x) = 2x^2 - 3$, find $f(-2)$. [2]'],
+    },
+    {
+      title: '3.2 Composite, Inverse Functions, Asymptotes & Transformations (Extended)',
+      body: 'Form $fg(x)$, find $f^{-1}(x)$, locate asymptotes, and apply graph transformations.',
+      groups: [{'subTitle': 'Extended Functions', 'bullets': ['**$fg(x)$ & $f^{-1}(x)$**: Apply $g$ first in $fg(x)$; swap $x,y$ and rearrange for $f^{-1}(x)$ (reflection in $y=x$).', '**Transformations**: $f(x)+a$ (up $a$), $f(x-a)$ (right $a$), $-f(x)$ (reflect $x$-axis), $af(x)$ (vertical stretch).']}],
+      examinerTips: ['Remember inside-bracket shifts $f(x-a)$ move RIGHT, opposite to the minus sign.'],
+      commonMistakes: ['Computing $fg(x)$ in reverse order $g(f(x))$.'],
+      recap: ['If $f(x) = 3x - 1$ and $g(x) = x^2$, find $fg(2)$ and $f^{-1}(x)$. [4]'],
+    }
+  ],
   },
   {
     number: 4,
-    title: "Extended Trigonometry, 3D Geometry & Vectors (Extended)",
-    section: "Topics 7 & 8 — Extended",
-    topic: "Sine Rule, Cosine Rule, Area 1/2 ab sin C, 3D Trig, Trig Equations & Vector Geometry",
-    intro:
-      "Extended Topics 7 and 8 cover non-right-angled triangles (Sine Rule, Cosine Rule, area), 3D trigonometry, solving trigonometric equations on $0^\circ \le x \le 360^\circ$, and geometric vector proofs.",
+    title: 'Coordinate Geometry (Extended)',
+    section: 'Topic 4',
+    topic: '4.1–4.2 Gradient, Length, Midpoint & Line Equations',
+    intro: 'Topic 4 connects algebra to Cartesian straight lines.',
     subheadings: [
-      {
-        title: "Sine Rule, Cosine Rule, 3D Trig & Trig Equations",
-        body: "Solving any triangle and locating multiple solutions of periodic trigonometric functions.",
-        groups: [
-          {
-            subTitle: "Extended Trigonometry",
-            bullets: [
-              "**Sine Rule**: $\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}$ (watch for the **ambiguous case**: $\sin(180^\circ - \theta) = \sin\theta$ when finding an obtuse angle).",
-              "**Cosine Rule & Area**: $a^2 = b^2 + c^2 - 2bc\cos A$; $\cos A = \frac{b^2+c^2-a^2}{2bc}$; Area $= \frac{1}{2}ab\sin C$.",
-              "**3D Trigonometry & Trig Equations**: Identify the right-angled vertical plane containing the line and its projection; solve $\sin x = k, \cos x = k, \tan x = k$ on $0^\circ \le x \le 360^\circ$ using symmetry or GDC.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Use **Cosine Rule** when you know 3 sides (SSS) or 2 sides + included angle (SAS); use **Sine Rule** when you know an opposite side–angle pair.",
-          "In exact non-calculator Paper 2, memorize $\sin/\cos/\tan$ values for $0^\circ, 30^\circ, 45^\circ, 60^\circ, 90^\circ$.",
-        ],
-        commonMistakes: [
-          "Giving only the acute solution to $\sin x = 0.5$ on $0^\circ \le x \le 360^\circ$ and missing $150^\circ$.",
-          "Forgetting BODMAS in $a^2 = b^2 + c^2 - 2bc\cos A$ by subtracting $2bc$ from $b^2+c^2$ before multiplying by $\cos A$.",
-        ],
-        recap: [
-          "Sine/Cosine rules, 3D projections, and quadrant symmetry solve non-right-angled and periodic problems.",
-        ],
-      },
-      {
-        title: "Vector Geometry & Matrix/Combined Transformations",
-        body: "Expressing position vectors, collinearity, and parallel ratios algebraically.",
-        groups: [
-          {
-            subTitle: "Extended Vectors",
-            bullets: [
-              "**Position & Relative Vectors**: $\vec{AB} = \vec{OB} - \vec{OA} = \mathbf{b} - \mathbf{a}$.",
-              "**Parallel & Collinear Proofs**: Two vectors are **parallel** if $\mathbf{u} = k\mathbf{v}$; points $A, B, C$ are **collinear** if $\vec{AB} = k\vec{BC}$ (parallel AND share point $B$).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "To prove $A, B, C$ lie on a straight line, explicitly state BOTH: (1) $\vec{AB}$ is a scalar multiple of $\vec{BC}$ (so parallel), AND (2) they share the common point $B$.",
-          "Trace vector paths carefully against arrow directions—reversing an arrow flips the sign.",
-        ],
-        commonMistakes: [
-          "Writing $\vec{AB} = \mathbf{a} - \mathbf{b}$ instead of $\mathbf{b} - \mathbf{a}$ ('end minus start').",
-          "Proving parallel vectors without mentioning the shared point for collinearity.",
-        ],
-        recap: [
-          "Scalar multiples plus shared vertices establish parallelism and collinearity in vector geometry.",
-        ],
-      },
-    ],
+    {
+      title: '4.1 Gradient (Slope), Length & Midpoint',
+      body: 'Calculate gradient $m = \\frac{y_2-y_1}{x_2-x_1}$, segment length $\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$, and midpoint.',
+      groups: [{'subTitle': '2D Line Properties', 'bullets': ['**Equation**: $y = mx + c$ ($m$ = gradient, $c$ = $y$-intercept).', '**Parallel Lines**: $m_1 = m_2$. **Perpendicular Lines**: $m_1 m_2 = -1$.']}],
+      examinerTips: ['Rearrange $ax+by=c$ into $y=mx+c$ before reading off $m$.'],
+      commonMistakes: ['Computing $\\Delta x / \\Delta y$ upside down.'],
+      recap: ['Find the equation of the line through $(2, 5)$ parallel to $y = 3x - 1$. [3]'],
+    }
+  ],
   },
   {
     number: 5,
-    title: "Conditional Probability, Sets & Statistics (Extended)",
-    section: "Topics 9 & 10 — Extended",
-    topic: "Venn Diagrams, Conditional Probability, Cumulative Frequency, Histograms & Standard Deviation",
-    intro:
-      "Extended Topics 9 and 10 cover set notation and Venn diagrams, conditional probability without replacement, cumulative frequency quartiles, unequal-width histograms (frequency density), and GDC linear regression / standard deviation.",
+    title: 'Geometry (Extended)',
+    section: 'Topic 5',
+    topic: '5.1–5.2 Angles, Polygons, Similarity & Circle Theorems',
+    intro: 'Topic 5 develops Euclidean reasoning and geometric proof.',
     subheadings: [
-      {
-        title: "Sets, Venn Diagrams & Conditional Probability",
-        body: "Calculating dependent probabilities when sample spaces shrink or are conditioned on prior events.",
-        groups: [
-          {
-            subTitle: "Extended Probability",
-            bullets: [
-              "**Set Notation**: $A \cap B$ (intersection), $A \cup B$ (union), $A'$ (complement), $n(A)$ (number of elements), $\in, \subset, \emptyset$.",
-              "**Conditional Probability**: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$; 'without replacement' lowers both numerator and denominator on second-stage tree branches.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "When shading or reading Venn diagrams, fill in the **innermost intersection** ($A \cap B \cap C$) first and work outward.",
-          "For 'without replacement', double-check that the denominator decreases by 1 on the second draw.",
-        ],
-        commonMistakes: [
-          "Leaving denominators unchanged on dependent 'without replacement' tree branches.",
-          "Confusing $P(A \mid B)$ (given $B$ happened) with $P(A \cap B)$.",
-        ],
-        recap: [
-          "Inner-out Venn filling and conditional denominator adjustment keep dependent probability exact.",
-        ],
-      },
-      {
-        title: "Cumulative Frequency, Histograms & Linear Regression",
-        body: "Interpreting continuous distributions via frequency density, box plots, and GDC regression.",
-        groups: [
-          {
-            subTitle: "Extended Statistics",
-            bullets: [
-              "**Cumulative Frequency**: Plot at **upper class boundaries**; read Median ($50\%$), $Q_1$ ($25\%$), $Q_3$ ($75\%$), $\text{IQR} = Q_3 - Q_1$; construct box-and-whisker plots.",
-              "**Histograms**: $\text{Frequency Density} = \frac{\text{Frequency}}{\text{Class Width}}$ (area of bar = frequency).",
-              "**GDC Statistics**: Mean $\bar{x}$, standard deviation $\sigma$, correlation coefficient $r$, and least-squares regression line $y = ax + b$.",
-            ],
-          },
-        ],
-        examinerTips: [
-          "Plot cumulative frequency points strictly at the **upper boundary** of each interval, never at the midpoint!",
-          "In histograms with unequal widths, frequency equals **width × frequency density** (bar area), not bar height.",
-        ],
-        commonMistakes: [
-          "Plotting cumulative frequency at class midpoints.",
-          "Drawing bar heights equal to raw frequency when class widths vary.",
-        ],
-        recap: [
-          "Upper-boundary cumulative curves, frequency-density histograms, and GDC regression power Extended Statistics.",
-        ],
-      },
-    ],
+    {
+      title: '5.1 Angles, Polygons & Parallel Lines',
+      body: 'Calculate unknown angles using straight-line, point, parallel-line (alternate, corresponding, co-interior), and polygon angle sum rules.',
+      groups: [{'subTitle': 'Angle Rules', 'bullets': ['**Parallel Lines**: Alternate (Z, equal), Corresponding (F, equal), Co-interior (C, sum $180^\\circ$).', '**Polygons**: Interior sum $(n-2)\\times 180^\\circ$; Exterior sum $360^\\circ$.']}],
+      examinerTips: ['Always state the exact geometric reason alongside every angle calculation.'],
+      commonMistakes: ['Saying co-interior angles are equal instead of summing to $180^\\circ$.'],
+      recap: ['Find the size of one interior angle of a regular octagon. [2]'],
+    },
+    {
+      title: '5.2 Congruence, Similarity & Symmetry + Circle Theorems (Extended)',
+      body: 'Apply SSS/SAS/ASA/RHS congruence, similarity scale factors, and circle properties.',
+      groups: [{'subTitle': 'Similarity & Circles', 'bullets': ['**Similarity**: Equal angles and proportional sides $k$. Area ratio $k^2$, Volume ratio $k^3$.', '**Circles**: Tangent $\\perp$ radius ($90^\\circ$), angle in semicircle $= 90^\\circ$, angle at centre $=2\\times$ circumference, cyclic quad $=180^\\circ$, alternate segment theorem.']}],
+      examinerTips: ['Spot isosceles triangles formed by two circle radii.'],
+      commonMistakes: ['Forgetting to square/cube $k$ for similar areas/volumes.'],
+      recap: ['Two similar cones have heights $4\\text{ cm}$ and $6\\text{ cm}$. Find their volume ratio. [2]'],
+    }
+  ],
   },
   {
     number: 6,
-    title: "Paper 6 Investigation & Modelling Strategy (Extended)",
-    section: "Assessment — Papers 2, 4 & 6",
-    topic: "Non-Calculator (P2), GDC (P4), Investigation & Mathematical Modelling (P6)",
-    intro:
-      "Extended 0607 candidates sit Paper 2 (Non-Calculator, 1h 30m, 40%), Paper 4 (GDC Calculator, 1h 30m, 40%), and Paper 6 (Investigation and Modelling, 1h 40m, 20%). Chapter 6 covers algebraic generalization and real-world function modelling on the GDC.",
+    title: 'Mensuration (Extended)',
+    section: 'Topic 6',
+    topic: '6.1–6.2 Area, Perimeter, Surface Area & Volume',
+    intro: 'Topic 6 applies 2D and 3D mensuration formulas.',
     subheadings: [
-      {
-        title: "Paper 6: Investigation & Mathematical Modelling",
-        body: "Paper 6 combines pure pattern generalization (Section A) with fitting, testing, and critiquing real-world mathematical models (Section B).",
-        groups: [
-          {
-            subTitle: "Modelling Workflow",
-            bullets: [
-              "**Section A (Investigation)**: Generate cases, compute 1st/2nd/3rd differences or ratios (exponential $ar^{n-1}$), state general algebraic laws, and prove/verify.",
-              "**Section B (Modelling)**: Define variables with units, fit a function (linear, quadratic, sinusoidal, exponential) using GDC regression or known boundary points, solve constraints, and **critique model limitations** (e.g., unrealistic negative values, discrete vs continuous, domain limits).",
-            ],
-          },
-        ],
-        examinerTips: [
-          "In Modelling Section B, always comment on **real-world validity** when asked 'Is this model suitable for large $t$?' (e.g., an exponential population model grows infinitely without carrying capacity).",
-          "Write out exact GDC regression equations rounded appropriately and state what each variable represents with units.",
-        ],
-        commonMistakes: [
-          "Giving an abstract yes/no critique without referencing the physical context (time, height, cost, population).",
-          "Skipping intermediate difference tables in Section A.",
-        ],
-        recap: [
-          "Algebraic generalization, GDC function fitting, and contextual model critique earn top marks in Paper 6.",
-        ],
-      },
-    ],
+    {
+      title: '6.1 Perimeter, Area, Arc Length & Sector Area',
+      body: 'Calculate perimeter and area of triangles, trapeziums, circles ($\\pi r^2$), arcs ($\\frac{\\theta}{360}2\\pi r$), and sectors.',
+      groups: [{'subTitle': '2D Mensuration', 'bullets': ['**Trapezium**: $\\frac{1}{2}(a+b)h$; **Circle**: $C=2\\pi r$, $A=\\pi r^2$.', '**Sectors**: Arc $= \\frac{\\theta}{360}\\times 2\\pi r$, Area $= \\frac{\\theta}{360}\\times \\pi r^2$.']}],
+      examinerTips: ['Verify whether the question gives radius or diameter first.'],
+      commonMistakes: ['Using diameter instead of radius in $\\pi r^2$.'],
+      recap: ['Find the area of a $60^\\circ$ sector of radius $9\\text{ cm}$ in terms of $\\pi$. [2]'],
+    },
+    {
+      title: '6.2 Volume & Surface Area of 3D Solids',
+      body: 'Calculate volume and surface area of prisms, cylinders, pyramids, cones, spheres, and compound solids.',
+      groups: [{'subTitle': '3D Mensuration', 'bullets': ['**Prism/Cylinder**: $V = A_{\\text{cross}} l$; Cylinder curved $SA = 2\\pi r h$.', '**Cone/Pyramid/Sphere**: $V_{\\text{cone}} = \\frac{1}{3}\\pi r^2 h$, $V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3$, $SA_{\\text{sphere}} = 4\\pi r^2$.']}],
+      examinerTips: ['Include flat circular bases when asked for TOTAL surface area.'],
+      commonMistakes: ['Omitting the $\\frac{1}{3}$ factor in cone or pyramid volume.'],
+      recap: ['Calculate the volume of a cylinder of radius $4\\text{ cm}$ and height $10\\text{ cm}$. [2]'],
+    }
+  ],
   },
+  {
+    number: 7,
+    title: 'Trigonometry (Extended)',
+    section: 'Topic 7',
+    topic: '7.1–7.2 Pythagoras, SOHCAHTOA, Sine/Cosine Rules',
+    intro: 'Topic 7 solves right-angled and oblique triangles.',
+    subheadings: [
+    {
+      title: '7.1 Pythagoras, Right-Angled Trigonometry & Bearings',
+      body: 'Solve right-angled triangles using $a^2+b^2=c^2$, SOHCAHTOA, and clockwise 3-figure bearings.',
+      groups: [{'subTitle': 'Right-Angled Trig', 'bullets': ['**Pythagoras & SOHCAHTOA**: $a^2+b^2=c^2$; $\\sin=O/H, \\cos=A/H, \\tan=O/A$.', '**Bearings**: Measured clockwise from North with 3 digits ($045^\\circ$).']}],
+      examinerTips: ['Keep your calculator in DEGREE mode.'],
+      commonMistakes: ['Writing 2-digit bearings like $45^\\circ$ instead of $045^\\circ$.'],
+      recap: ['Find the angle of elevation of a $12\\text{ m}$ mast from $20\\text{ m}$ away. [3]'],
+    },
+    {
+      title: '7.2 Sine Rule, Cosine Rule, Area & 3D Trigonometry (Extended)',
+      body: 'Solve non-right-angled triangles, 3D angles, and trig equations on $0^\\circ \\le x \\le 360^\\circ$.',
+      groups: [{'subTitle': 'Non-Right & 3D Trig', 'bullets': ['**Sine/Cosine Rules**: $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}$; $a^2=b^2+c^2-2bc\\cos A$; Area $= \\frac{1}{2}ab\\sin C$.', '**Trig Equations**: Find all solutions in $[0^\\circ, 360^\\circ]$ using quadrant symmetry.']}],
+      examinerTips: ['Use Cosine Rule for SAS/SSS and Sine Rule for opposite side–angle pairs.'],
+      commonMistakes: ['Missing the second solution $180^\\circ - \\theta$ when solving $\\sin x = k$.'],
+      recap: ['In $\\triangle ABC$, $a=7, b=9, C=50^\\circ$. Find side $c$ and area. [4]'],
+    }
+  ],
+  },
+  {
+    number: 8,
+    title: 'Transformations and Vectors (Extended)',
+    section: 'Topic 8',
+    topic: '8.1–8.2 Transformations & Column Vectors',
+    intro: 'Topic 8 covers geometric mappings and vector algebra.',
+    subheadings: [
+    {
+      title: '8.1 Transformations & Column Vectors',
+      body: 'Perform and describe translations, reflections, rotations, and enlargements/dilations, plus vector arithmetic.',
+      groups: [{'subTitle': 'Transformations & Vectors', 'bullets': ['**Transformations**: Translation $\\binom{x}{y}$, Reflection (line), Rotation (angle, direction, centre), Enlargement (scale factor, centre).', '**Vectors**: Component arithmetic $\\binom{a}{b}$; $|\\mathbf{v}| = \\sqrt{a^2+b^2}$. Collinear if $\\vec{AB}=k\\vec{BC}$ sharing $B$.']}],
+      examinerTips: ['Always give ALL parameters when describing a single transformation.'],
+      commonMistakes: ['Omitting the centre of rotation or enlargement.'],
+      recap: ['Describe fully the single transformation mapping $(1,2)$ to $(-2,1)$ via $90^\\circ$ rotation about $(0,0)$. [3]'],
+    }
+  ],
+  },
+  {
+    number: 9,
+    title: 'Probability (Extended)',
+    section: 'Topic 9',
+    topic: '9.1–9.2 Single, Combined & Conditional Probability',
+    intro: 'Topic 9 models chance via tree and Venn diagrams.',
+    subheadings: [
+    {
+      title: '9.1 Single, Combined & Tree Diagram Probability',
+      body: 'Compute probabilities, expected frequencies, and combined AND/OR outcomes on tree diagrams.',
+      groups: [{'subTitle': 'Probability Rules', 'bullets': ["**Laws**: $P(A') = 1-P(A)$; Mutually Exclusive $P(A\\text{ or }B)=P(A)+P(B)$; Independent $P(A\\text{ and }B)=P(A)\\times P(B)$.", '**Conditional & Venn**: $P(A\\mid B) = P(A\\cap B)/P(B)$; reduce denominators without replacement.']}],
+      examinerTips: ['Check branches from every node sum to $1$.'],
+      commonMistakes: ['Adding probabilities along tree branches instead of multiplying.'],
+      recap: ['A bag has 3 red and 5 blue balls. Two are drawn with replacement. Find $P(\\text{same colour})$. [3]'],
+    }
+  ],
+  },
+  {
+    number: 10,
+    title: 'Statistics (Extended)',
+    section: 'Topic 10',
+    topic: '10.1–10.2 Averages, Spread, Scatter, Cumulative Freq & Histograms',
+    intro: 'Topic 10 summarizes, visualizes, and compares datasets.',
+    subheadings: [
+    {
+      title: '10.1 Averages, Spread, Scatter Diagrams & Charts',
+      body: 'Compute mean, median, mode, range, IQR, and interpret scatter lines of best fit, cumulative frequency, and histograms.',
+      groups: [{'subTitle': 'Descriptive Statistics', 'bullets': ['**Centre & Spread**: Mean ($\\sum fx / \\sum f$), Median, Mode, Range, IQR ($Q_3 - Q_1$).', '**Scatter**: Positive/negative/zero correlation; line of best fit through $(\\bar{x}, \\bar{y})$.', '**Extended**: Cumulative frequency at **upper boundaries**; Histogram $\\text{Frequency Density} = \\frac{\\text{Frequency}}{\\text{Width}}$.']}],
+      examinerTips: ['Order data before finding median or quartiles.'],
+      commonMistakes: ['Plotting cumulative frequency at midpoints instead of upper boundaries.'],
+      recap: ['Explain why extrapolation beyond the data range on a scatter graph is unreliable. [1]'],
+    }
+  ],
+  }
 ];
 
 export const INTERNATIONAL_MATHEMATICS_CORE: SubjectNotes = {

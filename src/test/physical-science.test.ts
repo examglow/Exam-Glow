@@ -6,9 +6,9 @@ describe("Cambridge IGCSE Physical Science (0652) Core & Extended", () => {
     ["Core", PHYSICAL_SCIENCE_CORE, "physical-science-core"],
     ["Extended", PHYSICAL_SCIENCE_EXTENDED, "physical-science"],
   ] as const) {
-    it(`${tierLabel} tier should have correct metadata and 6 sequential chapters`, () => {
+    it(`${tierLabel} tier should have correct metadata and 17 sequential chapters`, () => {
       expect(subj.id).toBe(expectedId);
-      expect(subj.chapters.length).toBe(6);
+      expect(subj.chapters.length).toBe(17);
       subj.chapters.forEach((ch, idx) => {
         expect(ch.number).toBe(idx + 1);
         expect(ch.title.length).toBeGreaterThan(5);

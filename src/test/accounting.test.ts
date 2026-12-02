@@ -5,10 +5,10 @@ describe("Cambridge IGCSE Accounting (0452)", () => {
   it("should have correct subject metadata", () => {
     expect(ACCOUNTING.id).toBe("accounting");
     expect(ACCOUNTING.code).toBe("0452");
-    expect(ACCOUNTING.chapters.length).toBe(6);
+    expect(ACCOUNTING.chapters.length).toBe(7);
   });
 
-  it("should have all 6 syllabus chapters numbered 1 to 6 in sequence", () => {
+  it("should have all 7 syllabus chapters numbered 1 to 7 in sequence", () => {
     ACCOUNTING.chapters.forEach((ch, idx) => {
       expect(ch.number).toBe(idx + 1);
       expect(ch.title.length).toBeGreaterThan(5);
