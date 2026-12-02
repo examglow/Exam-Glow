@@ -87,6 +87,8 @@ import { ARABIC_0544 } from "./notes/arabic-0544";
 import { ARABIC_7180 } from "./notes/arabic-7180";
 import { FIRST_LANGUAGE_ARABIC } from "./notes/first-language-arabic";
 import { AMERICAN_HISTORY } from "./notes/american-history";
+import { URDU } from "./notes/urdu";
+import { TURKISH } from "./notes/turkish";
 import {
   MATHEMATICS_US,
   MATHEMATICS_US_CORE,
@@ -180,6 +182,8 @@ export {
   MATHEMATICS_US,
   MATHEMATICS_US_CORE,
   MATHEMATICS_US_EXTENDED,
+  URDU,
+  TURKISH,
 };
 
 // Explicit (9–1) and syllabus-code variants so learners can distinguish normal A*–G vs (9–1)
@@ -302,6 +306,10 @@ const RAW_NOTES: SubjectNotes[] = [
   WORLD_LITERATURE,
   GLOBAL_PERSPECTIVES,
   TRAVEL_AND_TOURISM,
+  SPANISH,
+  DEVELOPMENT_STUDIES,
+  URDU,
+  TURKISH,
 ];
 
 // All subjects with written syllabus chapters are published and accessible.

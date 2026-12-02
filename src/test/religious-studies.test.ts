@@ -5,10 +5,10 @@ describe("Cambridge IGCSE Religious Studies (0490) 2028 Syllabus Notes", () => {
   it("should have correct subject metadata", () => {
     expect(RELIGIOUS_STUDIES.id).toBe("religious-studies");
     expect(RELIGIOUS_STUDIES.code).toBe("0490");
-    expect(RELIGIOUS_STUDIES.chapters.length).toBe(6);
+    expect(RELIGIOUS_STUDIES.chapters.length).toBe(12);
   });
 
-  it("should have all syllabus chapters numbered 1 to 6 in sequence", () => {
+  it("should have all syllabus chapters numbered 1 to 12 in sequence", () => {
     RELIGIOUS_STUDIES.chapters.forEach((ch, idx) => {
       expect(ch.number).toBe(idx + 1);
       expect(ch.title.length).toBeGreaterThan(5);

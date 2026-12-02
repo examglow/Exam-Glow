@@ -1,355 +1,103 @@
-import type { SubjectNotes } from "./types";
+import type { SubjectNotes, Chapter } from "./types";
 
 /**
  * Cambridge IGCSE Religious Studies (0490) 2028 Syllabus Notes
- * Covers all three world religions in the 2028 specification (Christianity, Islam, Judaism)
- * across Paper 1 (Worship, Beliefs & Scriptures, Festivals/Fasts/Pilgrimage) and
- * Paper 2 (Sacred Places, Rites of Passage, Ethics/Community) + Exam Strategy.
+ * Deep 12-chapter Biology-style specification covering Christianity (C1–C4),
+ * Islam (I1–I4), and Judaism (J1–J4) across Papers 1 and 2.
  * Strictly text-only with zero figures.
  */
+const CHAPTERS: Chapter[] = [
+  {
+    number: 1,
+    title: 'Christianity (C1): Worship & the Church',
+    section: 'Christianity — Paper 1',
+    topic: 'C1.1–C1.4 Church Buildings, Denominations, Eucharist & Prayer',
+    intro: 'C1 examines how Christians worship both communally in church buildings and privately at home, exploring key liturgical features, sacraments, and denominational diversity.',
+    subheadings: [{'title': 'C1.1–C1.2 Church as Building and Community', 'body': "In Christianity, 'the Church' (with a capital C) refers to the worldwide body of believers, while a local church building serves as a sacred centre for worship, fellowship, and outreach.\n\n| Feature | Purpose & Symbolism |\n| --- | --- |\n| **Altar / Communion Table** | Focal point where Eucharist bread and wine are consecrated |\n| **Font / Baptistry** | Holds water for infant baptism (font) or full-immersion believer's baptism (baptistry) |\n| **Lectern & Pulpit** | Lectern holds the Bible for readings; Pulpit is elevated for preaching the sermon |\n| **Cross / Crucifix** | Empty cross (Protestant: Resurrection); Crucifix with Jesus's body (Catholic: sacrifice) |", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Community Role**: Churches host Sunday worship, youth groups, food banks, counselling, and weddings/funerals.', '**Denomination Differences**: Roman Catholic and Orthodox churches are ornate with icons, statues, and incense to inspire awe; Protestant/Non-conformist chapels are plain so focus stays on Scripture and preaching; **Quaker** meeting houses have simple chairs in a circle for silent waiting on the Spirit.']}], 'examinerTips': ['Always contrast at least two denominations (e.g., Catholic vs Quaker/Baptist) when explaining church features or worship styles.'], 'commonMistakes': ['Confusing a **crucifix** (shows Jesus on the cross, emphasizing sacrifice) with an **empty cross** (emphasizes the Resurrection).'], 'recap': ['Explain the symbolic meaning of three key features inside a Christian church. [6]', 'Why do Quaker meeting houses avoid ornate statues and altars? [2]']}, {'title': 'C1.3–C1.4 Liturgical, Non-Liturgical Worship, Eucharist & Prayer', 'body': 'Christian worship ranges from structured set liturgy to spontaneous charismatic praise, anchored by the Eucharist and prayer.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Liturgical vs Non-Liturgical**: Liturgical (Catholic, Orthodox, Anglican) follows a set written order, vestments, and responses; Non-liturgical (Baptist, Pentecostal) features informal, extempore prayers, contemporary music, and extended sermons.', "**Eucharist (Holy Communion / Mass / Lord's Supper)**: Recalls the Last Supper where Jesus broke bread ('This is my body') and shared wine ('This is my blood'). Catholics believe in **transubstantiation** (literal body/blood); many Protestants view it as a **memorial** or spiritual presence.", "**Types of Prayer**: **Adoration** (praising God), **Confession** (repenting sin), **Thanksgiving**, **Petition** (asking for oneself), **Intercession** (praying for others); **The Lord's Prayer** (*'Our Father...'*) is the model prayer taught by Jesus."]}], 'examinerTips': ["Explain *why* the Eucharist matters spiritually (unites believers with Christ and each other, renews forgiveness, obeys Jesus's command 'Do this in remembrance of me')."], 'commonMistakes': ["Saying all Christians believe bread and wine turn literally into Jesus's body—only Catholics (and Orthodox) teach transubstantiation."], 'recap': ['Distinguish between liturgical and non-liturgical Christian worship. [4]', 'Explain the significance of the Eucharist for Christians today. [4]']}],
+  },  {
+    number: 2,
+    title: 'Christianity (C2): Core Beliefs & the Bible',
+    section: 'Christianity — Paper 1',
+    topic: "C2.1–C2.4 Trinity, Incarnation, Jesus's Death/Resurrection, Salvation & Scripture",
+    intro: 'C2 covers foundational Christian theology: one God in Trinity, the Incarnation of Jesus, Atonement and Resurrection, and how Christians read the Bible.',
+    subheadings: [{'title': 'C2.1 The Trinity & Nature of God', 'body': 'Christians are strictly monotheistic yet experience one God eternally in three distinct Persons: **Father, Son, and Holy Spirit**.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**The Apostles' Creed**: Ancient summary of belief ('I believe in God, the Father Almighty, Creator of heaven and earth...').", '**Three Persons, One Essence**: **God the Father** (Creator, loving parent), **God the Son** (Jesus Christ, Word made flesh), **God the Holy Spirit** (sustainer, comforter, inspires believers and Church).', '**Non-Trinitarian Groups**: Unitarians and Christadelphians affirm one God without a three-person Trinity.']}], 'examinerTips': ['State clearly that the Trinity means **one God in three persons**, NOT three separate gods.'], 'commonMistakes': ["Describing the Trinity as 'three gods working together' (tri-theism)."], 'recap': ['Explain what Christians mean by the Trinity and how it affects worship. [4]']}, {'title': 'C2.2–C2.4 Incarnation, Salvation & Authority of the Bible', 'body': "Jesus's life, sacrificial crucifixion, and bodily resurrection accomplish salvation, revealed through the Old and New Testaments.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Incarnation**: God taking human flesh in Jesus (Virgin Birth) so humanity can know God personally and Jesus can share human suffering.', '**Crucifixion, Atonement & Resurrection**: Jesus died on Good Friday to pay the price for human sin (**Atonement**), reconciling humanity with God; rose bodily on Easter Sunday, proving victory over sin and death and promising eternal life (**heaven/hell**).', "**The Bible**: 39 Old Testament books (Law, Prophets, Writings) + 27 New Testament books (4 Gospels, Acts, Paul's Epistles, Revelation); **Fundamentalists** read literally as inerrant word of God; **Liberals** interpret metaphorically in historical context."]}], 'examinerTips': ["Connect **Atonement** directly to **Salvation**—Jesus's sacrifice bridges the gap caused by human sin."], 'commonMistakes': ['Ignoring liberal vs literalist differences when asked how Christians use the Bible in moral decisions.'], 'recap': ['Why is the Resurrection central to Christian faith? [4]', 'Compare literalist and liberal Christian approaches to the Bible. [4]']}],
+  },  {
+    number: 3,
+    title: 'Christianity (C3): Festivals, Fasts & Pilgrimage',
+    section: 'Christianity — Paper 1',
+    topic: 'C3.1–C3.3 Advent, Christmas, Lent, Easter & Christian Pilgrimage',
+    intro: "C3 explores the Christian liturgical year celebrating Christ's birth and resurrection, plus sacred pilgrimage sites.",
+    subheadings: [{'title': 'C3.1–C3.2 Advent, Christmas, Lent & Easter', 'body': "Annual festivals anchor theology in communal celebration, fasting, and reflection.\n\n| Season / Festival | Timing & Meaning | Key Observances |\n| --- | --- | --- |\n| **Advent** | 4 Sundays before Christmas; preparation | Advent wreath (4+1 candles), carols, charity |\n| **Christmas** | 25 Dec; Incarnation of Jesus | Midnight Mass, nativity plays, carols, gifts |\n| **Lent** | 40 days before Easter; Jesus's desert fast | Giving up luxuries, Ash Wednesday ashes, prayer, alms |\n| **Good Friday** | Friday before Easter; Crucifixion | Solemn readings, Stations of the Cross, bare altar |\n| **Easter Sunday** | Resurrection of Jesus | Paschal candle, dawn service, joyful Eucharist |", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Holy Week Progression**: Palm Sunday (triumphal entry) -> Maundy Thursday (Last Supper, foot-washing) -> Good Friday (trial & cross) -> Easter Sunday (empty tomb).']}], 'examinerTips': ['Contrast the solemn grief of **Good Friday** with the triumphant joy of **Easter Sunday**.'], 'commonMistakes': ['Confusing **Advent** (4 weeks before Christmas) with **Lent** (40 days before Easter).'], 'recap': ['Describe how Christians observe Lent and explain its spiritual purpose. [4]']}, {'title': 'C3.3 Christian Pilgrimage', 'body': 'Pilgrimage is a physical and spiritual journey to a sacred place for renewal, healing, and solidarity.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Jerusalem / Holy Land**: Walking the *Via Dolorosa*, visiting Bethlehem (Nativity) and Church of the Holy Sepulchre.', "**Lourdes (France)**: Site of St Bernadette's visions of Mary (1858); famous for healing spring water and care for the sick.", '**Iona (Scotland) & Taizé (France)**: Quiet ecumenical communities emphasizing simple living, chant, and peace.']}], 'examinerTips': ['Evaluate pilgrimage with both views: many value spiritual renewal, while some Protestants argue God is omnipresent everywhere and money is better spent on the poor.'], 'commonMistakes': ['Saying pilgrimage is compulsory in Christianity (unlike Hajj in Islam, Christian pilgrimage is **voluntary**).'], 'recap': ['Explain why many Christians choose to go on pilgrimage to Lourdes or Jerusalem. [4]']}],
+  },  {
+    number: 4,
+    title: 'Christianity (C4): Rites of Passage, Ethics & Community',
+    section: 'Christianity — Paper 2',
+    topic: 'C4.1–C4.4 Baptism, Confirmation, Marriage, Funerals, Agape & Social Justice',
+    intro: 'C4 covers Christian Paper 2 applied topics: sacraments marking birth, adulthood, marriage, and death, alongside Gospel ethics.',
+    subheadings: [{'title': 'C4.1–C4.2 Baptism, Confirmation, Marriage & Funerals', 'body': 'Rites of passage welcome believers into the Church, bless lifelong covenant love, and commend the dead to God.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Infant vs Believer's Baptism**: Water washes away sin; **Infant** (Catholic/Anglican: parents & godparents make promises, later affirmed at **Confirmation**); **Believer's** (Baptist/Pentecostal: full immersion when old enough to confess personal faith).", "**Marriage**: Covenant before God, vows ('for better, for worse...'), rings (eternal love), prayers for fidelity.", "**Funerals**: Readings (*John 11:25 'I am the resurrection and the life'*), eulogy, prayers commending soul to God, burial or cremation."]}], 'examinerTips': ["Compare **Infant** and **Believer's** baptism using biblical reasoning (e.g., Jesus welcomed little children vs Jesus was baptized as an adult)."], 'commonMistakes': ["Saying all Christians baptize babies—Baptists and Pentecostals practise **believer's baptism** only."], 'recap': ["Explain why some Christians prefer believer's baptism over infant baptism. [4]"]}, {'title': 'C4.3–C4.4 Christian Ethics: Agape, Forgiveness & Charity', 'body': "Jesus's summary of the Law—love God and love your neighbour as yourself—drives Christian social action.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Core Teachings**: **Agape** (unconditional self-giving love), **Parable of the Good Samaritan** (helping even enemies/strangers), **Parable of the Sheep and Goats** (feeding hungry/clothing naked = serving Christ), **Forgiveness** ('seventy times seven').", '**Action in Community**: Local food banks, street pastors, **Christian Aid / CAFOD** fighting global poverty, environmental **stewardship** (Genesis dominion as caring responsibility).']}], 'examinerTips': ['Always cite a specific **Gospel parable or teaching** to support ethical answers.'], 'commonMistakes': ['Writing generic secular kindness points without grounding them in *agape* or Scripture.'], 'recap': ['Explain how the Parable of the Sheep and Goats influences Christian charity today. [4]']}],
+  },  {
+    number: 5,
+    title: 'Islam (I1): Worship & the Mosque',
+    section: 'Islam — Paper 1',
+    topic: "I1.1–I1.3 Shahadah, Salah, Wudu, Mosque Features & Jumu'ah",
+    intro: 'I1 examines Islamic worship (*ibadah*), centred on the declaration of faith, ritual purity, five daily prayers, and the Friday congregation.',
+    subheadings: [{'title': 'I1.1–I1.2 Shahadah, Wudu & Salah', 'body': 'Every act of obedience to Allah is worship, anchored by the five daily ritual prayers facing Makkah.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Shahadah**: *'There is no god but Allah, and Muhammad is the Messenger of Allah'*—whispered at birth, recited in prayer, spoken at death.", '**Wudu (Ablution)**: Ritual washing of hands, mouth, nose, face, arms, head, ears, and feet before prayer to achieve spiritual and physical purity.', "**Salah (5 Daily Prayers)**: **Fajr** (dawn), **Dhuhr** (noon), **Asr** (afternoon), **Maghrib** (sunset), **Isha** (night); precise **rak'ahs** (standing, bowing *ruku*, prostration *sujud* showing total humility before Allah)."]}], 'examinerTips': ['Explain *sujud* (forehead touching the floor) as physical submission and equality of all humans before Allah.'], 'commonMistakes': ["Saying Muslims pray to the Ka'bah—they pray *to Allah*, facing the Ka'bah (**Qiblah**) as a unifying focal point."], 'recap': ['Explain the spiritual and physical significance of Wudu before Salah. [4]']}, {'title': "I1.3 The Mosque (Masjid) & Friday Jumu'ah", 'body': 'The Masjid serves as house of prayer, school, charity hub, and community centre.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Key Features**: **Mihrab** (niche showing Qiblah direction), **Minbar** (pulpit for Friday sermon *khutbah*), washroom for wudu, shoe racks, open carpeted prayer hall (no statues/pictures of Allah or prophets), dome/minaret for *adhan*.', "**Jumu'ah**: Obligatory Friday midday congregational prayer for men (women welcome), featuring the Imam's **khutbah** applying Qur'an/Sunnah to daily ethics."]}], 'examinerTips': ['Know why mosques contain geometric calligraphy instead of statues (preventing *shirk* / idolatry).'], 'commonMistakes': ['Confusing the **mihrab** (wall niche pointing to Makkah) with the **minbar** (raised steps/pulpit).'], 'recap': ['Describe the main features of a mosque and their purposes. [6]']}],
+  },  {
+    number: 6,
+    title: 'Islam (I2): Core Beliefs & Scriptures',
+    section: 'Islam — Paper 1',
+    topic: "I2.1–I2.4 Tawhid, Six Articles of Faith, Shi'a Roots, Qur'an & Hadith",
+    intro: 'I2 explores Islamic theology (*Aqidah*): absolute monotheism, angels, prophets, revealed books, life after death, and predestination.',
+    subheadings: [{'title': 'I2.1–I2.2 Tawhid, Angels, Prophets & Akhirah', 'body': "Sunni Muslims affirm the Six Articles of Faith; Shi'a Muslims affirm the Five Roots of Usul ad-Din.\n\n| Sunni (6 Articles) | Shi'a (5 Roots — Usul ad-Din) |\n| --- | --- |\n| 1. **Tawhid** (Oneness of Allah) | 1. **Tawhid** (Oneness) |\n| 2. **Malaikah** (Angels, e.g. Jibril) | 2. **Adalah** (Divine Justice) |\n| 3. **Kutub** (Revealed Books) | 3. **Nubuwwah** (Prophethood) |\n| 4. **Risalah** (Prophets: Adam -> Muhammad) | 4. **Imamah** (Divinely guided Imams) |\n| 5. **Akhirah** (Day of Judgement, Jannah/Jahannam) | 5. **Mi'ad** (Resurrection/Judgement) |\n| 6. **Al-Qadr** (Predestination + free will) | |", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Shirk**: Unforgivable sin of associating partners with Allah.', '**Risalah**: Allah sent ~124,000 prophets (Adam, Nuh, Ibrahim, Musa, Dawud, Isa) culminating in **Muhammad (pbuh)** as the Seal of the Prophets.']}], 'examinerTips': ["Include both **Sunni** and **Shi'a** frameworks when answering belief questions to demonstrate breadth."], 'commonMistakes': ['Saying Muslims believe Jesus was crucified and rose—Islam honours **Isa** as a mighty human prophet raised to Allah, not divine.'], 'recap': ['Explain why Tawhid is the most important belief in Islam. [4]']}, {'title': "I2.3–I2.4 Authority of the Qur'an, Hadith & Sunnah", 'body': "The Qur'an is the literal, unchanged Word of Allah revealed in Arabic to Muhammad (pbuh) over 23 years.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**The Qur'an**: 114 surahs; preserved unchanged in Arabic; handled only in *wudu*, kept on highest shelf; **Hafiz** memorizes the whole text.", "**Sunnah & Hadith**: Sunnah = Prophet's lived example; Hadith = verified reports of his sayings/actions (e.g., *Sahih Bukhari*); together with Qur'an they form **Shari'ah**."]}], 'examinerTips': ["Explain clearly *how* the Qur'an and Hadith complement each other (Qur'an commands Salah; Hadith details exact postures and rak'ahs)."], 'commonMistakes': ["Treating Hadith as the direct word of Allah—only the **Qur'an** is direct divine speech."], 'recap': ["Explain the difference between the Qur'an and the Hadith. [4]"]}],
+  },  {
+    number: 7,
+    title: 'Islam (I3): Fasting, Zakah, Hajj & Eid Festivals',
+    section: 'Islam — Paper 1',
+    topic: 'I3.1–I3.3 Sawm, Zakah, Hajj Pilgrimage & Eid al-Fitr / Eid al-Adha',
+    intro: 'I3 examines the remaining Pillars of Islam that purify wealth, cultivate spiritual self-restraint, and unite the global Ummah.',
+    subheadings: [{'title': 'I3.1–I3.2 Sawm (Ramadan), Zakah & Eid al-Fitr', 'body': 'Fasting and obligatory almsgiving foster *taqwa* (God-consciousness) and practical solidarity with the poor.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Sawm (Ramadan)**: Dawn (*Fajr*) to sunset (*Maghrib*) abstinence from food, drink, smoking, and marital relations; exemptions for sick, pregnant, elderly, travellers; **Laylat al-Qadr** (Night of Power) marks first Qur'an revelation.", "**Zakah (2.5%)**: Obligatory annual 2.5% tax on surplus savings above *nisab* threshold -> distributed to poor, needy, debtors, travellers (Shi'a also pay **Khums** 20% on surplus profit).", '**Eid al-Fitr**: Festival of breaking the fast—*Zakat al-Fitr* charity before Eid prayer, new clothes, family feasts.']}], 'examinerTips': ['Explain *both* the personal spiritual benefits of fasting (*taqwa*, self-discipline) and social benefits (empathy with hungry, *Zakat al-Fitr*).'], 'commonMistakes': ['Saying fasting lasts 24 hours—it runs strictly from **dawn to sunset**.'], 'recap': ['Explain why Zakah is considered worship rather than just a tax. [4]']}, {'title': 'I3.3 Hajj Pilgrimage & Eid al-Adha', 'body': "Once-in-a-lifetime pilgrimage (for those physically/financially able) retracing Prophet Ibrahim's devotion in Makkah.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Hajj Rituals**: **Ihram** (two white seamless cloths -> total human equality) -> **Tawaf** (7 anti-clockwise circuits around Ka'bah) -> **Sa'y** (7 runs between Safa & Marwah recalling Hajar's search for water) -> **Wuquf at Arafat** (afternoon of standing/repentance, peak of Hajj) -> **Muzdalifah & Mina** (stoning **Jamarat** pillars rejecting Shaytan).", "**Eid al-Adha**: Festival of Sacrifice commemorating Ibrahim's willingness to sacrifice Ismail; animal sacrificed (*Qurbani*) and meat shared 1/3 family, 1/3 friends, 1/3 poor."]}], 'examinerTips': ['Highlight **Wuquf at Mount Arafat** as the essential climax of Hajj (without it, Hajj is invalid).'], 'commonMistakes': ['Mixing up **Eid al-Fitr** (end of Ramadan) and **Eid al-Adha** (end of Hajj).'], 'recap': ['Describe three key stages of Hajj and explain their meaning. [6]']}],
+  },  {
+    number: 8,
+    title: 'Islam (I4): Rites of Passage, Ethics & Community',
+    section: 'Islam — Paper 2',
+    topic: "I4.1–I4.4 Birth, Nikah Marriage, Funerals, Shari'ah & Jihad",
+    intro: "I4 covers Muslim Paper 2 life-cycle ceremonies and ethical guidance under Shari'ah.",
+    subheadings: [{'title': 'I4.1–I4.2 Birth, Marriage (Nikah) & Funerals', 'body': "Life transitions honour Allah's gift of life, safeguard family stability, and prepare the soul for Akhirah.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Birth**: **Adhan** whispered in right ear (*Iqamah* in left), **Tahneek** (rubbing softened date on palate), **Aqiqah** on day 7 (shaving hair, giving silver weight to poor, sacrifice), male circumcision.', "**Marriage (Nikah)**: Signed contract with consent, two witnesses, **Mahr** (groom's obligatory gift to bride for her security), followed by **Walimah** feast.", '**Funerals**: Prompt burial (<24 hrs), **Ghusl** ritual wash, simple white **Kafan** shroud (equality), **Salat al-Janazah** prayer, buried facing **Qiblah** (cremation forbidden).']}], 'examinerTips': ['Explain *why* Mahr belongs solely to the bride and *why* cremation is forbidden (respect for body & resurrection).'], 'commonMistakes': ['Saying Muslims allow cremation.'], 'recap': ['Describe what happens during a Muslim funeral and explain the beliefs behind it. [6]']}, {'title': 'I4.3–I4.4 Halal/Haram, Khalifah & Jihad', 'body': "Shari'ah classifies actions into *fard* (obligatory), *halal* (permitted), and *haram* (forbidden) to protect society.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Halal & Haram**: Pork, alcohol, gambling, and **Riba** (interest) are *haram*; honest trade, modest dress, and charity (*Sadaqah*) are encouraged.', '**Khalifah (Stewardship)**: Humans appointed trustees of Earth -> care for animals, avoid waste, protect nature.', '**Greater vs Lesser Jihad**: **Greater Jihad** = daily inner moral struggle against sin and selfishness; **Lesser Jihad** = strictly regulated defensive struggle only as last resort protecting innocent life.']}], 'examinerTips': ['Always define **Greater Jihad** first before explaining the strict rules of Lesser Jihad.'], 'commonMistakes': ['Equating Jihad solely with holy war.'], 'recap': ['Explain the difference between Greater Jihad and Lesser Jihad. [4]']}],
+  },  {
+    number: 9,
+    title: 'Judaism (J1): Worship, Synagogue & Shabbat',
+    section: 'Judaism — Paper 1',
+    topic: 'J1.1–J1.3 Synagogue, Prayer Items, Orthodox vs Reform & Shabbat',
+    intro: 'J1 examines Jewish worship at home and in the synagogue, focusing on weekly Shabbat sanctification.',
+    subheadings: [{'title': 'J1.1–J1.2 Synagogue Features, Prayer & Denominations', 'body': 'The synagogue (*beit knesset*, house of assembly) centres on reading the Torah scroll and communal prayer (*minyan* of 10).', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Synagogue Features**: **Aron Hakodesh** (Holy Ark on Jerusalem-facing wall holding Torah scrolls), **Ner Tamid** (eternal light symbolizing God's presence), **Bimah** (raised reading platform), **Yad** (silver pointer so hand doesn't touch parchment).", '**Prayer Garments**: **Tallit** (prayer shawl with *tzitzit* fringes), **Tefillin** (leather boxes containing Shema worn on arm/forehead), **Kippah** (skullcap).', '**Orthodox vs Reform**: Orthodox keeps Hebrew liturgy, gender-separated seating, strict kosher/Shabbat; Reform uses vernacular alongside Hebrew, mixed seating, female rabbis.']}], 'examinerTips': ['Contrast Orthodox and Reform worship clearly whenever asked about Jewish diversity.'], 'commonMistakes': ['Forgetting the **minyan** (quorum of 10 adults—traditionally men in Orthodox—needed for full public prayer).'], 'recap': ['Explain the purpose of three features inside a synagogue. [6]']}, {'title': 'J1.3 Shabbat (The Sabbath)', 'body': "From Friday sunset to Saturday nightfall, Shabbat commemorates Creation's seventh day of rest and the Exodus.", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Friday Night**: Lighting two candles, **Kiddush** blessing over wine, two braided **challah** loaves (recalling double manna), family meal.', '**Rest (*Melakhah*)**: Abstaining from 39 categories of creative work (driving, cooking, switching electronics in Orthodox homes); **Havdalah** (braided candle, spices, wine) marks separation at Saturday nightfall.']}], 'examinerTips': ["Explain *why* Shabbat is a 'palace in time'—freeing families from commercial stress to focus on God, Torah, and loved ones."], 'commonMistakes': ['Saying Shabbat starts Saturday morning—Jewish days start at **sunset** (Friday evening).'], 'recap': ['Describe how a Jewish family celebrates Shabbat at home. [4]']}],
+  },  {
+    number: 10,
+    title: 'Judaism (J2): Beliefs, Covenant & Scriptures',
+    section: 'Judaism — Paper 1',
+    topic: 'J2.1–J2.3 Shema, Covenants (Abraham & Moses), Tenakh & Talmud',
+    intro: 'J2 explores Jewish monotheism, the eternal Covenant relationship, and Written and Oral Law.',
+    subheadings: [{'title': 'J2.1–J2.2 The Shema & Covenants', 'body': 'Judaism affirms one indivisible Creator who entered a mutual Covenant (*Brit*) with Israel.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**The Shema**: *'Hear O Israel, the Lord our God, the Lord is One'* (Deut 6:4)—written inside **Mezuzah** (doorpost) and **Tefillin**.", '**Abrahamic Covenant**: Promise of land, descendants, and blessing; sealed by **Brit Milah** (circumcision).', "**Sinai / Mosaic Covenant**: Giving of **Ten Commandments** and **613 Mitzvot** (248 positive, 365 negative) calling Israel to be a 'kingdom of priests'."]}], 'examinerTips': ['Link **613 Mitzvot** directly to sanctifying ordinary daily actions (food, speech, business, rest).'], 'commonMistakes': ['Thinking Judaism focuses only on the afterlife—Judaism emphasizes living ethically **in this world** (*Olam Ha-Zeh*).'], 'recap': ['Explain the importance of the Covenant with Moses for Jews today. [4]']}, {'title': 'J2.3 Tenakh, Talmud & Messiah', 'body': 'Written Torah and Oral Talmud guide Jewish law (*Halakhah*) across generations.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ["**Tenakh**: **T**orah (5 Books of Moses), **N**evi'im (Prophets), **K**etuvim (Writings).", '**Talmud**: **Mishnah** (codified Oral Law) + **Gemara** (rabbinic commentary).', '**Messiah (*Mashiach*)**: Future anointed human leader (Orthodox) or Messianic Age of universal peace (Reform).']}], 'examinerTips': ["Remember **Torah** means 'teaching/instruction'—it is the most sacred scroll in the Ark."], 'commonMistakes': ['Confusing the Jewish **Tenakh** with the Christian New Testament.'], 'recap': ['Distinguish between the Torah and the Talmud. [4]']}],
+  },  {
+    number: 11,
+    title: 'Judaism (J3): Festivals & Fasts',
+    section: 'Judaism — Paper 1',
+    topic: 'J3.1–J3.3 Rosh Hashanah, Yom Kippur, Pesach & Sukkot',
+    intro: 'J3 examines the High Holy Days of repentance and the historical pilgrimage festivals.',
+    subheadings: [{'title': 'J3.1–J3.2 High Holy Days & Pesach', 'body': "Annual festivals renew covenant memory, repentance, and gratitude for liberation.\n\n| Festival | Meaning | Key Practices |\n| --- | --- | --- |\n| **Rosh Hashanah** | Jewish New Year; Creation & Judgement | Blowing **Shofar** (ram's horn), apples dipped in honey |\n| **Yom Kippur** | Day of Atonement (10 days later) | 25-hr total fast, white robes, *Kol Nidrei*, confession/repentance (*teshuvah*) |\n| **Pesach (Passover)** | Liberation from Egyptian slavery | **Seder meal**, **Matzah** (unleavened bread), *Maror* (bitter herbs), *Charoset*, 4 cups of wine |", 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Sukkot**: 7-day harvest/wilderness festival dwelling in temporary leafy booths (**sukkah**) and waving *lulav* & *etrog*.']}], 'examinerTips': ['Explain the exact symbolism of **Seder plate** foods (matzah = haste; maror = bitter slavery; zeroa = Passover lamb).'], 'commonMistakes': ['Confusing **Yom Kippur** (fasting/repentance) with **Rosh Hashanah** (sweet New Year).'], 'recap': ['Explain how Jewish practices on Yom Kippur help believers seek forgiveness. [4]']}],
+  },  {
+    number: 12,
+    title: 'Judaism (J4): Rites of Passage, Kashrut & Ethics',
+    section: 'Judaism — Paper 2',
+    topic: 'J4.1–J4.4 Brit Milah, Bar/Bat Mitzvah, Marriage, Mourning, Kosher & Pikuach Nefesh',
+    intro: 'J4 covers Paper 2 Jewish life-cycle ceremonies, dietary holiness, and compassionate ethics.',
+    subheadings: [{'title': 'J4.1–J4.2 Birth, Bar/Bat Mitzvah, Marriage & Mourning', 'body': 'Every life milestone connects the individual to family lineage and the Covenant community.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Brit Milah**: Circumcision of baby boys at 8 days by a *mohel*, naming ceremony (girls blessed in synagogue).', "**Bar / Bat Mitzvah**: At 13 (boys) / 12 (girls), 'Son/Daughter of the Commandment' reads Torah publicly and becomes morally responsible for *mitzvot*.", '**Marriage**: Under **Chuppah** canopy (open sides = hospitality), **Ketubah** marriage contract, 7 blessings, breaking glass (remembering Temple destruction/fragility of joy).', '**Mourning**: Prompt burial, **7-day Shiva** (mirrors covered, low stools, friends comfort), reciting **Kaddish** (praising God), annual *Yahrzeit* candle.']}], 'examinerTips': ['Remember **Bat Mitzvah** for girls is standard in Reform/Liberal and many Modern Orthodox communities.'], 'commonMistakes': ["Saying *Kaddish* is a sad prayer about death—it is actually a prayer **praising God's greatness**."], 'recap': ['Explain the significance of the Chuppah and breaking the glass at a Jewish wedding. [4]']}, {'title': 'J4.3–J4.4 Kashrut, Pikuach Nefesh & Tikkun Olam', 'body': 'Dietary laws foster self-discipline, while saving human life takes supreme ethical priority.', 'groups': [{'subTitle': 'Key Syllabus Points', 'bullets': ['**Kashrut (Kosher)**: Mammals with **split hooves & chew cud** (no pork/camel); fish with **fins & scales** (no shellfish); humane **shechita** slaughter draining blood; strict separation of **meat (*fleishig*) and dairy (*milchig*)** (separate sinks/dishes).', '**Pikuach Nefesh**: **Saving a human life overrides almost every mitzvah** (e.g., driving to hospital or eating non-kosher medicine on Shabbat).', '**Tikkun Olam & Tzedakah**: Repairing the world through justice, environmental care, and obligatory charity.']}], 'examinerTips': ['Cite **Pikuach Nefesh** in every Jewish medical ethics or Shabbat-exception question.'], 'commonMistakes': ['Saying kosher only forbids pork—it also bans shellfish and mixing meat and dairy.'], 'recap': ['Explain how Pikuach Nefesh influences Jewish medical ethics. [4]']}],
+  }
+];
+
 export const RELIGIOUS_STUDIES: SubjectNotes = {
   id: "religious-studies",
   name: "Religious Studies (0490)",
   code: "0490",
   color: "bg-amber-600",
-  chapters: [
-    {
-      number: 1,
-      title: "Christianity (Paper 1): Worship, Beliefs, Scriptures & Festivals",
-      section: "Christianity — Foundations",
-      topic: "Church Worship, Trinity, Jesus, Bible, Christmas, Easter & Pilgrimage",
-      intro:
-        "Chapter 1 covers Paper 1 content for Christianity in the 2028 syllabus: communal and private worship (Eucharist, prayer), core doctrines (Trinity, Incarnation, Crucifixion, Resurrection, Salvation), the authority of the Bible, and major festivals and pilgrimages.",
-      subheadings: [
-        {
-          title: "Christian Worship, Beliefs, and Scriptures",
-          body: "Christian practice unites liturgical and non-liturgical worship around core creedal beliefs about God and Jesus Christ.",
-          groups: [
-            {
-              subTitle: "Worship & Core Doctrines",
-              bullets: [
-                "**Church & Worship**: The Church as both sacred building (altar, font, lectern, pulpit) and community of believers; **Liturgical** (set prayers, Eucharist/Mass/Holy Communion remembering the Last Supper) vs **Non-liturgical/Informal** (spontaneous prayer, hymns, sermon); **The Lord's Prayer**.",
-                "**Trinity & Incarnation**: One God in three persons—**Father, Son (Jesus), Holy Spirit**; **Incarnation** (God taking human form in Jesus, virgin birth).",
-                "**Atonement & Resurrection**: Jesus's crucifixion provides **salvation** and forgiveness of sins; bodily **Resurrection** conquers death and promises eternal life.",
-                "**The Bible**: Old Testament (shared Hebrew scriptures) + New Testament (Gospels, Acts, Epistles, Revelation); interpreted literally by fundamentalists or contextually by liberals.",
-              ],
-            },
-          ],
-          examinerTips: [
-            "Always show **denominational diversity** within Christianity (e.g., Catholic/Anglican liturgical Eucharist vs Quaker silent worship or Baptist believer's baptism).",
-            "Connect beliefs directly to **daily impact**—e.g., belief in Jesus's sacrifice inspires Christians to practise forgiveness and charity.",
-          ],
-          commonMistakes: [
-            "Saying Christians worship *three gods*—Trinitarian Christians strictly affirm **one God** in three persons.",
-            "Treating all Christian churches as identical in liturgy or Bible interpretation.",
-          ],
-          recap: [
-            "Christian worship, creedal belief in the Trinity and Resurrection, and scriptural authority anchor Paper 1 answers.",
-          ],
-        },
-        {
-          title: "Christian Festivals, Fasts & Pilgrimage",
-          body: "The liturgical calendar relives key events of Christ's life, while pilgrimage deepens spiritual renewal.",
-          groups: [
-            {
-              subTitle: "Sacred Calendar & Pilgrimage",
-              bullets: [
-                "**Advent & Christmas**: Four-week Advent preparation -> **Christmas** celebrating the **Incarnation** (nativity plays, midnight Mass, carols, charity).",
-                "**Lent, Holy Week & Easter**: 40 days of **Lent** fasting/penance -> Palm Sunday, Maundy Thursday, **Good Friday** (Crucifixion) -> **Easter Sunday** (Resurrection, paschal candle, joyful Eucharist).",
-                "**Pilgrimage**: **Jerusalem** (Via Dolorosa, Church of the Holy Sepulchre), **Lourdes** (healing waters/Mary), **Iona / Taizé** (ecumenical retreat).",
-              ],
-            },
-          ],
-          examinerTips: [
-            "Distinguish clearly between **Good Friday** (solemn remembrance of the Crucifixion) and **Easter Sunday** (joyful celebration of the Resurrection).",
-            "Explain *both* the spiritual meaning and practical observances of each festival.",
-          ],
-          commonMistakes: [
-            "Focusing only on secular traditions (Santa/chocolate eggs) instead of theological meaning (Incarnation/Resurrection).",
-            "Confusing **Lent** (40 days before Easter) with **Advent** (4 weeks before Christmas).",
-          ],
-          recap: [
-            "Advent, Christmas, Lent, Easter, and pilgrimage connect Christian believers personally to the life of Christ.",
-          ],
-        },
-      ],
-    },
-    {
-      number: 2,
-      title: "Christianity (Paper 2): Rites of Passage, Ethics & Community",
-      section: "Christianity — Applied Living",
-      topic: "Baptism, Confirmation, Marriage, Funerals, Charity & Moral Decision-Making",
-      intro:
-        "Chapter 2 covers Paper 2 content for Christianity: rites of passage (infant vs believer's baptism, confirmation, marriage, funerals), Christian social action and missionary work, and ethical teachings on wealth, justice, and forgiveness.",
-      subheadings: [
-        {
-          title: "Christian Rites of Passage",
-          body: "Sacraments and life-cycle ceremonies mark entry into the Church, covenant marriage, and hope in eternal life.",
-          groups: [
-            {
-              subTitle: "Baptism, Marriage & Funerals",
-              bullets: [
-                "**Infant vs Believer's Baptism**: Water symbolizes washing away original sin and entry into the Christian family; **Infant** (Catholic/Anglican: godparents make vows, followed later by **Confirmation**) vs **Believer's** (Baptist/Pentecostal: full immersion upon personal confession of faith).",
-                "**Christian Marriage**: Covenant before God ('till death us do part'), exchange of vows and rings, blessings for faithfulness and family.",
-                "**Christian Funerals**: Commending the soul to God, readings (*'I am the resurrection and the life'*), prayers of comfort, burial or cremation reflecting hope of resurrection.",
-              ],
-            },
-          ],
-          examinerTips: [
-            "Compare infant and believer's baptism fairly—both draw on Jesus's own baptism in the Jordan, differing on whether personal faith must precede the rite.",
-            "Include specific symbolic actions (e.g., sign of the cross, lighting a baptismal candle, exchanging rings).",
-          ],
-          commonMistakes: [
-            "Saying all Christians practise infant baptism—Baptists explicitly reject it.",
-            "Forgetting the comforting role of funeral liturgy for bereaved relatives.",
-          ],
-          recap: [
-            "Baptism, confirmation, marriage, and funerals sacralize key life transitions within the Christian community.",
-          ],
-        },
-        {
-          title: "Christian Ethics, Charity & Community Action",
-          body: "Jesus's command to 'love your neighbour' guides Christian charity, justice, and moral choices.",
-          groups: [
-            {
-              subTitle: "Moral Principles & Social Action",
-              bullets: [
-                "**Foundations of Ethics**: **Agape** (selfless love), **The Golden Rule**, **Parable of the Good Samaritan** and **Sheep & Goats** ('whatever you did for the least of these...').",
-                "**Church in the Community**: Food banks, street pastors, **Christian Aid / CAFOD** tackling global poverty, reconciliation and forgiveness (**70 times 7**).",
-                "**Stewardship & Wealth**: Earth belongs to God -> environmental stewardship; wealth is a responsibility, not an idol.",
-              ],
-            },
-          ],
-          examinerTips: [
-            "Always anchor Christian ethical answers with named Gospel parables or teachings (Good Samaritan, Sermon on the Mount, Golden Rule).",
-            "Explain *how* faith motivates action rather than just listing charity names.",
-          ],
-          commonMistakes: [
-            "Writing generic secular moral opinions without linking them to Biblical teachings or Christian concepts like *agape*.",
-            "Saying Christianity teaches money itself is evil—it warns against the *love* of money above God and neighbour.",
-          ],
-          recap: [
-            "Agape love, stewardship, and active charity translate Gospel teachings into practical justice.",
-          ],
-        },
-      ],
-    },
-    {
-      number: 3,
-      title: "Islam (Paper 1): Worship, Beliefs, Scriptures & Festivals",
-      section: "Islam — Foundations",
-      topic: "Tawhid, Six Articles of Faith, Five Pillars, Qur'an, Hajj & Eid Festivals",
-      intro:
-        "Chapter 3 covers Paper 1 content for Islam: strict monotheism (*Tawhid*), the Six Articles of Faith (including *Akhirah* and *Qadr*), the Five Pillars of Islam (*Shahadah, Salah, Zakah, Sawm, Hajj*), the Qur'an and Hadith, and major festivals (*Eid al-Fitr, Eid al-Adha*).",
-      subheadings: [
-        {
-          title: "Core Islamic Beliefs (Aqidah) & Scriptures",
-          body: "Islamic theology rests on the absolute oneness of Allah (*Tawhid*), prophetic revelation, and accountability on the Day of Judgement.",
-          groups: [
-            {
-              subTitle: "Six Articles of Faith & Sources of Authority",
-              bullets: [
-                "**Tawhid (Oneness of Allah)**: Allah is indivisible, transcendent, all-knowing, merciful; **Shirk** (associating partners with Allah) is the gravest sin.",
-                "**Angels, Books & Prophets**: **Malaikah** (Jibril brought revelation); revealed scriptures (Tawrat, Zabur, Injil, **Qur'an** as final uncorrupted word of Allah); **Risalah** (Adam, Ibrahim, Musa, Isa, and **Muhammad (pbuh)** as the Seal of the Prophets).",
-                "**Akhirah & Al-Qadr**: Bodily resurrection, **Day of Judgement**, Paradise (**Jannah**) and Hell (**Jahannam**); **Al-Qadr** (divine predestination balanced with human free will/accountability).",
-                "**Qur'an & Sunnah/Hadith**: The **Qur'an** (114 surahs, memorized by *huffaz*, treated with *wudu*) alongside **Hadith** (recorded sayings/actions of the Prophet) guide Muslim life.",
-              ],
-            },
-          ],
-          examinerTips: [
-            "Include accurate Arabic terms (*Tawhid, Shirk, Risalah, Akhirah, Jibril, Ummah*) with clear English explanations to reach top Level 4 marks.",
-            "Explain *both* Sunni (6 Articles of Faith) and Shi'a (5 Roots of *Usul ad-Din*, including *Imamah* and *Adalah*) perspectives where relevant.",
-          ],
-          commonMistakes: [
-            "Saying Muslims worship Muhammad (pbuh)—Muhammad is revered strictly as a human prophet and messenger, never divine.",
-            "Confusing the **Qur'an** (direct word of Allah) with **Hadith** (sayings/traditions of Prophet Muhammad).",
-          ],
-          recap: [
-            "Tawhid, prophethood, Akhirah, and the Qur'an/Sunnah form the bedrock of Islamic faith and authority.",
-          ],
-        },
-        {
-          title: "The Five Pillars, Festivals & Hajj",
-          body: "The Five Pillars translate belief into disciplined daily worship, social solidarity, and global unity in the *Ummah*.",
-          groups: [
-            {
-              subTitle: "Worship, Fasting, Charity & Pilgrimage",
-              bullets: [
-                "**Shahadah & Salah**: Declaration of faith; five daily prayers (**Fajr, Dhuhr, Asr, Maghrib, Isha**) preceded by **wudu** (ritual washing), facing the **Qiblah** (Makkah), plus Friday **Jumu'ah** congregation in the **Masjid** (mihrab, minbar).",
-                "**Zakah (2.5% annual wealth tax) & Sawm (Ramadan)**: Purifies wealth for the poor/needy; fasting dawn-to-dusk during **Ramadan** builds *taqwa* (God-consciousness) and empathy, culminating in **Laylat al-Qadr** and **Eid al-Fitr**.",
-                "**Hajj & Eid al-Adha**: Pilgrimage to Makkah (**Ihram** white garments symbolizing equality, **Tawaf** around Ka'bah, **Sa'y** between Safa/Marwah, standing at **Arafat**, stoning **Jamarat** at Mina) -> **Eid al-Adha** commemorating Prophet Ibrahim's willingness to sacrifice.",
-              ],
-            },
-          ],
-          examinerTips: [
-            "Explain the **spiritual and social purpose** behind each ritual (e.g., *Ihram* removes class/wealth distinctions; *Zakah* purifies wealth and reduces poverty).",
-            "Distinguish **Eid al-Fitr** (end of Ramadan) from **Eid al-Adha** (end of Hajj / Ibrahim's sacrifice).",
-          ],
-          commonMistakes: [
-            "Confusing obligatory **Zakah** (2.5% of surplus savings) with voluntary charity (**Sadaqah**).",
-            "Saying Ramadan fasting lasts 24 hours—it runs from **dawn (Fajr) to sunset (Maghrib)**.",
-          ],
-          recap: [
-            "The Five Pillars and two Eids unite personal devotion (*taqwa*) with social equality across the global *Ummah*.",
-          ],
-        },
-      ],
-    },
-    {
-      number: 4,
-      title: "Islam (Paper 2): Rites of Passage, Ethics & Ummah",
-      section: "Islam — Applied Living",
-      topic: "Birth (Adhan/Aqiqah), Nikah Marriage, Funerals, Halal/Haram & Social Justice",
-      intro:
-        "Chapter 4 covers Paper 2 content for Islam: family life and rites of passage (birth rituals, *Nikah* marriage, modest funerals), Shari'ah guidance on *halal/haram*, justice, environmental stewardship (*Khalifah*), and charitable service.",
-      subheadings: [
-        {
-          title: "Islamic Rites of Passage & Family Life",
-          body: "From the first whispered words at birth to burial facing Makkah, every life stage affirms submission to Allah.",
-          groups: [
-            {
-              subTitle: "Birth, Marriage & Death",
-              bullets: [
-                "**Birth**: **Adhan** whispered in baby's right ear (and *Iqamah* in left); **Tahneek** (sweet date); **Aqiqah** on day 7 (shaving head, giving weight in silver to poor, sacrifice); circumcision (*Khitan*) for boys.",
-                "**Marriage (Nikah)**: Sacred social contract between consenting partners with witnesses, **Mahr** (groom's gift to bride), and celebratory **Walimah** banquet.",
-                "**Funerals**: Prompt burial (usually within 24 hours), **Ghusl** (washing), simple white **Kafan** shroud, **Salat al-Janazah** (funeral prayer), body placed facing **Qiblah** without cremation.",
-              ],
-            },
-          ],
-          examinerTips: [
-            "Explain *why* Muslim burials use a simple white shroud (*kafan*) and forbid cremation—equality before Allah and belief in physical resurrection.",
-            "Clarify that **Mahr** belongs exclusively to the **bride** as financial security, not to her parents.",
-          ],
-          commonMistakes: [
-            "Confusing cultural wedding customs with religious requirements of the **Nikah** contract.",
-            "Saying Muslims allow cremation—Islam strictly requires **burial**.",
-          ],
-          recap: [
-            "Islamic birth, marriage, and funeral rites emphasize simplicity, equality, and accountability to Allah.",
-          ],
-        },
-        {
-          title: "Islamic Ethics, Shari'ah & Social Responsibility",
-          body: "Shari'ah classifies actions to protect life, faith, family, intellect, and property while calling Muslims to act as responsible *Khalifahs* (stewards).",
-          groups: [
-            {
-              subTitle: "Halal/Haram, Khalifah & Justice",
-              bullets: [
-                "**Halal & Haram**: Permissible vs forbidden—e.g., avoiding pork, alcohol/intoxicants, gambling, and **Riba** (interest); earning honest livelihood.",
-                "**Khalifah (Stewardship) &Ummah**: Humanity as trustees of Allah's Earth -> protecting nature, conserving water, supporting charities like **Islamic Relief**.",
-                "**Greater vs Lesser Jihad**: **Greater Jihad** = internal moral struggle against temptation and selfishness; **Lesser Jihad** = strictly regulated defensive struggle only as last resort protecting innocent life.",
-              ],
-            },
-          ],
-          examinerTips: [
-            "Always define **Greater Jihad** (inner spiritual struggle) first before explaining the strict rules governing Lesser Jihad (no harming civilians, crops, or places of worship).",
-            "Connect **Khalifah** directly to environmental protection and animal welfare.",
-          ],
-          commonMistakes: [
-            "Equating *Jihad* solely with warfare—its primary meaning is striving in Allah's path, starting with inner self-discipline.",
-            "Forgetting **Riba** (interest prohibition) in Islamic finance and charity answers.",
-          ],
-          recap: [
-            "Halal living, *Khalifah* stewardship, and inner *Jihad* guide Muslims toward justice and compassion.",
-          ],
-        },
-      ],
-    },
-    {
-      number: 5,
-      title: "Judaism (Paper 1 & 2): Beliefs, Worship, Festivals & Rites",
-      section: "Judaism — Faith & Practice",
-      topic: "Monotheism, Covenant, Torah, Shabbat, Synagogue, Festivals & Mitzvot",
-      intro:
-        "Chapter 5 covers both Paper 1 and Paper 2 content for Judaism: uncompromising monotheism (*Shema*), the Covenants with Abraham and Moses, the *Tenakh* and *Talmud*, *Shabbat* and synagogue worship, major festivals (*Pesach, Yom Kippur, Rosh Hashanah*), and life-cycle rites (*Brit Milah, Bar/Bat Mitzvah, Marriage, Shiva*).",
-      subheadings: [
-        {
-          title: "Jewish Beliefs, Torah, Shabbat & Festivals",
-          body: "Judaism centres on the Covenant relationship between one transcendent God and the Jewish people, lived out through 613 *mitzvot* (commandments).",
-          groups: [
-            {
-              subTitle: "Covenant, Scriptures & Worship",
-              bullets: [
-                "**The Shema & Covenant**: *'Hear O Israel: the Lord our God, the Lord is One'* (Deut 6:4); **Abrahamic Covenant** (land, descendants, *Brit Milah*) and **Sinai/Mosaic Covenant** (Ten Commandments & Torah).",
-                "**Tenakh & Talmud**: **Torah** (5 Books of Moses, read on parchment scroll in synagogue with *yad* pointer), *Nevi'im* (Prophets), *Ketuvim* (Writings) + **Talmud** (Oral Law / Mishnah & Gemara).",
-                "**Synagogue & Shabbat**: **Aron Hakodesh** (Ark holding Torah), **Ner Tamid** (eternal light), **Bimah** (reading platform); **Shabbat** (Friday sunset to Saturday nightfall: *Kiddush* wine, *challah* bread, rest from *melakhah* work, *Havdalah*).",
-                "**Major Festivals**: **Rosh Hashanah** (New Year) -> **Yom Kippur** (Day of Atonement, 25-hr fast, repentance); **Pesach (Passover)** (Seder meal recalling Exodus from Egypt with *matzah, maror*).",
-              ],
-            },
-          ],
-          examinerTips: [
-            "Distinguish **Orthodox** (Torah literally given at Sinai, strict kosher/Shabbat, separate seating) from **Reform/Liberal** Judaism (progressive interpretation, egalitarian seating, Bat Mitzvah).",
-            "Explain exact symbols on the **Pesach Seder plate** (*matzah* = haste; *maror* = bitterness of slavery; *zeroa* = lamb sacrifice; *charoset* = mortar).",
-          ],
-          commonMistakes: [
-            "Saying Shabbat is on Sunday—it runs strictly from **Friday sunset to Saturday nightfall**.",
-            "Confusing **Rosh Hashanah** (celebratory New Year) with **Yom Kippur** (solemn fasting and atonement 10 days later).",
-          ],
-          recap: [
-            "The Shema, Covenant, Torah, weekly Shabbat, and annual pilgrimage/penitential festivals sustain Jewish identity.",
-          ],
-        },
-        {
-          title: "Jewish Rites of Passage, Kosher Laws & Ethics",
-          body: "Dietary laws (*Kashrut*), coming-of-age ceremonies, and *Tikkun Olam* sanctify everyday Jewish life.",
-          groups: [
-            {
-              subTitle: "Life-Cycle, Kashrut & Social Justice",
-              bullets: [
-                "**Life-Cycle**: **Brit Milah** (circumcision at 8 days); **Bar/Bat Mitzvah** (13 boys / 12 girls, responsible for *mitzvot*, reads Torah); **Marriage** under **Chuppah** canopy, *Ketubah* contract, breaking glass; **Mourning** (burial, 7-day **Shiva** at home, *Kaddish* prayer).",
-                "**Kashrut (Kosher)**: Split-hoof, cud-chewing mammals (no pork), fish with fins & scales (no shellfish), **shechita** slaughter, strict separation of **meat (*fleishig*) and dairy (*milchig*)**.",
-                "**Tikkun Olam & Pikuach Nefesh**: **Tikkun Olam** ('healing the world' via *tzedakah* justice/charity); **Pikuach Nefesh** (saving a human life overrides almost all *mitzvot*, including Shabbat).",
-              ],
-            },
-          ],
-          examinerTips: [
-            "Cite **Pikuach Nefesh** whenever explaining why Jewish ethics prioritize human life above ritual rules (e.g., medical work on Shabbat).",
-            "Distinguish **tzedakah** (righteousness/duty of justice) from optional 'charity'.",
-          ],
-          commonMistakes: [
-            "Saying kosher only forbids pork—it also forbids shellfish and **mixing meat and dairy** in the same meal or utensils.",
-            "Forgetting **Bat Mitzvah** for girls in Reform/Modern Orthodox communities.",
-          ],
-          recap: [
-            "Kashrut, *Bar/Bat Mitzvah*, *Shiva*, and *Pikuach Nefesh* embed Covenant ethics into daily Jewish living.",
-          ],
-        },
-      ],
-    },
-    {
-      number: 6,
-      title: "Papers 1 & 2 Exam Technique (0490)",
-      section: "Assessment & Exam Mastery",
-      topic: "AO1 Description vs AO2 Evaluation, Two-Religion Choice & Essay Structure",
-      intro:
-        "Cambridge IGCSE Religious Studies 0490 (2028) assesses **two** chosen religions across Paper 1 and Paper 2. High grades require clear factual explanation (AO1) paired with reasoned, multi-perspective evaluation (AO2) on 6-mark and 12-mark style items.",
-      subheadings: [
-        {
-          title: "Mastering AO1 Knowledge and AO2 Evaluation",
-          body: "Candidates often know religious facts (AO1) but lose marks by failing to argue *both sides* in evaluative questions (AO2).",
-          groups: [
-            {
-              subTitle: "Question Types & Mark Allocation",
-              bullets: [
-                "**Short Knowledge Items (AO1)**: State exact religious terms, practices, and meanings concisely; avoid waffle.",
-                "**Explain Questions (AO1)**: Give distinct reasons linked to scripture, belief, and **impact on believers' lives** (not just what they do, but *why* it matters).",
-                "**Discuss / Evaluate Questions (AO2)**: Present **reasons to agree** AND **reasons to disagree** (using religious teachings and secular/diverse views within the tradition), concluding with a **justified verdict**.",
-              ],
-            },
-          ],
-          examinerTips: [
-            "In every AO2 evaluation essay, include at least two distinct religious perspectives (e.g., Orthodox vs Reform, or Catholic vs Quaker, or scripture vs modern context) before giving your final judgment.",
-            "Check your paper carefully to ensure you ONLY answer questions on your **two** studied religions.",
-          ],
-          commonMistakes: [
-            "Answering questions from all three religions and running out of time.",
-            "Writing 'I agree because it's good' in AO2 answers without citing religious teachings, scripture, or alternative viewpoints.",
-          ],
-          recap: [
-            "Precise religious terminology, internal denominational diversity, and balanced AO2 arguments secure Grade A* in 0490.",
-          ],
-        },
-      ],
-    },
-  ],
+  chapters: CHAPTERS,
 };
