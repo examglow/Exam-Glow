@@ -66,6 +66,26 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
+    id: "co-ordinated-sciences",
+    name: "Co-ordinated Sciences (Double Award) (9–1)",
+    code: "0973",
+    category: "Sciences",
+    color: "bg-teal-600",
+    syllabuses: [
+      { label: "2028 – 2029 Syllabus (9–1)", url: `${BASE}/744836-2028-2029-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "physical-science",
+    name: "Physical Science",
+    code: "0652",
+    category: "Sciences",
+    color: "bg-indigo-600",
+    syllabuses: [
+      { label: "2025 – 2026 Syllabus", url: `${BASE}/664641-2025-2026-syllabus.pdf` },
+    ],
+  },
+  {
     id: "environmental-management",
     name: "Environmental Management",
     code: "0680",
@@ -99,6 +119,16 @@ export const igcseSubjects: IgcseSubject[] = [
     syllabuses: [
       { label: "2025 – 2027 Syllabus", url: `${BASE}/662470-2025-2027-syllabus.pdf` },
       { label: "2028 – 2030 Syllabus", url: `${BASE}/745683-2028-2030-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "international-mathematics",
+    name: "International Mathematics",
+    code: "0607",
+    category: "Mathematics",
+    color: "bg-sky-600",
+    syllabuses: [
+      { label: "2028 – 2030 Syllabus", url: `${BASE}/745685-2028-2030-syllabus.pdf` },
     ],
   },
 
@@ -250,6 +280,26 @@ export const igcseSubjects: IgcseSubject[] = [
     syllabuses: [
       { label: "2025 – 2027 Syllabus", url: `${BASE}/662464-2025-2027-syllabus.pdf` },
       { label: "2028 – 2030 Syllabus", url: `${BASE}/744795-2028-2030-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "pakistan-studies",
+    name: "Pakistan Studies",
+    code: "0448",
+    category: "Humanities",
+    color: "bg-emerald-700",
+    syllabuses: [
+      { label: "2027 Syllabus", url: `${BASE}/732847-2027-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "psychology",
+    name: "Psychology",
+    code: "0266",
+    category: "Humanities",
+    color: "bg-violet-600",
+    syllabuses: [
+      { label: "2027 – 2029 Syllabus", url: `${BASE}/718092-2027-2029-syllabus.pdf` },
     ],
   },
 
@@ -498,7 +548,38 @@ igcseSubjects.push(
     color: "bg-red-500",
     syllabuses: [
       { label: "2025 – 2027 Syllabus", url: `${BASE}/662486-2025-2027-syllabus.pdf` },
+      { label: "2028 – 2030 Syllabus (0546)", url: `${BASE}/743358-2028-2030-syllabus.pdf` },
       { label: "2028 – 2030 Syllabus", url: `${BASE}/745699-2028-2030-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "first-language-malay",
+    name: "First Language Malay",
+    code: "0696",
+    category: "Languages",
+    color: "bg-red-700",
+    syllabuses: [
+      { label: "2025 – 2027 Syllabus", url: `${BASE}/664645-2025-2027-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "latin",
+    name: "Latin",
+    code: "0480",
+    category: "Languages",
+    color: "bg-stone-600",
+    syllabuses: [
+      { label: "2026 – 2028 Syllabus", url: `${BASE}/697172-2026-2028-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "sanskrit",
+    name: "Sanskrit",
+    code: "0499",
+    category: "Languages",
+    color: "bg-orange-700",
+    syllabuses: [
+      { label: "2026 – 2027 Syllabus", url: `${BASE}/711319-2026-2027-syllabus.pdf` },
     ],
   },
   {

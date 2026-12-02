@@ -43,7 +43,30 @@ import { SPANISH } from "./notes/spanish";
 import { PORTUGUESE } from "./notes/portuguese";
 import { DEVELOPMENT_STUDIES } from "./notes/development-studies";
 import { ENTERPRISE } from "./notes/enterprise";
-import { CO_ORDINATED_SCIENCES } from "./notes/co-ordinated-sciences";
+import {
+  CO_ORDINATED_SCIENCES,
+  CO_ORDINATED_SCIENCES_CORE,
+  CO_ORDINATED_SCIENCES_EXTENDED,
+} from "./notes/co-ordinated-sciences";
+import {
+  COMBINED_SCIENCE,
+  COMBINED_SCIENCE_CORE,
+  COMBINED_SCIENCE_EXTENDED,
+} from "./notes/combined-science";
+import {
+  PHYSICAL_SCIENCE,
+  PHYSICAL_SCIENCE_CORE,
+  PHYSICAL_SCIENCE_EXTENDED,
+} from "./notes/physical-science";
+import {
+  INTERNATIONAL_MATHEMATICS,
+  INTERNATIONAL_MATHEMATICS_CORE,
+  INTERNATIONAL_MATHEMATICS_EXTENDED,
+} from "./notes/international-mathematics";
+import { SANSKRIT } from "./notes/sanskrit";
+import { FIRST_LANGUAGE_MALAY } from "./notes/first-language-malay";
+import { MALAY } from "./notes/malay";
+import { PAKISTAN_STUDIES } from "./notes/pakistan-studies";
 // 5 more new subjects
 import { ASTRONOMY } from "./notes/astronomy";
 import { GERMAN } from "./notes/german";
@@ -111,6 +134,21 @@ export {
   DEVELOPMENT_STUDIES,
   ENTERPRISE,
   CO_ORDINATED_SCIENCES,
+  CO_ORDINATED_SCIENCES_CORE,
+  CO_ORDINATED_SCIENCES_EXTENDED,
+  COMBINED_SCIENCE,
+  COMBINED_SCIENCE_CORE,
+  COMBINED_SCIENCE_EXTENDED,
+  PHYSICAL_SCIENCE,
+  PHYSICAL_SCIENCE_CORE,
+  PHYSICAL_SCIENCE_EXTENDED,
+  INTERNATIONAL_MATHEMATICS,
+  INTERNATIONAL_MATHEMATICS_CORE,
+  INTERNATIONAL_MATHEMATICS_EXTENDED,
+  SANSKRIT,
+  FIRST_LANGUAGE_MALAY,
+  MALAY,
+  PAKISTAN_STUDIES,
   ASTRONOMY,
   GERMAN,
   JAPANESE,
@@ -172,6 +210,20 @@ const RAW_NOTES: SubjectNotes[] = [
   ARABIC_0544,
   ARABIC_7180,
   FIRST_LANGUAGE_ARABIC,
+  LATIN,
+  SANSKRIT,
+  FIRST_LANGUAGE_MALAY,
+  MALAY,
+  PAKISTAN_STUDIES,
+  MARINE_SCIENCE,
+  MUSIC,
+  PHYSICAL_EDUCATION,
+  PSYCHOLOGY,
+  RELIGIOUS_STUDIES,
+  INTERNATIONAL_MATHEMATICS,
+  PHYSICAL_SCIENCE,
+  COMBINED_SCIENCE,
+  CO_ORDINATED_SCIENCES,
 ];
 
 // All subjects with written syllabus chapters are published and accessible.
@@ -222,5 +274,23 @@ export function getSyllabusSubject(subjectId?: string, level?: string): SubjectN
   if (subjectId === "arabic-0544" || (subjectId === "arabic" && level === "0544")) return ARABIC_0544;
   if (subjectId === "arabic-7180" || (subjectId === "arabic" && level === "7180")) return ARABIC_7180;
   if (subjectId === "first-language-arabic") return FIRST_LANGUAGE_ARABIC;
+  if (subjectId === "international-mathematics" && level === "core") return INTERNATIONAL_MATHEMATICS_CORE;
+  if (subjectId === "international-mathematics") return INTERNATIONAL_MATHEMATICS_EXTENDED;
+  if (subjectId === "physical-science" && level === "core") return PHYSICAL_SCIENCE_CORE;
+  if (subjectId === "physical-science") return PHYSICAL_SCIENCE_EXTENDED;
+  if (subjectId === "combined-science" && level === "core") return COMBINED_SCIENCE_CORE;
+  if (subjectId === "combined-science") return COMBINED_SCIENCE_EXTENDED;
+  if (subjectId === "co-ordinated-sciences" && level === "core") return CO_ORDINATED_SCIENCES_CORE;
+  if (subjectId === "co-ordinated-sciences") return CO_ORDINATED_SCIENCES_EXTENDED;
+  if (subjectId === "latin") return LATIN;
+  if (subjectId === "sanskrit") return SANSKRIT;
+  if (subjectId === "first-language-malay") return FIRST_LANGUAGE_MALAY;
+  if (subjectId === "malay") return MALAY;
+  if (subjectId === "pakistan-studies") return PAKISTAN_STUDIES;
+  if (subjectId === "marine-science") return MARINE_SCIENCE;
+  if (subjectId === "music") return MUSIC;
+  if (subjectId === "physical-education") return PHYSICAL_EDUCATION;
+  if (subjectId === "psychology") return PSYCHOLOGY;
+  if (subjectId === "religious-studies") return RELIGIOUS_STUDIES;
   return SYLLABUS_NOTES.find((subject) => subject.id === subjectId) ?? null;
 }

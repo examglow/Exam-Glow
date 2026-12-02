@@ -1790,7 +1790,17 @@ export function SyllabusNotesPage() {
                     Core Only
                   </span>
                 </div>
-              ) : ["biology", "chemistry", "mathematics", "physics", "english-second-language"].includes(selectedSubject.id) ? (
+              ) : [
+                "biology",
+                "chemistry",
+                "mathematics",
+                "physics",
+                "english-second-language",
+                "international-mathematics",
+                "physical-science",
+                "combined-science",
+                "co-ordinated-sciences",
+              ].includes(selectedSubject.id) ? (
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
