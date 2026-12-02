@@ -1,534 +1,220 @@
 import type { SubjectNotes } from "./types";
 
+/**
+ * Cambridge IGCSE English as a Second Language (0510, 0511 & 0991 9–1) Syllabus Notes
+ * Covers Reading (Skimming, Scanning, Multiple-Matching, Note-Making),
+ * Directed & Extended Writing (Informal Email, Article, Report, Review, Essay),
+ * Listening & Speaking Endorsement/Count-in Mastery. Strictly text-only with zero figures.
+ */
 export const ENGLISH_SECOND_LANGUAGE: SubjectNotes = {
   id: "english-second-language",
-  name: "English as a Second Language",
+  name: "English as a Second Language (0510 / 0511)",
   code: "0510",
-  color: "bg-sky-500",
+  color: "bg-lavender",
   chapters: [
     {
       number: 1,
-      title: "Reading for Detail, Skimming and Scanning (AO1 R1-R4)",
+      title: "Paper 1 Reading: Skimming, Scanning & Multiple-Matching",
+      section: "Reading Comprehension",
+      topic: "Short-Answer Precision, Synonym Tracking & Multiple-Matching",
       intro:
-        " **What is this topic all about?** English as a Second Language (0510) assesses practical communication across Reading, Writing, Listening, and Speaking. This chapter covers reading strategies for factual texts, identifying explicit facts, deducing implied meanings, and analyzing writers' opinions and attitudes.",
+        "ESL Reading exercises test rapid information retrieval, synonym recognition, and attitude tracking across factual articles, blogs, and multi-speaker profiles.",
       subheadings: [
         {
-          title: "Skimming and Scanning Techniques",
-          body: "Essential time-management and information retrieval methods for exam texts. ",
+          title: "Precision Retrieval & Distractor Avoidance",
+          body: "Locating exact answers quickly while avoiding word-matching traps.",
           groups: [
             {
+              subTitle: "Reading Strategies",
               bullets: [
-                "**Skimming (Reading for Gist)**: Rapidly reading headings, introductory sentences, and concluding paragraphs to grasp the general topic and structure in under 60 seconds.",
-                "**Scanning (Reading for Specific Detail)**: Searching the text specifically for keywords, numbers, names, dates, or technical terms from the question prompt.",
-                "**Close Reading**: Carefully analyzing the specific sentence containing the keyword to ensure the answer matches the exact grammatical and factual requirements.",
-              ],
-            },
-            {
-              subTitle:
-                ' "Skimming and Scanning Techniques" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Skimming and Scanning Techniques" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
+                "**Short-Answer Questions**: Check mark allocation (1 mark = 1 crisp detail); keep answers brief and exact without copying extra contradictory text.",
+                "**Multiple-Matching**: Expect **synonyms and paraphrases** rather than identical words between statements and profiles (e.g., 'exhausting' = 'drained all my energy').",
               ],
             },
           ],
-        },
-        {
-          title: "Understanding Implied Meaning and Distractors",
-          body: "Avoiding common comprehension traps in multiple-choice and short-answer questions. ",
-          groups: [
-            {
-              bullets: [
-                "**Identifying Distractors**: Examiners often include words from the text in incorrect multiple-choice options; verify that the entire meaning matches, not just isolated vocabulary.",
-                "**Tone & Attitude Clues**: Look for qualifying adverbs (*merely, scarcely, undoubtedly, presumably*) and adjectives that reveal whether the speaker is approving, skeptical, enthusiastic, or critical.",
-              ],
-            },
-            {
-              subTitle:
-                ' "Understanding Implied Meaning and Distractors" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Understanding Implied Meaning and Distractors" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
-              ],
-            },
+          examinerTips: [
+            "Watch for qualifying words like *only, mostly, used to, except*—they often turn a near-match into a distractor.",
+            "Include exact units or currency symbols when questions ask for numbers, prices, or times.",
           ],
-        },
-        {
-          title: " Chapter 1 Exam Mastery: Top Mistakes & How to Get Full Marks",
-          body: 'Here is your cheat-sheet for Chapter 1: "Reading for Detail, Skimming and Scanning (AO1 R1-R4)". These are the exact pitfalls examiners point out in examiner reports year after year.',
-          groups: [
-            {
-              subTitle: " The 3 Biggest Mistakes Students Make in This Chapter",
-              bullets: [
-                "**Mistake 1: Giving a partial definition**: Don't stop at half the sentence! Always include both the key keyword AND what it actually does.",
-                "**Mistake 2: Forgetting units, labels, or conditions**: Whether it's scientific units (like m/s, g/cm³, °C), currency signs, or diagram labels, always double-check your final answer.",
-                "**Mistake 3: Confusing causes with effects**: Clearly separate *why* something happens from *what* happens as a result.",
-              ],
-            },
-            {
-              subTitle: " Golden Rules for Full Marks",
-              bullets: [
-                "**Rule 1 — Use the exact keywords**: examiners look for specific syllabus words. When you use the correct term, you get the mark instantly.",
-                "**Rule 2 — Structure long answers in bullet points or steps**: Writing in clean, numbered steps makes it impossible for the examiner to miss your points.",
-                "**Rule 3 — Always re-read the question prompt**: Highlight command words like 'Describe' (say what you see), 'Explain' (give reasons why), or 'Calculate' (show all working steps).",
-              ],
-            },
+          commonMistakes: [
+            "Choosing a speaker in multiple-matching just because one identical noun appeared in both.",
+            "Writing vague general answers when two specific details are required.",
+          ],
+          recap: [
+            "Synonym tracking and concise, exact retrieval maximize early Reading marks.",
           ],
         },
       ],
     },
     {
       number: 2,
-      title: "Multiple Matching and Note-Making Techniques",
+      title: "Paper 1 Reading: Note-Making & Summary Skills",
+      section: "Reading — Note-Making",
+      topic: "Structured Heading Notes & Concise Summarizing",
       intro:
-        " **What is this topic all about?** Multiple matching and note-making test your ability to navigate across multiple short texts or paragraphs, locate specific information under categorized headings, and write concise notes without unnecessary words.",
+        "Note-making tasks require extracting concise bullet points under given syllabus headings without full sentences, testing disciplined categorization.",
       subheadings: [
         {
-          title: "Multiple Matching Strategies (Exercise 2)",
-          body: "Systematic elimination techniques when matching statements to 4–5 short person/place profiles. ",
+          title: "Categorizing Points Under Given Headings",
+          body: "Putting each distinct point under the right heading without repeating ideas.",
           groups: [
             {
+              subTitle: "Note-Making Rules",
               bullets: [
-                "**Read Questions First**: Underline the key requirement of each question statement before reading the texts.",
-                "**Look for Paraphrases**: The correct match will rephrase the idea using synonyms rather than repeating identical words.",
-                "**Cross-Check**: Ensure all criteria in the question statement are satisfied by the chosen text.",
-              ],
-            },
-            {
-              subTitle:
-                ' "Multiple Matching Strategies (Exercise 2)" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Multiple Matching Strategies (Exercise 2)" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
+                "**One Point per Bullet Line**: Do not combine two separate mark-scheme points on one line, and do not repeat the same point across two headings.",
+                "**Short Note Form**: Brief phrases are ideal; keep meaning unambiguous.",
               ],
             },
           ],
-        },
-        {
-          title: "Note-Making Under Headings (Exercise 3)",
-          body: "Extracting precise bullet-point notes matching required categories. ",
-          groups: [
-            {
-              bullets: [
-                "**Keep Notes Concise**: Write short, clear phrases starting with action verbs or nouns; avoid writing full long sentences.",
-                "**One Point per Line**: Ensure each bullet contains a distinct, separate factual point.",
-                "**Categorization**: Ensure points are placed strictly under the correct heading (e.g. putting 'causes' under the 'effects' heading receives zero marks).",
-              ],
-            },
-            {
-              subTitle:
-                ' "Note-Making Under Headings (Exercise 3)" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Note-Making Under Headings (Exercise 3)" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
-              ],
-            },
+          examinerTips: [
+            "Count the total marks for each heading and ensure you provide that exact number of distinct points.",
+            "Check that every note strictly fits its heading (e.g., *Advantages* vs *Preparation needed*).",
           ],
-        },
-        {
-          title: " Chapter 2 Exam Mastery: Top Mistakes & How to Get Full Marks",
-          body: 'Here is your cheat-sheet for Chapter 2: "Multiple Matching and Note-Making Techniques". These are the exact pitfalls examiners point out in examiner reports year after year.',
-          groups: [
-            {
-              subTitle: " The 3 Biggest Mistakes Students Make in This Chapter",
-              bullets: [
-                "**Mistake 1: Giving a partial definition**: Don't stop at half the sentence! Always include both the key keyword AND what it actually does.",
-                "**Mistake 2: Forgetting units, labels, or conditions**: Whether it's scientific units (like m/s, g/cm³, °C), currency signs, or diagram labels, always double-check your final answer.",
-                "**Mistake 3: Confusing causes with effects**: Clearly separate *why* something happens from *what* happens as a result.",
-              ],
-            },
-            {
-              subTitle: " Golden Rules for Full Marks",
-              bullets: [
-                "**Rule 1 — Use the exact keywords**: examiners look for specific syllabus words. When you use the correct term, you get the mark instantly.",
-                "**Rule 2 — Structure long answers in bullet points or steps**: Writing in clean, numbered steps makes it impossible for the examiner to miss your points.",
-                "**Rule 3 — Always re-read the question prompt**: Highlight command words like 'Describe' (say what you see), 'Explain' (give reasons why), or 'Calculate' (show all working steps).",
-              ],
-            },
+          commonMistakes: [
+            "Copying whole 25-word sentences into a small note box.",
+            "Placing a 'disadvantage' under a 'reasons for popularity' heading.",
+          ],
+          recap: [
+            "Crisp, non-overlapping bullet notes matched to exact heading counts earn full Note-Making marks.",
           ],
         },
       ],
     },
     {
       number: 3,
-      title: "Summary Writing Strategies (Exercise 4)",
+      title: "Paper 1 Writing: Informal Emails & Letters",
+      section: "Writing — Informal Register",
+      topic: "Friendly Tone, Idiomatic Opening/Closing, Bullet Coverage & Conversational Flow",
       intro:
-        " **What is this topic all about?** In IGCSE ESL, summary writing requires selecting key points from an article on a specific topic and writing a continuous summary of 80–100 words using linking words and varied sentence structures.",
+        "Exercise 5 asks candidates to write an informal email to a friend or relative (120–160 words). Warm conversational tone, contractions, and full development of all three prompt bullets earn top Content and Language marks.",
       subheadings: [
         {
-          title: "Content Point Selection and Paraphrasing",
-          body: "Extracting and rewording essential facts accurately. ",
+          title: "Informal Email Structure & Tone",
+          body: "Balancing natural friendliness with accurate grammar and full prompt coverage.",
           groups: [
             {
+              subTitle: "Informal Email Essentials",
               bullets: [
-                "**Highlight 6–8 Key Points**: Focus exclusively on facts answering the prompt; ignore examples, statistics, and narrative background.",
-                "**Paraphrase Key Verbs & Adjectives**: Change grammatical forms (e.g. convert 'they decided to restore the building' $\\to$ 'the restoration of the historic structure').",
-              ],
-            },
-            {
-              subTitle:
-                ' "Content Point Selection and Paraphrasing" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Content Point Selection and Paraphrasing" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
+                "**Warm Opening & Closing**: *Hi Maya, Great to hear from you! / Write back soon, Best wishes,* (avoid stiff formal phrases like *Dear Sir* or *I am writing to inform you*).",
+                "**Natural Informal Language**: Contractions (*I'm, can't, you'll*), phrasal verbs (*catch up, sort out*), and friendly rhetorical questions.",
+                "**Three Bullet Points**: Dedicate one clear paragraph per prompt bullet with specific, engaging details.",
               ],
             },
           ],
-        },
-        {
-          title: "Writing Cohesive Summary Paragraphs",
-          body: "Structuring a single fluent paragraph within strict word count limits. ",
-          groups: [
-            {
-              bullets: [
-                "**Structure**: Write as a single continuous paragraph of approximately 80–100 words.",
-                "**Linking Devices**: Connect points smoothly using sequencing and additive connectors (*Firstly, In addition to this, Furthermore, Another significant advantage is, Finally*).",
-                "**Proofreading**: Check verb tenses, subject-verb agreement, and plural endings.",
-              ],
-            },
-            {
-              subTitle:
-                ' "Writing Cohesive Summary Paragraphs" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Writing Cohesive Summary Paragraphs" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
-              ],
-            },
+          examinerTips: [
+            "Keep word count cleanly inside **120–160 words**—overlong emails invite grammar slips and waste time for Exercise 6.",
+            "Address the recipient's situation personally in your opening and closing sentences.",
           ],
-        },
-        {
-          title: " Chapter 3 Exam Mastery: Top Mistakes & How to Get Full Marks",
-          body: 'Here is your cheat-sheet for Chapter 3: "Summary Writing Strategies (Exercise 4)". These are the exact pitfalls examiners point out in examiner reports year after year.',
-          groups: [
-            {
-              subTitle: " The 3 Biggest Mistakes Students Make in This Chapter",
-              bullets: [
-                "**Mistake 1: Giving a partial definition**: Don't stop at half the sentence! Always include both the key keyword AND what it actually does.",
-                "**Mistake 2: Forgetting units, labels, or conditions**: Whether it's scientific units (like m/s, g/cm³, °C), currency signs, or diagram labels, always double-check your final answer.",
-                "**Mistake 3: Confusing causes with effects**: Clearly separate *why* something happens from *what* happens as a result.",
-              ],
-            },
-            {
-              subTitle: " Golden Rules for Full Marks",
-              bullets: [
-                "**Rule 1 — Use the exact keywords**: examiners look for specific syllabus words. When you use the correct term, you get the mark instantly.",
-                "**Rule 2 — Structure long answers in bullet points or steps**: Writing in clean, numbered steps makes it impossible for the examiner to miss your points.",
-                "**Rule 3 — Always re-read the question prompt**: Highlight command words like 'Describe' (say what you see), 'Explain' (give reasons why), or 'Calculate' (show all working steps).",
-              ],
-            },
+          commonMistakes: [
+            "Using overly formal essay linkers (*Furthermore, Moreover, In conclusion*) in an email to a best friend.",
+            "Using text-speak abbreviations (*u, thx, lol*)—keep it natural yet standard English.",
+          ],
+          recap: [
+            "Warm conversational tone, natural contractions, and even three-bullet coverage secure top Exercise 5 scores.",
           ],
         },
       ],
     },
     {
       number: 4,
-      title: "Writing Informal Emails and Letters (Exercise 5)",
+      title: "Paper 1 Writing: Articles, Reports, Reviews & Essays",
+      section: "Writing — Formal & Semi-Formal Register",
+      topic: "Audience Adaptation, Subheadings, Persuasive Linking & Balanced Arguments",
       intro:
-        " **What is this topic all about?** Candidates write an informal communication (email or letter) of 120–160 words to a friend or relative about a recent event, trip, or experience, responding to three specific prompt bullet points in a lively, friendly tone.",
+        "Exercise 6 requires an extended piece (120–160 words)—typically a school/magazine article, formal report, review, or discursive essay—showing controlled register, complex clauses, and persuasive organization.",
       subheadings: [
         {
-          title: "Informal Register and Structure",
-          body: "Conventions and conversational tone for informal correspondence. ",
+          title: "Tailoring Format and Register to Task Type",
+          body: "Each formal text type has distinct layout and stylistic expectations.",
           groups: [
             {
-              subTitle: "Layout and Style",
+              subTitle: "Exercise 6 Text Types",
               bullets: [
-                "**Salutation**: *Hi [Name],* or *Dear [Name],*",
-                "**Friendly Opening**: *How are you doing? Hope you're well! Sorry for not writing sooner, but I just had to tell you about...*",
-                "**Three Body Paragraphs**: Dedicate one clear paragraph to each of the three bullet points in the exam prompt.",
-                "**Warm Sign-off**: *Write back soon and let me know what you think! Best wishes, / Take care, / All the best, [Your Name]*",
-              ],
-            },
-            {
-              subTitle: "Language Features",
-              bullets: [
-                "**Informal Vocabulary**: Natural idioms, phrasal verbs (*catch up, turn up, head off*), and contractions (*I'm, didn't, couldn't*).",
-                "**Exclamations & Questions**: Use conversational questions (*Can you believe that happened?*) to engage the reader.",
-              ],
-            },
-            {
-              subTitle:
-                ' "Informal Register and Structure" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Informal Register and Structure" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
+                "**Article**: Catchy title, engaging hook (question or scenario), lively semi-formal tone, balanced opinion, memorable closing thought.",
+                "**Report**: Clear factual title + **subheadings** (*Introduction, Findings, Recommendations*), formal impersonal tone (*It was noted that...*), actionable suggestions.",
+                "**Review**: Engaging title, brief overview without spoilers, balanced strengths/weaknesses, clear recommendation for target audience.",
               ],
             },
           ],
-        },
-        {
-          title: " Chapter 4 Exam Mastery: Top Mistakes & How to Get Full Marks",
-          body: 'Here is your cheat-sheet for Chapter 4: "Writing Informal Emails and Letters (Exercise 5)". These are the exact pitfalls examiners point out in examiner reports year after year.',
-          groups: [
-            {
-              subTitle: " The 3 Biggest Mistakes Students Make in This Chapter",
-              bullets: [
-                "**Mistake 1: Giving a partial definition**: Don't stop at half the sentence! Always include both the key keyword AND what it actually does.",
-                "**Mistake 2: Forgetting units, labels, or conditions**: Whether it's scientific units (like m/s, g/cm³, °C), currency signs, or diagram labels, always double-check your final answer.",
-                "**Mistake 3: Confusing causes with effects**: Clearly separate *why* something happens from *what* happens as a result.",
-              ],
-            },
-            {
-              subTitle: " Golden Rules for Full Marks",
-              bullets: [
-                "**Rule 1 — Use the exact keywords**: examiners look for specific syllabus words. When you use the correct term, you get the mark instantly.",
-                "**Rule 2 — Structure long answers in bullet points or steps**: Writing in clean, numbered steps makes it impossible for the examiner to miss your points.",
-                "**Rule 3 — Always re-read the question prompt**: Highlight command words like 'Describe' (say what you see), 'Explain' (give reasons why), or 'Calculate' (show all working steps).",
-              ],
-            },
+          examinerTips: [
+            "In a **report**, always use clear **subheadings** and conclude with concrete recommendations.",
+            "In an **article** or **essay**, showcase complex grammar (conditionals, relative clauses, passive voice, cohesive linkers) naturally.",
+          ],
+          commonMistakes: [
+            "Writing a report as an informal chatty story without subheadings.",
+            "Copying prompt sentences word-for-word in your introduction.",
+          ],
+          recap: [
+            "Matched layout, appropriate register, and varied sentence structures earn Band 1 in Exercise 6.",
           ],
         },
       ],
     },
     {
       number: 5,
-      title: "Writing Formal Reports, Reviews and Articles (Exercise 6)",
+      title: "Listening Paper Mastery (0510 / 0511 / 0991)",
+      section: "Listening",
+      topic: "Prediction, Distractor Spotting, Spelling Accuracy & Speaker Attitude",
       intro:
-        " **What is this topic all about?** Candidates produce an extended formal/semi-formal text (school magazine article, formal report, or review) of 120–160 words presenting a balanced discussion, clear opinions, or recommendations based on provided visual prompts.",
+        "Listening tests comprehension of announcements, dialogues, monologues, and interviews. Speakers frequently self-correct or express qualified opinions, making distractor awareness essential.",
       subheadings: [
         {
-          title: "Article, Report and Review Conventions",
-          body: "Structural formats and tone requirements for formal writing tasks. ",
+          title: "Prediction & Self-Correction Traps",
+          body: "Using pre-audio pauses to anticipate word types and spot 'but/actually' reversals.",
           groups: [
             {
-              subTitle: "Article Conventions",
+              subTitle: "Listening Techniques",
               bullets: [
-                "**Catchy Title**: An intriguing headline that summarizes the theme.",
-                "**Engaging Introduction**: Outline the topic with an interesting rhetorical question or fact.",
-                "**Balanced Discussion**: Present both advantages and disadvantages or multiple viewpoints in separate paragraphs.",
-                "**Conclusion**: Summarize your final stance clearly.",
-              ],
-            },
-            {
-              subTitle: "Formal Report Conventions",
-              bullets: [
-                "**Headings**: Use formal subheadings (*Introduction, Current Findings, Positive Aspects, Areas for Improvement, Recommendations*).",
-                "**Objective Register**: Impersonal passive structures (*It was observed that, It is recommended to*) and formal modal verbs (*should, ought to*).",
-              ],
-            },
-            {
-              subTitle: "Review Conventions",
-              bullets: [
-                "**Evaluation**: Assess a book, movie, restaurant, event, or facility, detailing specific features, strengths, weaknesses, and a final rating or target recommendation.",
-              ],
-            },
-            {
-              subTitle:
-                ' "Article, Report and Review Conventions" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Article, Report and Review Conventions" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
+                "**Predict Word Class**: Before audio starts, note whether a gap needs a number, day, noun, or verb.",
+                "**Self-Correction Signals**: Listen past the first mentioned time/price for *'Actually, wait—we moved it to...'* or *'I thought X, though Y...'*.",
+                "**Spelling & Plural Accuracy**: Check singular vs plural (*-s*) and basic spelling in gap-fills.",
               ],
             },
           ],
-        },
-        {
-          title: " Chapter 5 Exam Mastery: Top Mistakes & How to Get Full Marks",
-          body: 'Here is your cheat-sheet for Chapter 5: "Writing Formal Reports, Reviews and Articles (Exercise 6)". These are the exact pitfalls examiners point out in examiner reports year after year.',
-          groups: [
-            {
-              subTitle: " The 3 Biggest Mistakes Students Make in This Chapter",
-              bullets: [
-                "**Mistake 1: Giving a partial definition**: Don't stop at half the sentence! Always include both the key keyword AND what it actually does.",
-                "**Mistake 2: Forgetting units, labels, or conditions**: Whether it's scientific units (like m/s, g/cm³, °C), currency signs, or diagram labels, always double-check your final answer.",
-                "**Mistake 3: Confusing causes with effects**: Clearly separate *why* something happens from *what* happens as a result.",
-              ],
-            },
-            {
-              subTitle: " Golden Rules for Full Marks",
-              bullets: [
-                "**Rule 1 — Use the exact keywords**: examiners look for specific syllabus words. When you use the correct term, you get the mark instantly.",
-                "**Rule 2 — Structure long answers in bullet points or steps**: Writing in clean, numbered steps makes it impossible for the examiner to miss your points.",
-                "**Rule 3 — Always re-read the question prompt**: Highlight command words like 'Describe' (say what you see), 'Explain' (give reasons why), or 'Calculate' (show all working steps).",
-              ],
-            },
+          examinerTips: [
+            "Use the **second play** to verify your answers and catch subtle attitude words (*relieved, sceptical, thrilled*), never zone out after Play 1.",
+            "Check grammar fit in gap-fills—if 'a' precedes the blank, the answer must be singular.",
+          ],
+          commonMistakes: [
+            "Writing down the first number heard before the speaker corrects themselves.",
+            "Exceeding the maximum word limit per gap (e.g., 'NO MORE THAN TWO WORDS').",
+          ],
+          recap: [
+            "Gap prediction, tracking self-corrections, and using Play 2 for verification maximize Listening scores.",
           ],
         },
       ],
     },
     {
       number: 6,
-      title: "Linking Devices, Cohesion and Advanced Vocabulary (AO2 W2 & W3)",
+      title: "Speaking Assessment & Grammar Polish (0510 / 0511 / 0991)",
+      section: "Speaking & Accuracy",
+      topic: "Topic Card Discussion, Fluency, Tense Control & 0510 vs 0511/0991 Differences",
       intro:
-        " **What is this topic all about?** High-scoring ESL writing requires sophisticated sentence cohesion, precise transitional discourse markers, and a rich repertoire of academic and descriptive vocabulary.",
+        "Speaking carries separate endorsement in 0510 or counts directly toward the overall grade in 0511 and 0991 (9–1). Extended, natural responses across past, present, and future tenses demonstrate fluency and range.",
       subheadings: [
         {
-          title: "Discourse Markers and Connectors",
-          body: "Classified transition words for adding, contrasting, explaining cause, and concluding. ",
+          title: "Speaking Part Conversation & Core Grammar Polish",
+          body: "Extending answers with reasons, examples, and varied tenses without memorized scripts.",
           groups: [
             {
+              subTitle: "Speaking & Grammar Precision",
               bullets: [
-                "**Addition**: *Moreover, Furthermore, In addition, Not only ... but also, Additionally.*",
-                "**Contrast**: *However, On the other hand, Whereas, Nevertheless, Despite the fact that, In spite of.*",
-                "**Cause & Effect**: *Consequently, Therefore, As a result of, Owing to, Due to the fact that.*",
-                "**Conclusion**: *In conclusion, To sum up, On the whole, Taking everything into consideration.*",
-              ],
-            },
-            {
-              subTitle:
-                ' "Discourse Markers and Connectors" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Discourse Markers and Connectors" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
+                "**Extend Every Answer**: Aim for 3–4 natural sentences per prompt (Direct answer + Reason + Example/Contrast).",
+                "**Grammar Checklist**: Subject–verb agreement, irregular past verbs, prepositions (*in/on/at*), articles (*a/an/the*), countable vs uncountable nouns (*much/many, advice/information*).",
               ],
             },
           ],
-        },
-        {
-          title: "Complex Grammatical Structures",
-          body: "Demonstrating advanced grammatical control to secure top band marks. ",
-          groups: [
-            {
-              bullets: [
-                "**Relative Clauses**: *The community centre, which was opened last year, has become...*",
-                "**Conditional Sentences**: *If the school were to invest in new sports equipment, students would benefit greatly.*",
-                "**Inversion for Emphasis**: *Not only was the event well-organised, but it also raised substantial funds.*",
-                "**Passive Voice**: *Measures have been implemented to ensure safety.*",
-              ],
-            },
-            {
-              subTitle:
-                ' "Complex Grammatical Structures" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Complex Grammatical Structures" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
-              ],
-            },
+          examinerTips: [
+            "Never recite a stiff memorized speech—listen closely to the examiner's follow-up questions and respond conversationally.",
+            "Use natural linking expressions (*To be honest, On the other hand, Looking ahead*) to gain thinking time smoothly.",
           ],
-        },
-        {
-          title: " Chapter 6 Exam Mastery: Top Mistakes & How to Get Full Marks",
-          body: 'Here is your cheat-sheet for Chapter 6: "Linking Devices, Cohesion and Advanced Vocabulary (AO2 W2 & W3)". These are the exact pitfalls examiners point out in examiner reports year after year.',
-          groups: [
-            {
-              subTitle: " The 3 Biggest Mistakes Students Make in This Chapter",
-              bullets: [
-                "**Mistake 1: Giving a partial definition**: Don't stop at half the sentence! Always include both the key keyword AND what it actually does.",
-                "**Mistake 2: Forgetting units, labels, or conditions**: Whether it's scientific units (like m/s, g/cm³, °C), currency signs, or diagram labels, always double-check your final answer.",
-                "**Mistake 3: Confusing causes with effects**: Clearly separate *why* something happens from *what* happens as a result.",
-              ],
-            },
-            {
-              subTitle: " Golden Rules for Full Marks",
-              bullets: [
-                "**Rule 1 — Use the exact keywords**: examiners look for specific syllabus words. When you use the correct term, you get the mark instantly.",
-                "**Rule 2 — Structure long answers in bullet points or steps**: Writing in clean, numbered steps makes it impossible for the examiner to miss your points.",
-                "**Rule 3 — Always re-read the question prompt**: Highlight command words like 'Describe' (say what you see), 'Explain' (give reasons why), or 'Calculate' (show all working steps).",
-              ],
-            },
+          commonMistakes: [
+            "Giving one-word or 'Yes, because it is good' answers.",
+            "Pluralizing uncountable nouns (*informations, advices, homeworks*).",
           ],
-        },
-      ],
-    },
-    {
-      number: 7,
-      title: "Listening Comprehension Strategies (AO3 L1-L4)",
-      intro:
-        " **What is this topic all about?** Paper 2 evaluates the ability to understand spoken English across short conversational recordings, announcements, interviews, and formal lectures.",
-      subheadings: [
-        {
-          title: "Listening Techniques for Exam Success",
-          body: "Strategies for pre-listening preparation and real-time audio note-taking. ",
-          groups: [
-            {
-              bullets: [
-                "**Predicting Answers**: Use the reading time before each audio track to underline keywords and predict the grammatical type of missing information (e.g. noun, date, number, price, adjective).",
-                "**Listening for Corrections**: Speakers frequently change their mind (*I originally wanted to travel by train, but actually the coach was much cheaper*); always listen to the complete sentence before writing.",
-                "**Spelling and Numbers**: Accurately transcribe spelled names and numbers; British vs American spelling is accepted, but phonetic clarity is essential.",
-              ],
-            },
-            {
-              subTitle:
-                ' "Listening Techniques for Exam Success" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Listening Techniques for Exam Success" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
-              ],
-            },
-          ],
-        },
-        {
-          title: " Chapter 7 Exam Mastery: Top Mistakes & How to Get Full Marks",
-          body: 'Here is your cheat-sheet for Chapter 7: "Listening Comprehension Strategies (AO3 L1-L4)". These are the exact pitfalls examiners point out in examiner reports year after year.',
-          groups: [
-            {
-              subTitle: " The 3 Biggest Mistakes Students Make in This Chapter",
-              bullets: [
-                "**Mistake 1: Giving a partial definition**: Don't stop at half the sentence! Always include both the key keyword AND what it actually does.",
-                "**Mistake 2: Forgetting units, labels, or conditions**: Whether it's scientific units (like m/s, g/cm³, °C), currency signs, or diagram labels, always double-check your final answer.",
-                "**Mistake 3: Confusing causes with effects**: Clearly separate *why* something happens from *what* happens as a result.",
-              ],
-            },
-            {
-              subTitle: " Golden Rules for Full Marks",
-              bullets: [
-                "**Rule 1 — Use the exact keywords**: examiners look for specific syllabus words. When you use the correct term, you get the mark instantly.",
-                "**Rule 2 — Structure long answers in bullet points or steps**: Writing in clean, numbered steps makes it impossible for the examiner to miss your points.",
-                "**Rule 3 — Always re-read the question prompt**: Highlight command words like 'Describe' (say what you see), 'Explain' (give reasons why), or 'Calculate' (show all working steps).",
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      number: 8,
-      title: "Speaking Exam Techniques and Fluency (AO4 S1-S4)",
-      intro:
-        " **What is this topic all about?** The speaking test assesses conversational fluency, grammatical accuracy, vocabulary range, and pronunciation across an informal warm-up, prep card discussion, and extended thematic conversation.",
-      subheadings: [
-        {
-          title: "Speaking Assessment Framework",
-          body: "Techniques for expanding answers and demonstrating confident spoken English. ",
-          groups: [
-            {
-              bullets: [
-                "**Avoid Single-Word Answers**: Always expand responses using the **PREP formula**: **P**oint $\\to$ **R**eason $\\to$ **E**xample $\\to$ **P**oint restatement.",
-                "**Using Fillers Naturally**: Gain thinking time using natural conversational phrases (*That's an interesting question; Well, from my perspective; If I had to choose, I would say...*).",
-                "**Pronunciation and Intonation**: Speak clearly with natural sentence stress, pausing at commas and full stops, using rising intonation for questions and falling intonation for statements.",
-              ],
-            },
-            {
-              subTitle: ' "Speaking Assessment Framework" — Super Simple Breakdown & Memory Tricks',
-              bullets: [
-                '**The 1-Minute Rule**: If you had to explain "Speaking Assessment Framework" to a 10-year-old, focus on the big idea first: what is changing, what causes it, and what happens at the end.',
-                "**Step-by-Step Flow**: 1. Notice the starting condition → 2. Follow the process or formula → 3. State the final result clearly with proper units or terms.",
-                "**Top Examiner Trap**: Examiners love asking 'Explain why' rather than just 'State what'. Always add the word 'because...' followed by the scientific or logical reason!",
-              ],
-            },
-          ],
-        },
-        {
-          title: " Chapter 8 Exam Mastery: Top Mistakes & How to Get Full Marks",
-          body: 'Here is your cheat-sheet for Chapter 8: "Speaking Exam Techniques and Fluency (AO4 S1-S4)". These are the exact pitfalls examiners point out in examiner reports year after year.',
-          groups: [
-            {
-              subTitle: " The 3 Biggest Mistakes Students Make in This Chapter",
-              bullets: [
-                "**Mistake 1: Giving a partial definition**: Don't stop at half the sentence! Always include both the key keyword AND what it actually does.",
-                "**Mistake 2: Forgetting units, labels, or conditions**: Whether it's scientific units (like m/s, g/cm³, °C), currency signs, or diagram labels, always double-check your final answer.",
-                "**Mistake 3: Confusing causes with effects**: Clearly separate *why* something happens from *what* happens as a result.",
-              ],
-            },
-            {
-              subTitle: " Golden Rules for Full Marks",
-              bullets: [
-                "**Rule 1 — Use the exact keywords**: examiners look for specific syllabus words. When you use the correct term, you get the mark instantly.",
-                "**Rule 2 — Structure long answers in bullet points or steps**: Writing in clean, numbered steps makes it impossible for the examiner to miss your points.",
-                "**Rule 3 — Always re-read the question prompt**: Highlight command words like 'Describe' (say what you see), 'Explain' (give reasons why), or 'Calculate' (show all working steps).",
-              ],
-            },
+          recap: [
+            "Natural multi-sentence elaboration and clean tense/article control complete ESL mastery.",
           ],
         },
       ],

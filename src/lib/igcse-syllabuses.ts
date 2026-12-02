@@ -33,6 +33,16 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
+    id: "biology-9-1",
+    name: "Biology (9–1)",
+    code: "0970",
+    category: "Sciences",
+    color: "bg-mint",
+    syllabuses: [
+      { label: "2026 – 2028 Syllabus (9–1)", url: `${BASE}/697234-2026-2028-syllabus.pdf` },
+    ],
+  },
+  {
     id: "chemistry",
     name: "Chemistry",
     code: "0620",
@@ -41,6 +51,16 @@ export const igcseSubjects: IgcseSubject[] = [
     syllabuses: [
       { label: "2023 – 2025 Syllabus", url: `${BASE}/595428-2023-2025-syllabus.pdf` },
       { label: "2026 – 2028 Syllabus", url: `${BASE}/697205-2026-2028-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "chemistry-9-1",
+    name: "Chemistry (9–1)",
+    code: "0971",
+    category: "Sciences",
+    color: "bg-lavender",
+    syllabuses: [
+      { label: "2029 Syllabus (9–1)", url: `${BASE}/764365-2029-syllabus.pdf` },
     ],
   },
   {
@@ -55,6 +75,16 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
+    id: "physics-9-1",
+    name: "Physics (9–1)",
+    code: "0972",
+    category: "Sciences",
+    color: "bg-lilac",
+    syllabuses: [
+      { label: "2029 Syllabus (9–1)", url: `${BASE}/764368-2029-syllabus.pdf` },
+    ],
+  },
+  {
     id: "combined-science",
     name: "Combined Science",
     code: "0653",
@@ -63,6 +93,16 @@ export const igcseSubjects: IgcseSubject[] = [
     syllabuses: [
       { label: "2025 – 2027 Syllabus", url: `${BASE}/662474-2025-2027-syllabus.pdf` },
       { label: "2028 – 2029 Syllabus", url: `${BASE}/745687-2028-2029-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "co-ordinated-sciences-0654",
+    name: "Co-ordinated Sciences (Double Award)",
+    code: "0654",
+    category: "Sciences",
+    color: "bg-teal-500",
+    syllabuses: [
+      { label: "2028 – 2029 Syllabus", url: `${BASE}/745689-2028-2029-syllabus.pdf` },
     ],
   },
   {
@@ -111,6 +151,26 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
+    id: "mathematics-9-1",
+    name: "Mathematics (9–1)",
+    code: "0980",
+    category: "Mathematics",
+    color: "bg-lavender",
+    syllabuses: [
+      { label: "2028 – 2030 Syllabus (9–1)", url: `${BASE}/744838-2028-2030-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "mathematics-us",
+    name: "Mathematics (US)",
+    code: "0444",
+    category: "Mathematics",
+    color: "bg-blue-500",
+    syllabuses: [
+      { label: "2025 Syllabus (US)", url: `${BASE}/706337-2025-syllabus.pdf` },
+    ],
+  },
+  {
     id: "additional-mathematics",
     name: "Additional Mathematics",
     code: "0606",
@@ -145,16 +205,46 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
+    id: "first-language-english-9-1",
+    name: "First Language English (9–1)",
+    code: "0990",
+    category: "English",
+    color: "bg-mint",
+    syllabuses: [
+      { label: "2027 – 2029 Syllabus (9–1)", url: `${BASE}/718785-2027-2029-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "first-language-english-us",
+    name: "First Language English (US)",
+    code: "0524",
+    category: "English",
+    color: "bg-emerald-500",
+    syllabuses: [
+      { label: "2025 – 2026 Syllabus (US)", url: `${BASE}/664622-2025-2026-syllabus.pdf` },
+    ],
+  },
+  {
     id: "english-second-language",
     name: "English as a Second Language",
-    code: "0510",
+    code: "0510 / 0511",
     category: "English",
     color: "bg-lavender",
     syllabuses: [
-      { label: "2024 – 2026 Syllabus", url: `${BASE}/637160-2024-2026-syllabus.pdf` },
-      { label: "2027 – 2029 Syllabus", url: `${BASE}/721337-2027-2029-syllabus.pdf` },
+      { label: "2024 – 2026 Syllabus (0510)", url: `${BASE}/637160-2024-2026-syllabus.pdf` },
+      { label: "2027 – 2029 Syllabus (Speaking Endorsement 0510)", url: `${BASE}/721337-2027-2029-syllabus.pdf` },
+      { label: "2027 – 2029 Syllabus (Count-in Speaking 0511)", url: `${BASE}/721343-2027-2029-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "english-second-language-0991",
+    name: "English as a Second Language (Count-in Speaking) (9–1)",
+    code: "0991",
+    category: "English",
+    color: "bg-lavender",
+    syllabuses: [
+      { label: "2027 – 2029 Syllabus (9–1 - 0991)", url: `${BASE}/721375-2027-2029-syllabus.pdf` },
       { label: "2027 – 2029 Syllabus (9–1 - 0993)", url: `${BASE}/721392-2027-2029-syllabus.pdf` },
-      { label: "2027 – 2029 Syllabus (Core only - 0465)", url: `${BASE}/721307-2027-2029-syllabus.pdf` },
     ],
   },
   {
@@ -168,8 +258,18 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
-    id: "english-additional-language",
+    id: "english-additional-language-0472",
     name: "English (as an Additional Language)",
+    code: "0472",
+    category: "English",
+    color: "bg-cyan-400",
+    syllabuses: [
+      { label: "2029 – 2030 Syllabus", url: `${BASE}/764286-2029-2030-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "english-additional-language",
+    name: "English (as an Additional Language) (9–1)",
     code: "0772",
     category: "English",
     color: "bg-cyan-500",
@@ -190,6 +290,16 @@ export const igcseSubjects: IgcseSubject[] = [
       { label: "2028 – 2030 Syllabus (9–1 - 0992)", url: `${BASE}/743323-2028-2030-syllabus.pdf` },
     ],
   },
+  {
+    id: "world-literature",
+    name: "World Literature",
+    code: "0408",
+    category: "English",
+    color: "bg-purple-500",
+    syllabuses: [
+      { label: "2028 – 2030 Syllabus", url: `${BASE}/744009-2028-2030-syllabus.pdf` },
+    ],
+  },
 
   // ── Business & Economics ──────────────────────────────────────────────────────
   {
@@ -205,6 +315,16 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
+    id: "accounting-9-1",
+    name: "Accounting (9–1)",
+    code: "0985",
+    category: "Business & Economics",
+    color: "bg-mint",
+    syllabuses: [
+      { label: "2027 – 2029 Syllabus (9–1)", url: `${BASE}/718200-2027-2029-syllabus.pdf` },
+    ],
+  },
+  {
     id: "business-studies",
     name: "Business Studies",
     code: "0450",
@@ -216,13 +336,24 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
+    id: "business-studies-9-1",
+    name: "Business Studies (9–1)",
+    code: "0986",
+    category: "Business & Economics",
+    color: "bg-lavender",
+    syllabuses: [
+      { label: "2026 Syllabus (9–1)", url: `${BASE}/697256-2026-syllabus.pdf` },
+    ],
+  },
+  {
     id: "business",
     name: "Business",
-    code: "0774",
+    code: "0264 / 0774",
     category: "Business & Economics",
     color: "bg-amber-500",
     syllabuses: [
-      { label: "2027 – 2029 Syllabus", url: `${BASE}/718158-2027-2029-syllabus.pdf` },
+      { label: "2027 – 2029 Syllabus (0264)", url: `${BASE}/718123-2027-2029-syllabus.pdf` },
+      { label: "2027 – 2029 Syllabus (0774)", url: `${BASE}/718158-2027-2029-syllabus.pdf` },
     ],
   },
   {
@@ -247,6 +378,16 @@ export const igcseSubjects: IgcseSubject[] = [
       { label: "2027 – 2029 Syllabus", url: `${BASE}/718148-2027-2029-syllabus.pdf` },
     ],
   },
+  {
+    id: "economics-9-1",
+    name: "Economics (9–1)",
+    code: "0987",
+    category: "Business & Economics",
+    color: "bg-lilac",
+    syllabuses: [
+      { label: "2026 Syllabus (9–1)", url: `${BASE}/697258-2026-syllabus.pdf` },
+    ],
+  },
 
   // ── Humanities & Social Sciences ──────────────────────────────────────────────
   {
@@ -261,6 +402,26 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
+    id: "history-9-1",
+    name: "History (9–1)",
+    code: "0977",
+    category: "Humanities",
+    color: "bg-mint",
+    syllabuses: [
+      { label: "2027 – 2028 Syllabus (9–1)", url: `${BASE}/721357-2027-2028-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "american-history",
+    name: "American History (US)",
+    code: "0409",
+    category: "Humanities",
+    color: "bg-blue-700",
+    syllabuses: [
+      { label: "2025 – 2027 Syllabus (US)", url: `${BASE}/664594-2025-2027-syllabus.pdf` },
+    ],
+  },
+  {
     id: "geography",
     name: "Geography",
     code: "0460",
@@ -269,6 +430,16 @@ export const igcseSubjects: IgcseSubject[] = [
     syllabuses: [
       { label: "2025 – 2026 Syllabus", url: `${BASE}/664610-2025-2026-syllabus.pdf` },
       { label: "2027 – 2029 Syllabus", url: `${BASE}/718150-2027-2029-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "geography-9-1",
+    name: "Geography (9–1)",
+    code: "0976",
+    category: "Humanities",
+    color: "bg-lavender",
+    syllabuses: [
+      { label: "2027 – 2029 Syllabus (9–1)", url: `${BASE}/718939-2027-2029-syllabus.pdf` },
     ],
   },
   {
@@ -317,6 +488,16 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
+    id: "computer-science-9-1",
+    name: "Computer Science (9–1)",
+    code: "0984",
+    category: "Technology",
+    color: "bg-mint",
+    syllabuses: [
+      { label: "2029 – 2031 Syllabus (9–1)", url: `${BASE}/763435-2029-2031-syllabus.pdf` },
+    ],
+  },
+  {
     id: "ict",
     name: "Information & Communication Technology",
     code: "0417",
@@ -325,6 +506,16 @@ export const igcseSubjects: IgcseSubject[] = [
     syllabuses: [
       { label: "2023 – 2025 Syllabus", url: `${BASE}/595352-2023-2025-syllabus.pdf` },
       { label: "2026 – 2028 Syllabus", url: `${BASE}/697139-2026-2028-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "ict-9-1",
+    name: "Information & Communication Technology (9–1)",
+    code: "0983",
+    category: "Technology",
+    color: "bg-lavender",
+    syllabuses: [
+      { label: "2026 – 2028 Syllabus (9–1)", url: `${BASE}/697246-2026-2028-syllabus.pdf` },
     ],
   },
 
@@ -342,6 +533,16 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
+    id: "art-and-design-9-1",
+    name: "Art & Design (9–1)",
+    code: "0989",
+    category: "Creative & Applied",
+    color: "bg-mint",
+    syllabuses: [
+      { label: "2028 – 2030 Syllabus (9–1)", url: `${BASE}/743322-2028-2030-syllabus.pdf` },
+    ],
+  },
+  {
     id: "music",
     name: "Music",
     code: "0410",
@@ -350,6 +551,16 @@ export const igcseSubjects: IgcseSubject[] = [
     syllabuses: [
       { label: "2025 Syllabus", url: `${BASE}/664596-2025-syllabus.pdf` },
       { label: "2026 – 2028 Syllabus", url: `${BASE}/694052-2026-2028-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "music-9-1",
+    name: "Music (9–1)",
+    code: "0978",
+    category: "Creative & Applied",
+    color: "bg-lavender",
+    syllabuses: [
+      { label: "2026 – 2028 Syllabus (9–1)", url: `${BASE}/694054-2026-2028-syllabus.pdf` },
     ],
   },
   {
@@ -362,6 +573,16 @@ export const igcseSubjects: IgcseSubject[] = [
       { label: "2024 – 2026 Syllabus", url: `${BASE}/635750-2024-2026-syllabus.pdf` },
       { label: "2027 Syllabus",         url: `${BASE}/721302-2027-syllabus.pdf` },
       { label: "2028 – 2030 Syllabus", url: `${BASE}/743280-2028-2030-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "design-technology-9-1",
+    name: "Design & Technology (9–1)",
+    code: "0979",
+    category: "Creative & Applied",
+    color: "bg-lilac",
+    syllabuses: [
+      { label: "2028 – 2030 Syllabus (9–1)", url: `${BASE}/743317-2028-2030-syllabus.pdf` },
     ],
   },
   {
@@ -387,6 +608,16 @@ export const igcseSubjects: IgcseSubject[] = [
     ],
   },
   {
+    id: "physical-education-9-1",
+    name: "Physical Education (9–1)",
+    code: "0995",
+    category: "Creative & Applied",
+    color: "bg-lavender",
+    syllabuses: [
+      { label: "2029 – 2031 Syllabus (9–1)", url: `${BASE}/766703-2029-2031-syllabus.pdf` },
+    ],
+  },
+  {
     id: "travel-tourism",
     name: "Travel & Tourism",
     code: "0471",
@@ -395,6 +626,16 @@ export const igcseSubjects: IgcseSubject[] = [
     syllabuses: [
       { label: "2024 – 2026 Syllabus", url: `${BASE}/634449-2024-2026-syllabus.pdf` },
       { label: "2027 – 2029 Syllabus", url: `${BASE}/721329-2027-2029-syllabus.pdf` },
+    ],
+  },
+  {
+    id: "drama-0411",
+    name: "Drama",
+    code: "0411",
+    category: "Creative & Applied",
+    color: "bg-fuchsia-400",
+    syllabuses: [
+      { label: "2028 Syllabus", url: `${BASE}/744756-2028-syllabus.pdf` },
     ],
   },
   {
@@ -430,6 +671,7 @@ export const igcseSubjects: IgcseSubject[] = [
       { label: "2023 – 2025 Syllabus", url: `${BASE}/595436-2023-2025-syllabus.pdf` },
       { label: "2025 – 2027 Syllabus", url: `${BASE}/662457-2025-2027-syllabus.pdf` },
       { label: "2028 Syllabus",         url: `${BASE}/744776-2028-syllabus.pdf` },
+      { label: "2029 Syllabus",         url: `${BASE}/764255-2029-syllabus.pdf` },
     ],
   },
   {
@@ -488,6 +730,7 @@ igcseSubjects.push(
     color: "bg-blue-400",
     syllabuses: [
       { label: "2025 – 2027 Syllabus", url: `${BASE}/662476-2025-2027-syllabus.pdf` },
+      { label: "2028 – 2030 Syllabus (0520)", url: `${BASE}/743340-2028-2030-syllabus.pdf` },
       { label: "2028 – 2030 Syllabus", url: `${BASE}/745689-2028-2030-syllabus.pdf` },
     ],
   },

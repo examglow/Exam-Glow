@@ -86,6 +86,12 @@ import { BAHASA_INDONESIA } from "./notes/bahasa-indonesia";
 import { ARABIC_0544 } from "./notes/arabic-0544";
 import { ARABIC_7180 } from "./notes/arabic-7180";
 import { FIRST_LANGUAGE_ARABIC } from "./notes/first-language-arabic";
+import { AMERICAN_HISTORY } from "./notes/american-history";
+import {
+  MATHEMATICS_US,
+  MATHEMATICS_US_CORE,
+  MATHEMATICS_US_EXTENDED,
+} from "./notes/mathematics-us";
 import type { SubjectNotes } from "./notes/types";
 export * from "./notes/definitions-store";
 
@@ -170,7 +176,49 @@ export {
   ARABIC_0544,
   ARABIC_7180,
   FIRST_LANGUAGE_ARABIC,
+  AMERICAN_HISTORY,
+  MATHEMATICS_US,
+  MATHEMATICS_US_CORE,
+  MATHEMATICS_US_EXTENDED,
 };
+
+// Explicit (9–1) and syllabus-code variants so learners can distinguish normal A*–G vs (9–1)
+const withVariant = (base: SubjectNotes, id: string, name: string, code: string): SubjectNotes => ({
+  ...base,
+  id,
+  name,
+  code,
+});
+
+export const ACCOUNTING_9_1 = withVariant(ACCOUNTING, "accounting-9-1", "Accounting (9–1)", "0985");
+export const ART_AND_DESIGN_9_1 = withVariant(ART_AND_DESIGN, "art-and-design-9-1", "Art & Design (9–1)", "0989");
+export const BIOLOGY_9_1 = withVariant(BIOLOGY, "biology-9-1", "Biology (9–1)", "0970");
+export const BIOLOGY_9_1_CORE = withVariant(BIOLOGY_CORE, "biology-9-1", "Biology (9–1)", "0970");
+export const BUSINESS_STUDIES_9_1 = withVariant(BUSINESS_STUDIES, "business-studies-9-1", "Business Studies (9–1)", "0986");
+export const CHEMISTRY_9_1 = withVariant(CHEMISTRY, "chemistry-9-1", "Chemistry (9–1)", "0971");
+export const CHEMISTRY_9_1_CORE = withVariant(CHEMISTRY_CORE, "chemistry-9-1", "Chemistry (9–1)", "0971");
+export const CHEMISTRY_9_1_EXTENDED = withVariant(CHEMISTRY_EXTENDED, "chemistry-9-1", "Chemistry (9–1)", "0971");
+export const COMPUTER_SCIENCE_9_1 = withVariant(COMPUTER_SCIENCE, "computer-science-9-1", "Computer Science (9–1)", "0984");
+export const DESIGN_AND_TECHNOLOGY_9_1 = withVariant(DESIGN_AND_TECHNOLOGY, "design-technology-9-1", "Design & Technology (9–1)", "0979");
+export const DRAMA_0411 = withVariant(DRAMA, "drama-0411", "Drama", "0411");
+export const ECONOMICS_9_1 = withVariant(ECONOMICS, "economics-9-1", "Economics (9–1)", "0987");
+export const FIRST_LANGUAGE_ENGLISH_9_1 = withVariant(FIRST_LANGUAGE_ENGLISH, "first-language-english-9-1", "First Language English (9–1)", "0990");
+export const FIRST_LANGUAGE_ENGLISH_US = withVariant(FIRST_LANGUAGE_ENGLISH, "first-language-english-us", "First Language English (US)", "0524");
+export const ENGLISH_SECOND_LANGUAGE_0991 = withVariant(ENGLISH_SECOND_LANGUAGE, "english-second-language-0991", "English as a Second Language (Count-in Speaking) (9–1)", "0991");
+export const ENGLISH_ADDITIONAL_LANGUAGE_0472 = withVariant(ENGLISH_ADDITIONAL_LANGUAGE, "english-additional-language-0472", "English (as an Additional Language)", "0472");
+export const GEOGRAPHY_9_1 = withVariant(GEOGRAPHY, "geography-9-1", "Geography (9–1)", "0976");
+export const HISTORY_9_1 = withVariant(HISTORY, "history-9-1", "History (9–1)", "0977");
+export const ICT_9_1 = withVariant(ICT, "ict-9-1", "ICT (9–1)", "0983");
+export const MATHEMATICS_9_1 = withVariant(MATHEMATICS, "mathematics-9-1", "Mathematics (9–1)", "0980");
+export const MATHEMATICS_9_1_CORE = withVariant(MATHEMATICS_CORE, "mathematics-9-1", "Mathematics (9–1)", "0980");
+export const MATHEMATICS_9_1_EXTENDED = withVariant(MATHEMATICS_EXTENDED, "mathematics-9-1", "Mathematics (9–1)", "0980");
+export const MUSIC_9_1 = withVariant(MUSIC, "music-9-1", "Music (9–1)", "0978");
+export const PHYSICAL_EDUCATION_9_1 = withVariant(PHYSICAL_EDUCATION, "physical-education-9-1", "Physical Education (9–1)", "0995");
+export const PHYSICS_9_1 = withVariant(PHYSICS, "physics-9-1", "Physics (9–1)", "0972");
+export const PHYSICS_9_1_CORE = withVariant(PHYSICS_CORE, "physics-9-1", "Physics (9–1)", "0972");
+export const PHYSICS_9_1_EXTENDED = withVariant(PHYSICS_EXTENDED, "physics-9-1", "Physics (9–1)", "0972");
+export const CO_ORDINATED_SCIENCES_0654 = withVariant(CO_ORDINATED_SCIENCES_EXTENDED, "co-ordinated-sciences-0654", "Co-ordinated Sciences (Double Award)", "0654");
+export const CO_ORDINATED_SCIENCES_0654_CORE = withVariant(CO_ORDINATED_SCIENCES_CORE, "co-ordinated-sciences-0654", "Co-ordinated Sciences (Double Award)", "0654");
 
 const RAW_NOTES: SubjectNotes[] = [
   BIOLOGY,
@@ -224,6 +272,36 @@ const RAW_NOTES: SubjectNotes[] = [
   PHYSICAL_SCIENCE,
   COMBINED_SCIENCE,
   CO_ORDINATED_SCIENCES,
+  ACCOUNTING,
+  ACCOUNTING_9_1,
+  ART_AND_DESIGN,
+  ART_AND_DESIGN_9_1,
+  BIOLOGY_9_1,
+  BUSINESS_STUDIES_9_1,
+  CHEMISTRY_9_1,
+  COMPUTER_SCIENCE_9_1,
+  DESIGN_AND_TECHNOLOGY_9_1,
+  DRAMA_0411,
+  ECONOMICS_9_1,
+  FIRST_LANGUAGE_ENGLISH,
+  FIRST_LANGUAGE_ENGLISH_9_1,
+  FIRST_LANGUAGE_ENGLISH_US,
+  ENGLISH_SECOND_LANGUAGE,
+  ENGLISH_SECOND_LANGUAGE_0991,
+  ENGLISH_ADDITIONAL_LANGUAGE_0472,
+  GEOGRAPHY_9_1,
+  HISTORY_9_1,
+  AMERICAN_HISTORY,
+  ICT_9_1,
+  MATHEMATICS_9_1,
+  MATHEMATICS_US,
+  MUSIC_9_1,
+  PHYSICAL_EDUCATION_9_1,
+  PHYSICS_9_1,
+  CO_ORDINATED_SCIENCES_0654,
+  WORLD_LITERATURE,
+  GLOBAL_PERSPECTIVES,
+  TRAVEL_AND_TOURISM,
 ];
 
 // All subjects with written syllabus chapters are published and accessible.
@@ -234,12 +312,24 @@ export const SYLLABUS_NOTES: SubjectNotes[] = RAW_NOTES.filter(
 /** Core vs Extended level support for subjects with multi-tier curricula. */
 export function getSyllabusSubject(subjectId?: string, level?: string): SubjectNotes | null {
   if (subjectId === "biology" && level === "core") return BIOLOGY_CORE;
+  if (subjectId === "biology-9-1" && level === "core") return BIOLOGY_9_1_CORE;
+  if (subjectId === "biology-9-1") return BIOLOGY_9_1;
   if (subjectId === "chemistry" && level === "core") return CHEMISTRY_CORE;
   if (subjectId === "chemistry" && level === "extended") return CHEMISTRY_EXTENDED;
+  if (subjectId === "chemistry-9-1" && level === "core") return CHEMISTRY_9_1_CORE;
+  if (subjectId === "chemistry-9-1") return CHEMISTRY_9_1_EXTENDED;
   if (subjectId === "mathematics" && level === "core") return MATHEMATICS_CORE;
   if (subjectId === "mathematics" && level === "extended") return MATHEMATICS_EXTENDED;
+  if (subjectId === "mathematics-9-1" && level === "core") return MATHEMATICS_9_1_CORE;
+  if (subjectId === "mathematics-9-1") return MATHEMATICS_9_1_EXTENDED;
+  if (subjectId === "mathematics-us" && level === "core") return MATHEMATICS_US_CORE;
+  if (subjectId === "mathematics-us") return MATHEMATICS_US_EXTENDED;
   if (subjectId === "physics" && level === "core") return PHYSICS_CORE;
   if (subjectId === "physics" && level === "extended") return PHYSICS_EXTENDED;
+  if (subjectId === "physics-9-1" && level === "core") return PHYSICS_9_1_CORE;
+  if (subjectId === "physics-9-1") return PHYSICS_9_1_EXTENDED;
+  if (subjectId === "co-ordinated-sciences-0654" && level === "core") return CO_ORDINATED_SCIENCES_0654_CORE;
+  if (subjectId === "co-ordinated-sciences-0654") return CO_ORDINATED_SCIENCES_0654;
   if (subjectId === "core-english") return CORE_ENGLISH;
   if (subjectId === "english-second-language" && level === "core") return CORE_ENGLISH;
   if (subjectId === "additional-mathematics") return ADDITIONAL_MATHEMATICS;

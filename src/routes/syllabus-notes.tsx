@@ -1792,14 +1792,20 @@ export function SyllabusNotesPage() {
                 </div>
               ) : [
                 "biology",
+                "biology-9-1",
                 "chemistry",
+                "chemistry-9-1",
                 "mathematics",
+                "mathematics-9-1",
+                "mathematics-us",
                 "physics",
+                "physics-9-1",
                 "english-second-language",
                 "international-mathematics",
                 "physical-science",
                 "combined-science",
                 "co-ordinated-sciences",
+                "co-ordinated-sciences-0654",
               ].includes(selectedSubject.id) ? (
                 <div className="flex items-center gap-2">
                   <button
