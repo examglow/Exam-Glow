@@ -19,6 +19,7 @@ import {
   getActiveSubscription,
 } from "@/lib/onboarding";
 import {
+  CURRENCIES,
   detectCurrency,
   formatPrice,
   convertPrice,
@@ -92,37 +93,121 @@ function CheckoutPage() {
   const plan = PLANS[planKey]!;
 
   const [currency, setCurrency] = useState<CurrencyInfo | null>(null);
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [sdkReady, setSdkReady] = useState(false);
+  const [sdkError, setSdkError] = useState<string | null>(null);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [isCapturing, setIsCapturing] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [cardNumber, setCardNumber] = useState("");
-  const [cardExpiry, setCardExpiry] = useState("");
-  const [cardCvc, setCardCvc] = useState("");
-  const [cardName, setCardName] = useState("");
+  const [orderId, setOrderId] = useState<string | null>(null);
+  const paypalContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     detectCurrency().then(setCurrency);
   }, []);
 
-  const handleCompletePurchase = () => {
-    setIsProcessing(true);
-    setTimeout(() => {
-      // Activate subscription in profile
+  const paypalCurrency =
+    currency && PAYPAL_SUPPORTED_CURRENCIES.has(currency.code) ? currency.code : "USD";
+  const paypalAmount =
+    currency && PAYPAL_SUPPORTED_CURRENCIES.has(currency.code)
+      ? convertPrice(planKey, currency)
+      : convertPrice(planKey, CURRENCIES["USD"]);
+
+  const activateSubscription = useCallback(
+    (capturedOrderId?: string) => {
       const expiry = new Date(Date.now() + plan.days * 24 * 60 * 60 * 1000).toISOString();
       saveProfile({ plan: planKey as Parameters<typeof saveProfile>[0]["plan"] });
       if (typeof window !== "undefined") {
         try {
-          localStorage.setItem("examglow.subscription", JSON.stringify({
-            plan: planKey,
-            planName: plan.name,
-            expiresAt: expiry,
-            active: true,
-          }));
+          localStorage.setItem(
+            "examglow.subscription",
+            JSON.stringify({
+              plan: planKey,
+              planName: plan.name,
+              expiresAt: expiry,
+              active: true,
+              orderId: capturedOrderId ?? null,
+            })
+          );
         } catch {}
       }
-      setIsProcessing(false);
+      if (capturedOrderId) setOrderId(capturedOrderId);
+      setIsCapturing(false);
       setSuccess(true);
-    }, 600);
-  };
+    },
+    [plan.days, plan.name, planKey]
+  );
+
+  const initPayPal = useCallback(async () => {
+    if (!currency) return;
+    setSdkError(null);
+    setPaymentError(null);
+    setSdkReady(false);
+
+    try {
+      await loadPayPalSDK(paypalCurrency);
+      if (!window.paypal?.Buttons || !paypalContainerRef.current) {
+        setSdkError("PayPal checkout could not be initialized. Please retry.");
+        return;
+      }
+
+      paypalContainerRef.current.innerHTML = "";
+      await window.paypal
+        .Buttons({
+          style: {
+            layout: "vertical",
+            color: "blue",
+            shape: "pill",
+            label: "paypal",
+            height: 45,
+          },
+          createOrder: (_data, actions) =>
+            actions.order.create({
+              purchase_units: [
+                {
+                  description: `ExamGlow Premium — ${plan.name}`,
+                  amount: {
+                    currency_code: paypalCurrency,
+                    value: paypalAmount,
+                  },
+                },
+              ],
+            }),
+          onApprove: async (data, actions) => {
+            setIsCapturing(true);
+            setPaymentError(null);
+            try {
+              await actions.order.capture();
+              activateSubscription(data.orderID);
+            } catch (err) {
+              console.error("PayPal capture failed:", err);
+              setIsCapturing(false);
+              setPaymentError("Payment could not be captured. Please try again.");
+            }
+          },
+          onCancel: () => {
+            setIsCapturing(false);
+            setPaymentError("Payment was cancelled. You can try again whenever you're ready.");
+          },
+          onError: (err) => {
+            console.error("PayPal error:", err);
+            setIsCapturing(false);
+            setPaymentError("PayPal encountered an error processing your payment. Please try again.");
+          },
+        })
+        .render(paypalContainerRef.current);
+
+      setSdkReady(true);
+    } catch (err) {
+      console.error("Failed to load PayPal SDK:", err);
+      setSdkError("Unable to load PayPal checkout. Check your connection or ad-blocker and retry.");
+    }
+  }, [activateSubscription, currency, paypalAmount, paypalCurrency, plan.name]);
+
+  useEffect(() => {
+    if (currency && !success) {
+      void initPayPal();
+    }
+  }, [currency, initPayPal, success]);
 
   if (success) {
     return (
@@ -155,6 +240,12 @@ function CheckoutPage() {
                 {currency ? formatPrice(planKey, currency) : "Paid"}
               </span>
             </div>
+            {orderId && (
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">PayPal Order ID:</span>
+                <span className="font-mono text-[11px] text-foreground">{orderId}</span>
+              </div>
+            )}
           </div>
 
           <div className="pt-2 space-y-2">
@@ -206,114 +297,69 @@ function CheckoutPage() {
       </div>
 
       <div className="mx-auto grid max-w-4xl gap-8 py-8 sm:py-12 md:grid-cols-[1.1fr_0.9fr]">
-        {/* Left: Payment Form */}
+        {/* Left: Real-Time PayPal & Card Checkout */}
         <div className="space-y-6">
           <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-sm">
             <div className="flex items-center justify-between pb-4 border-b border-border/60">
-              <h2 className="text-base font-bold text-foreground">
-                Pay with Card or Instant Checkout
-              </h2>
+              <div>
+                <h2 className="text-base font-bold text-foreground">
+                  Complete Payment
+                </h2>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Pay securely with PayPal or Debit / Credit Card
+                </p>
+              </div>
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <CreditCard className="size-4 text-primary" />
-                <span>Cards &amp; PayPal</span>
+                <span>PayPal &amp; Cards</span>
               </div>
             </div>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleCompletePurchase();
-              }}
-              className="mt-5 space-y-4"
-            >
-              <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
-                  Cardholder Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={cardName}
-                  onChange={(e) => setCardName(e.target.value)}
-                  placeholder="e.g. Maya Lin"
-                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-foreground/40"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-foreground mb-1">
-                  Card Number
-                </label>
-                <div className="relative">
-                  <input
-                    type="text"
-                    required
-                    maxLength={19}
-                    value={cardNumber}
-                    onChange={(e) => setCardNumber(e.target.value)}
-                    placeholder="•••• •••• •••• ••••"
-                    className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-xs font-mono text-foreground focus:outline-none focus:border-foreground/40"
-                  />
-                  <CreditCard className="absolute right-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
+            <div className="mt-6 space-y-4">
+              {paymentError && (
+                <div className="flex items-start gap-2.5 rounded-2xl border border-destructive/30 bg-destructive/10 p-3.5 text-xs text-destructive">
+                  <AlertCircle className="size-4 shrink-0 mt-0.5" />
+                  <span>{paymentError}</span>
                 </div>
-              </div>
+              )}
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-foreground mb-1">
-                    Expiry Date
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={5}
-                    value={cardExpiry}
-                    onChange={(e) => setCardExpiry(e.target.value)}
-                    placeholder="MM/YY"
-                    className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-xs font-mono text-foreground focus:outline-none focus:border-foreground/40"
-                  />
+              {sdkError && (
+                <div className="space-y-3 rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-xs text-destructive">
+                  <div className="flex items-start gap-2.5">
+                    <AlertCircle className="size-4 shrink-0 mt-0.5" />
+                    <span>{sdkError}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void initPayPal()}
+                    className="rounded-xl bg-foreground px-4 py-2 text-xs font-semibold text-background hover:opacity-90 transition cursor-pointer"
+                  >
+                    Retry Loading PayPal
+                  </button>
                 </div>
+              )}
 
-                <div>
-                  <label className="block text-xs font-semibold text-foreground mb-1">
-                    CVC / CVV
-                  </label>
-                  <input
-                    type="password"
-                    required
-                    maxLength={4}
-                    value={cardCvc}
-                    onChange={(e) => setCardCvc(e.target.value)}
-                    placeholder="•••"
-                    className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-xs font-mono text-foreground focus:outline-none focus:border-foreground/40"
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isProcessing}
-                className="w-full rounded-2xl bg-ink py-3.5 text-xs sm:text-sm font-bold text-ink-foreground shadow-md hover:opacity-90 transition-opacity disabled:opacity-50"
-              >
-                {isProcessing ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <Loader2 className="size-4 animate-spin" /> Processing Payment...
+              {(!sdkReady || isCapturing) && !sdkError && (
+                <div className="flex items-center justify-center gap-2.5 rounded-2xl border border-border/70 bg-muted/30 py-6 text-xs text-muted-foreground">
+                  <Loader2 className="size-4 animate-spin text-primary" />
+                  <span>
+                    {isCapturing
+                      ? "Finalizing your payment..."
+                      : "Loading secure PayPal & Card checkout..."}
                   </span>
-                ) : (
-                  `Pay ${currency ? formatPrice(planKey, currency) : "..."} & Activate Premium`
-                )}
-              </button>
-            </form>
+                </div>
+              )}
 
-            {/* Quick 1-click test checkout button */}
-            <div className="mt-4 pt-4 border-t border-border/60 text-center">
-              <button
-                type="button"
-                onClick={handleCompletePurchase}
-                className="w-full rounded-2xl border border-dashed border-emerald-500/40 bg-emerald-500/10 py-2.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15 transition-colors"
-              >
-                ⚡ Instant Test Checkout (1-Click Pro Activation)
-              </button>
+              {/* Official PayPal JS SDK Buttons Container */}
+              <div
+                ref={paypalContainerRef}
+                className={!sdkReady || isCapturing ? "hidden" : "min-h-[110px]"}
+              />
+
+              <div className="pt-2 flex items-center justify-center gap-2 text-[11px] text-muted-foreground">
+                <Lock className="size-3 text-emerald-500" />
+                <span>Encrypted checkout powered by PayPal · Instant Pro activation</span>
+              </div>
             </div>
           </div>
         </div>
