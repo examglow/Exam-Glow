@@ -140,11 +140,12 @@ export const PAYPAL_SUPPORTED_CURRENCIES = new Set<string>([
 let _sdkPromise: Promise<void> | null = null;
 let _sdkCurrency: string | null = null;
 
-export function loadPayPalSDK(currency: string = "USD"): Promise<void> {
-  if (!PAYPAL_CLIENT_ID) {
+export function loadPayPalSDK(currency: string = "USD", clientIdOverride?: string): Promise<void> {
+  const clientId = (clientIdOverride ?? PAYPAL_CLIENT_ID).trim();
+  if (!clientId) {
     return Promise.reject(new Error("MISSING_CLIENT_ID"));
   }
-  if (PAYPAL_CLIENT_ID.startsWith("E")) {
+  if (clientId.startsWith("E")) {
     return Promise.reject(new Error("SECRET_USED_AS_CLIENT_ID"));
   }
 
@@ -170,7 +171,7 @@ export function loadPayPalSDK(currency: string = "USD"): Promise<void> {
     s.id = "paypal-sdk";
     s.src = [
       `https://www.paypal.com/sdk/js`,
-      `?client-id=${PAYPAL_CLIENT_ID}`,
+      `?client-id=${clientId}`,
       `&currency=${safeCurrency}`,
       `&intent=capture`,
       `&components=buttons`,

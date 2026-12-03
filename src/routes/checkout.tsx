@@ -144,7 +144,18 @@ function CheckoutPage() {
     setSdkReady(false);
 
     try {
-      await loadPayPalSDK(paypalCurrency);
+      let runtimeClientId: string | undefined;
+      if (!import.meta.env["VITE_PAYPAL_CLIENT_ID"]) {
+        try {
+          const cfgRes = await fetch("/api/paypal-order");
+          if (cfgRes.ok) {
+            const cfg = (await cfgRes.json()) as { clientId?: string };
+            if (cfg.clientId) runtimeClientId = cfg.clientId;
+          }
+        } catch {}
+      }
+
+      await loadPayPalSDK(paypalCurrency, runtimeClientId);
       if (!window.paypal?.Buttons || !paypalContainerRef.current) {
         setSdkError("PayPal checkout could not be initialized. Please retry.");
         return;
@@ -201,9 +212,9 @@ function CheckoutPage() {
       console.error("Failed to load PayPal SDK:", err);
       const code = err instanceof Error ? err.message : "";
       if (code === "MISSING_CLIENT_ID") {
-        setSdkError("PayPal Client ID is not configured. Set VITE_PAYPAL_CLIENT_ID (starts with 'A...') in your environment variables.");
+        setSdkError("PayPal Client ID is not configured. Set VITE_PAYPAL_CLIENT_ID in your environment variables.");
       } else if (code === "SECRET_USED_AS_CLIENT_ID") {
-        setSdkError("VITE_PAYPAL_CLIENT_ID is set to a PayPal Secret (starts with 'E'). Please use your PayPal Client ID (starts with 'A...').");
+        setSdkError("VITE_PAYPAL_CLIENT_ID is set to a PayPal Secret (starts with 'E'). Please use your PayPal Client ID instead.");
       } else {
         setSdkError("Unable to load PayPal checkout. Check your connection or ad-blocker and retry.");
       }

@@ -26,16 +26,21 @@ async function getAccessToken(clientId: string, secret: string): Promise<string>
 export const Route = createFileRoute("/api/paypal-order")({
   server: {
     handlers: {
+      GET: async () => {
+        const clientId = (process.env["VITE_PAYPAL_CLIENT_ID"] as string | undefined)?.trim() ?? "";
+        return new Response(JSON.stringify({ clientId }), {
+          headers: { "content-type": "application/json", "cache-control": "no-store" },
+        });
+      },
       POST: async ({ request }) => {
         const headers = { "content-type": "application/json" };
 
         const clientId =
-          (process.env["VITE_PAYPAL_CLIENT_ID"] as string | undefined) ??
-          "EL8rb4m_-Uhvve-tVfLR9ngyhp2roT36rmA3vcJLf7CwQumma8zSpqS3iRFC2eIHxc7V2yDrXpiOT9zG";
+          (process.env["VITE_PAYPAL_CLIENT_ID"] as string | undefined)?.trim() ?? "";
         const secret =
           (process.env["PAYPAL_CLIENT_SECRET"] as string | undefined) ?? "";
 
-        if (!secret) {
+        if (!clientId || !secret) {
           return new Response(
             JSON.stringify({
               error: "PayPal secret not configured. Add PAYPAL_CLIENT_SECRET to Cloudflare environment variables.",
