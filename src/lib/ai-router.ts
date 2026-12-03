@@ -95,6 +95,33 @@ export const TOGETHER_API_KEY =
   readEnv("TOGETHER_API_KEY") || "tgp_v1_1aQf9DSPUrcmb2D9uMjOEeSbu7LTBpV0luQWfs-Gi40";
 export const TOGETHER_MODEL =
   readEnv("TOGETHER_MODEL") || "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast";
+export const TOGETHER_VISION_MODEL =
+  readEnv("TOGETHER_VISION_MODEL") || "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8";
+
+function hasImageAttachment(messages: ChatMessage[]): boolean {
+  return messages.some((m) => m.attachment?.mimeType?.startsWith("image/") && Boolean(m.attachment?.data));
+}
+
+function hasPdfAttachment(messages: ChatMessage[]): boolean {
+  return messages.some((m) => m.attachment?.mimeType === "application/pdf" && Boolean(m.attachment?.data));
+}
+
+function formatTogetherMessage(m: ChatMessage) {
+  const role = m.role === "assistant" ? "assistant" : "user";
+  if (role === "user" && m.attachment?.mimeType?.startsWith("image/") && m.attachment.data) {
+    return {
+      role,
+      content: [
+        { type: "text", text: m.content.trim() || "Please examine this image carefully and help me with it." },
+        {
+          type: "image_url",
+          image_url: { url: `data:${m.attachment.mimeType};base64,${m.attachment.data}` },
+        },
+      ],
+    };
+  }
+  return { role, content: m.content };
+}
 
 /**
  * Strips unnecessary single dollar signs ($) that LLMs erroneously place around
@@ -134,11 +161,17 @@ export async function callTogetherAiStream(
   temperature = 0.7,
 ): Promise<ReadableStream<Uint8Array> | null> {
   try {
+    const useVision = hasImageAttachment(messages);
+    const model = useVision ? TOGETHER_VISION_MODEL : TOGETHER_MODEL;
     const formattedMessages = [
       { role: "system", content: YUMNA_SYSTEM_PROMPT },
       ...messages
-        .filter((m) => (m.role === "user" || m.role === "assistant") && m.content.trim().length > 0)
-        .map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: m.content })),
+        .filter(
+          (m) =>
+            (m.role === "user" || m.role === "assistant") &&
+            (m.content.trim().length > 0 || Boolean(m.attachment?.data)),
+        )
+        .map(formatTogetherMessage),
     ];
 
     const res = await fetch("https://api.together.xyz/v1/chat/completions", {
@@ -148,7 +181,7 @@ export async function callTogetherAiStream(
         Authorization: `Bearer ${TOGETHER_API_KEY}`,
       },
       body: JSON.stringify({
-        model: TOGETHER_MODEL,
+        model,
         messages: formattedMessages,
         max_tokens: maxTokens,
         temperature,
@@ -218,11 +251,17 @@ export async function callTogetherAi(
   temperature = 0.7,
 ): Promise<{ text: string; reasoning?: string; model: string } | null> {
   try {
+    const useVision = hasImageAttachment(messages);
+    const model = useVision ? TOGETHER_VISION_MODEL : TOGETHER_MODEL;
     const formattedMessages = [
       { role: "system", content: YUMNA_SYSTEM_PROMPT },
       ...messages
-        .filter((m) => (m.role === "user" || m.role === "assistant") && m.content.trim().length > 0)
-        .map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: m.content })),
+        .filter(
+          (m) =>
+            (m.role === "user" || m.role === "assistant") &&
+            (m.content.trim().length > 0 || Boolean(m.attachment?.data)),
+        )
+        .map(formatTogetherMessage),
     ];
 
     const res = await fetch("https://api.together.xyz/v1/chat/completions", {
@@ -232,7 +271,7 @@ export async function callTogetherAi(
         Authorization: `Bearer ${TOGETHER_API_KEY}`,
       },
       body: JSON.stringify({
-        model: TOGETHER_MODEL,
+        model,
         messages: formattedMessages,
         max_tokens: maxTokens,
         temperature,
@@ -256,7 +295,7 @@ export async function callTogetherAi(
     return {
       text: cleanUnnecessaryDollars(text || reasoning || ""),
       reasoning,
-      model: TOGETHER_MODEL,
+      model,
     };
   } catch (err) {
     console.warn("Together AI request failed:", err);
@@ -738,7 +777,15 @@ export async function routeChat(
   // Enrich ALL messages with persistent ground truth if any video was linked in the conversation
   const messages = await enrichMessagesWithFullVideoContext(rawMessages);
 
-  // 1. Primary Live Model: Together AI with Prism-ML/Ternary-Bonsai-27B
+  // If a PDF is attached and Gemini is configured, prioritize Gemini (native full-PDF multimodal reading)
+  if (hasPdfAttachment(messages) && GEMINI_API_KEYS.length > 0) {
+    const geminiPdfReply = await callGemini(messages, maxTokens, temperature);
+    if (geminiPdfReply) {
+      return { text: geminiPdfReply.text, provider: "Yumna-AI", model: geminiPdfReply.model };
+    }
+  }
+
+  // 1. Primary Live Model: Together AI (supports both text and Llama-4 Vision for images)
   const togetherReply = await callTogetherAi(messages, maxTokens, temperature);
   if (togetherReply) {
     return {

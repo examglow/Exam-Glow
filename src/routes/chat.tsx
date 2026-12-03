@@ -23,10 +23,13 @@ export const Route = createFileRoute("/chat")({
 
 function ChatPage() {
   return (
-    <DashboardLayout crumbs={[{ label: "Chat" }]}>
-      <div className="h-[calc(100dvh-110px)] w-full overflow-hidden flex flex-col rounded-2xl border border-border/80 bg-card">
-        <StudyChat className="h-full w-full rounded-none border-0 shadow-none" />
-      </div>
+    <DashboardLayout
+      crumbs={[{ label: "Chat" }]}
+      panelClassName="bg-background dark:bg-black overflow-hidden"
+      topBarClassName="border-b-0 bg-background/80 dark:bg-black/80"
+      contentClassName="h-[calc(100dvh-57px)] w-full p-0"
+    >
+      <StudyChat className="h-full w-full rounded-none border-0 shadow-none" />
     </DashboardLayout>
   );
 }

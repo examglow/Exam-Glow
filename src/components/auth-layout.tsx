@@ -15,7 +15,15 @@ import {
 import { registerAccount } from "@/lib/admin-store";
 import { markLoggedIn } from "@/lib/auth";
 
-export function AuthLayout({ title, children }: { title: string; children: ReactNode }) {
+export function AuthLayout({
+  title,
+  redirectTo = "/home",
+  children,
+}: {
+  title: string;
+  redirectTo?: "/home" | "/pricing";
+  children: ReactNode;
+}) {
   const navigate = useNavigate();
   const [googleLoading, setGoogleLoading] = useState(false);
   const [googleError, setGoogleError] = useState<string | null>(null);
@@ -54,7 +62,7 @@ export function AuthLayout({ title, children }: { title: string; children: React
       try {
         window.sessionStorage.setItem("examglow.show_upgrade_on_login", "true");
       } catch {}
-      navigate({ to: "/home", replace: true });
+      navigate({ to: redirectTo, replace: true });
     } catch (err) {
       const message = err instanceof Error ? err.message : "Google sign-in failed.";
       if (!message.toLowerCase().includes("cancel")) {

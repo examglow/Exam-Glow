@@ -57,11 +57,11 @@ function SignUpPage() {
       }
     } catch { /* ignore */ }
     markLoggedIn();
-    navigate({ to: "/home", replace: true });
+    navigate({ to: "/pricing", replace: true });
   }
 
   return (
-    <AuthLayout title={"Create your\naccount"}>
+    <AuthLayout title={"Create your\naccount"} redirectTo="/pricing">
       <form onSubmit={onSubmit} className="mt-8 space-y-4 text-left">
         <div>
           <label htmlFor="name" className="text-sm font-medium">

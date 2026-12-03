@@ -31,6 +31,7 @@ import {
   PanelLeftOpen,
   Square,
   Clock,
+  Brain,
 } from "lucide-react";
 
 import {
@@ -43,6 +44,7 @@ import { Shimmer } from "@/components/ai-elements/shimmer";
 import { callGemini, cleanUnnecessaryDollars, type ChatMessage } from "@/lib/ai-router";
 import { incrementAiMessageCount } from "@/lib/onboarding";
 import { playRealisticVoice, stopRealisticVoice } from "@/lib/gemini-tts";
+import { extractPdfText } from "@/lib/pdf-extract";
 
 type UploadedAttachment = {
   name: string;
@@ -204,6 +206,7 @@ export function StudyChat({
 
   const [uploadOpen, setUploadOpen] = useState(false);
   const [attachment, setAttachment] = useState<UploadedAttachment | null>(null);
+  const [thinkMode, setThinkMode] = useState(false);
 
   // Mobile virtual keyboard viewport offset
   const [isInputFocused, setIsInputFocused] = useState(false);
@@ -322,11 +325,26 @@ export function StudyChat({
 
   async function send(text: string) {
     const trimmed = text.trim();
-    if (!trimmed || status !== "ready") return;
+    if ((!trimmed && !attachment) || status !== "ready") return;
+
+    let composedContent = trimmed;
+    if (!composedContent && attachment) {
+      composedContent =
+        attachment.type === "image"
+          ? "Please look at this image and help me understand or solve it."
+          : attachment.type === "pdf"
+            ? `Please read and help me with the attached PDF (${attachment.name}).`
+            : `Please read and help me with the attached document (${attachment.name}).`;
+    }
+
+    if (attachment?.content) {
+      const label = attachment.type === "pdf" ? "Extracted PDF Content" : "Attached Document";
+      composedContent = `${composedContent}\n\n[${label} from "${attachment.name}"]:\n${attachment.content}`;
+    }
 
     const userMsg: ChatMessage = {
       role: "user",
-      content: trimmed,
+      content: composedContent,
       ...(attachment?.data && attachment?.mimeType
         ? { attachment: { mimeType: attachment.mimeType, data: attachment.data } }
         : {}),
@@ -356,11 +374,15 @@ export function StudyChat({
       } catch {}
     }
 
+    const thinkHint = thinkMode
+      ? "\n\n(Think deeply step-by-step before answering and show clear, thorough reasoning.)"
+      : "";
+
     const fullMessages = [
       ...messages,
       {
         ...userMsg,
-        content: studentContext ? `${userMsg.content}${studentContext}` : userMsg.content,
+        content: `${userMsg.content}${studentContext}${thinkHint}`,
       },
     ];
 
@@ -507,6 +529,7 @@ export function StudyChat({
     }
 
     if (type === "image" || type === "pdf") {
+      const extractedText = type === "pdf" ? await extractPdfText(file) : undefined;
       const reader = new FileReader();
       reader.onload = () => {
         const result = reader.result as string;
@@ -517,6 +540,7 @@ export function StudyChat({
             type,
             mimeType: match[1] || (type === "pdf" ? "application/pdf" : file.type || "image/jpeg"),
             data: match[2],
+            ...(extractedText ? { content: extractedText } : {}),
           });
         }
       };
@@ -536,23 +560,240 @@ export function StudyChat({
     }
   }
 
+  function handlePaste(e: React.ClipboardEvent<HTMLTextAreaElement>) {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith("image/")) {
+        const file = item.getAsFile();
+        if (file) {
+          e.preventDefault();
+          void handleFileUpload(file, "image");
+          break;
+        }
+      }
+    }
+  }
+
+  function formatVisibleUserContent(content: string): { text: string; docLabel?: string | undefined } {
+    const marker = /\n\n\[(Extracted PDF Content|Attached Document) from "([^"]+)"\]:\n[\s\S]*$/;
+    const match = content.match(marker);
+    if (!match) return { text: content };
+    return {
+      text: content.replace(marker, "").trim(),
+      docLabel: match[2],
+    };
+  }
+
   const currentSession = sessions.find((s) => s.id === currentSessionId);
-  const filteredStarters =
-    selectedSubject === "All Topics"
-      ? topicStarters
-      : topicStarters.filter((t) => t.subject === selectedSubject || t.subject === "All Topics");
+  const isEmptyState = messages.length === 0 && status === "ready";
+
+  const renderAttachmentPreview = () =>
+    attachment ? (
+      <div className="mb-2.5 flex items-center justify-between gap-3 rounded-2xl border border-border bg-secondary/70 px-3.5 py-2 text-xs text-secondary-foreground">
+        <div className="flex min-w-0 items-center gap-2.5">
+          {attachment.type === "image" && attachment.data && attachment.mimeType ? (
+            <img
+              src={`data:${attachment.mimeType};base64,${attachment.data}`}
+              alt={attachment.name}
+              className="size-10 rounded-lg object-cover border border-border shrink-0"
+            />
+          ) : (
+            <div className="flex size-9 items-center justify-center rounded-lg bg-card border border-border shrink-0">
+              <FileText className="size-4 text-primary" />
+            </div>
+          )}
+          <div className="min-w-0">
+            <p className="truncate font-semibold text-foreground">{attachment.name}</p>
+            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+              {attachment.type === "pdf"
+                ? attachment.content
+                  ? "PDF · Text & Vision Ready"
+                  : "PDF Ready"
+                : attachment.type}
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setAttachment(null)}
+          className="shrink-0 rounded-full p-1 text-muted-foreground hover:bg-card hover:text-foreground transition cursor-pointer"
+          title="Remove attachment"
+        >
+          <X className="size-3.5" />
+        </button>
+      </div>
+    ) : null;
+
+  const renderUploadPopover = () =>
+    uploadOpen ? (
+      <div className="absolute bottom-full left-0 mb-2.5 z-50 w-64 rounded-2xl border border-border bg-card p-2 shadow-2xl text-foreground">
+        <div className="flex flex-col gap-0.5">
+          <button
+            type="button"
+            onClick={() => pdfInputRef.current?.click()}
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium hover:bg-secondary transition cursor-pointer"
+          >
+            <FileText className="size-4 shrink-0 text-rose-500" />
+            <div>
+              <span className="block font-semibold text-foreground">Upload PDF</span>
+              <span className="block text-[10px] text-muted-foreground">Past paper, notes, or mark scheme</span>
+            </div>
+          </button>
+          <button
+            type="button"
+            onClick={() => imgInputRef.current?.click()}
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium hover:bg-secondary transition cursor-pointer"
+          >
+            <ImageIcon className="size-4 shrink-0 text-sky-500" />
+            <div>
+              <span className="block font-semibold text-foreground">Upload Image</span>
+              <span className="block text-[10px] text-muted-foreground">Photo of problem, graph, or diagram</span>
+            </div>
+          </button>
+          <button
+            type="button"
+            onClick={() => docInputRef.current?.click()}
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium hover:bg-secondary transition cursor-pointer"
+          >
+            <FileUp className="size-4 shrink-0 text-emerald-500" />
+            <div>
+              <span className="block font-semibold text-foreground">Text Document</span>
+              <span className="block text-[10px] text-muted-foreground">.txt or .md notes</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    ) : null;
+
+  const renderPillComposer = (centered = false) => (
+    <div className={`relative w-full ${centered ? "max-w-[680px]" : "max-w-3xl"} mx-auto`}>
+      {renderAttachmentPreview()}
+      {renderUploadPopover()}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (status !== "ready") return;
+          inputRef.current?.blur();
+          setIsInputFocused(false);
+          void send(input);
+        }}
+        className={`flex items-end gap-2 rounded-[28px] border bg-neutral-100 dark:bg-[#212121] px-3 py-2 transition ${
+          isInputFocused
+            ? "border-black/20 dark:border-white/20"
+            : "border-black/10 dark:border-white/[0.08]"
+        }`}
+      >
+        {!isMini && (
+          <button
+            type="button"
+            onClick={() => setUploadOpen((v) => !v)}
+            title="Attach PDF, image, or document"
+            className={`mb-0.5 flex size-9 shrink-0 items-center justify-center rounded-full transition cursor-pointer ${
+              uploadOpen
+                ? "bg-black/10 dark:bg-white/10 text-foreground"
+                : "text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 hover:text-foreground"
+            }`}
+          >
+            <Plus className="size-5" />
+          </button>
+        )}
+
+        <textarea
+          ref={inputRef}
+          rows={1}
+          value={input}
+          onFocus={() => setIsInputFocused(true)}
+          onBlur={() => setIsInputFocused(false)}
+          onPaste={handlePaste}
+          onChange={(e) => {
+            setInput(e.target.value);
+            e.target.style.height = "auto";
+            e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`;
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              if (status !== "ready") return;
+              inputRef.current?.blur();
+              setIsInputFocused(false);
+              void send(input);
+            }
+          }}
+          placeholder="Ask Yumna"
+          className="max-h-40 min-h-[36px] flex-1 resize-none bg-transparent py-1.5 px-1 text-sm sm:text-[15px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground/80"
+        />
+
+        <div className="mb-0.5 flex items-center gap-1.5 shrink-0">
+          {!centered && !isMini && (
+            <button
+              type="button"
+              onClick={() => setThinkMode((v) => !v)}
+              title={thinkMode ? "Deep thinking enabled" : "Enable deep thinking"}
+              className={`flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
+                thinkMode
+                  ? "bg-[#1d4ed8]/20 text-blue-500 dark:text-blue-400 border border-blue-500/30"
+                  : "text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 hover:text-foreground"
+              }`}
+            >
+              <Brain className="size-3.5" />
+              <span>Think</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={toggleDictation}
+            title={isDictating ? "Stop dictation" : "Dictate"}
+            className={`flex size-9 items-center justify-center rounded-full transition cursor-pointer ${
+              isDictating
+                ? "bg-rose-500 text-white animate-pulse"
+                : "text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 hover:text-foreground"
+            }`}
+          >
+            <Mic className="size-4" />
+          </button>
+
+          {status !== "ready" ? (
+            <button
+              type="button"
+              onClick={stopGenerating}
+              title="Stop generating"
+              className="flex size-9 items-center justify-center rounded-full bg-[#1d4ed8] text-white hover:bg-[#1e40af] transition cursor-pointer"
+            >
+              <Square className="size-3.5 fill-current" />
+            </button>
+          ) : (
+            <button
+              type="submit"
+              disabled={!input.trim() && !attachment}
+              title="Send message"
+              className={`flex size-9 items-center justify-center rounded-full transition ${
+                input.trim() || attachment
+                  ? "bg-[#2563eb] text-white hover:bg-[#1d4ed8] cursor-pointer"
+                  : "bg-[#1e3a8a]/55 text-white/60 cursor-not-allowed"
+              }`}
+            >
+              <ArrowUp className="size-4" />
+            </button>
+          )}
+        </div>
+      </form>
+    </div>
+  );
 
   return (
-    <div className={`relative flex h-full w-full flex-col bg-card text-foreground ${className}`}>
+    <div className={`relative flex h-full w-full flex-col bg-background dark:bg-black text-foreground ${className}`}>
       {/* Hidden file inputs */}
       <input
         ref={pdfInputRef}
         type="file"
-        accept=".pdf"
+        accept=".pdf,application/pdf"
         className="hidden"
         onChange={(e) => {
           const file = e.target.files?.[0];
           if (file) void handleFileUpload(file, "pdf");
+          e.target.value = "";
         }}
       />
       <input
@@ -563,6 +804,7 @@ export function StudyChat({
         onChange={(e) => {
           const file = e.target.files?.[0];
           if (file) void handleFileUpload(file, "image");
+          e.target.value = "";
         }}
       />
       <input
@@ -573,78 +815,75 @@ export function StudyChat({
         onChange={(e) => {
           const file = e.target.files?.[0];
           if (file) void handleFileUpload(file, "doc");
+          e.target.value = "";
         }}
       />
 
-      {/* ── TOP NAV BAR (Expansive & Sleek) ── */}
-      <header className="shrink-0 border-b border-border bg-card/95 px-6 py-3.5 backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
-          {/* Left: Chat info + History Toggle */}
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setShowHistory((v) => !v)}
-              className="flex size-9 items-center justify-center rounded-xl border border-border bg-secondary text-secondary-foreground hover:bg-secondary/80 transition cursor-pointer"
-              title="Toggle Chat History"
-            >
-              {showHistory ? <PanelLeftClose className="size-4" /> : <PanelLeftOpen className="size-4" />}
-            </button>
+      {/* ── MINIMALIST TOP BAR ── */}
+      <header className="shrink-0 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={() => setShowHistory((v) => !v)}
+            className="flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition cursor-pointer"
+            title="Toggle Chat History"
+          >
+            {showHistory ? <PanelLeftClose className="size-4" /> : <PanelLeftOpen className="size-4" />}
+          </button>
 
-            <div className="min-w-0 flex items-center gap-2.5">
-              <span className="font-semibold text-base text-foreground truncate">
-                {currentSession?.title && currentSession.title !== "New Chat"
-                  ? currentSession.title
-                  : "Study Tutor"}
-              </span>
-            </div>
-          </div>
+          <span className="font-semibold text-sm sm:text-base text-foreground truncate">
+            {currentSession?.title && currentSession.title !== "New Chat"
+              ? currentSession.title
+              : "Yumna"}
+          </span>
+        </div>
 
-          {/* Right: New Chat & Action buttons */}
-          <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          {messages.length > 0 && (
             <button
               type="button"
               onClick={handleNewChat}
-              className="flex items-center gap-1.5 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 text-xs font-semibold transition shadow-sm cursor-pointer"
+              className="flex items-center gap-1.5 rounded-full border border-border bg-secondary/60 hover:bg-secondary px-3.5 py-1.5 text-xs font-medium text-foreground transition cursor-pointer"
             >
               <Plus className="size-3.5" />
-              <span>New Chat</span>
+              <span>New chat</span>
             </button>
+          )}
 
-            {onClose && (
-              <button
-                type="button"
-                onClick={onClose}
-                className="flex size-9 items-center justify-center rounded-xl border border-border text-muted-foreground hover:bg-secondary transition cursor-pointer"
-              >
-                <X className="size-4" />
-              </button>
-            )}
-          </div>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition cursor-pointer"
+            >
+              <X className="size-4" />
+            </button>
+          )}
         </div>
       </header>
 
-      {/* ── MAIN CHAT AREA (Wide Layout with Slide History) ── */}
+      {/* ── MAIN CHAT AREA ── */}
       <div className="relative flex flex-1 min-h-0 w-full overflow-hidden">
         {/* Left Drawer / Sidebar: Chat History */}
         {showHistory && (
-          <aside className="absolute inset-y-0 left-0 z-40 flex w-80 max-w-[85%] flex-col border-r border-border bg-card shadow-2xl animate-in slide-in-from-left duration-200">
-            <div className="flex items-center justify-between border-b border-border px-5 py-4">
+          <aside className="absolute inset-y-0 left-0 z-40 flex w-72 max-w-[85%] flex-col border-r border-border bg-card shadow-2xl animate-in slide-in-from-left duration-200">
+            <div className="flex items-center justify-between border-b border-border px-4 py-3.5">
               <div className="flex items-center gap-2">
-                <History className="size-4 text-neutral-500 dark:text-neutral-400" />
-                <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Conversations</span>
+                <History className="size-4 text-muted-foreground" />
+                <span className="text-sm font-semibold text-foreground">History</span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowHistory(false)}
-                className="size-7 flex items-center justify-center rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-500 dark:text-neutral-400 transition cursor-pointer"
+                className="size-7 flex items-center justify-center rounded-lg hover:bg-secondary text-muted-foreground transition cursor-pointer"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-3 space-y-1">
+            <div className="flex-1 overflow-y-auto p-2.5 space-y-1">
               {sessions.length === 0 ? (
-                <div className="py-16 text-center text-xs text-neutral-400">
+                <div className="py-16 text-center text-xs text-muted-foreground">
                   No past conversations yet.
                 </div>
               ) : (
@@ -654,36 +893,19 @@ export function StudyChat({
                     <div
                       key={s.id}
                       onClick={() => handleSelectSession(s)}
-                      className={`group flex items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-left transition cursor-pointer ${
+                      className={`group flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left transition cursor-pointer ${
                         isActive
-                          ? "bg-black dark:bg-neutral-800 text-white"
-                          : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800/60 hover:text-neutral-900 dark:hover:text-neutral-100"
+                          ? "bg-secondary text-foreground font-medium"
+                          : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
                       }`}
                     >
                       <div className="min-w-0 flex-1">
-                        <p className={`text-sm truncate font-medium ${isActive ? "text-white" : ""}`}>
-                          {s.title}
-                        </p>
-                        <p
-                          className={`text-[10px] mt-0.5 ${
-                            isActive ? "text-neutral-300 dark:text-neutral-400" : "text-neutral-400 dark:text-neutral-500"
-                          }`}
-                        >
-                          {new Date(s.updatedAt).toLocaleDateString([], {
-                            month: "short",
-                            day: "numeric",
-                          })}{" "}
-                          · {s.messages.length} messages
-                        </p>
+                        <p className="text-xs sm:text-sm truncate">{s.title}</p>
                       </div>
                       <button
                         type="button"
                         onClick={(e) => handleDeleteSession(s.id, e)}
-                        className={`size-6 shrink-0 flex items-center justify-center rounded-lg transition opacity-0 group-hover:opacity-100 ${
-                          isActive
-                            ? "hover:bg-white/20 text-white/80"
-                            : "hover:bg-red-50 dark:hover:bg-red-950/40 text-red-500"
-                        }`}
+                        className="size-6 shrink-0 flex items-center justify-center rounded-lg transition opacity-0 group-hover:opacity-100 hover:bg-destructive/10 text-destructive"
                         title="Delete chat"
                       >
                         <Trash2 className="size-3.5" />
@@ -698,151 +920,85 @@ export function StudyChat({
               <button
                 type="button"
                 onClick={handleNewChat}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-black dark:bg-neutral-100 py-2.5 text-xs font-semibold text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition cursor-pointer"
               >
                 <Plus className="size-3.5" />
-                Start Fresh Session
+                New chat
               </button>
             </div>
           </aside>
         )}
 
-        {/* ── CHAT SCROLL STREAM (Spaciously Spread Max-W-5XL) ── */}
-        <Conversation className="flex-1 overflow-y-auto">
-          <ConversationContent className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-8 lg:px-12">
-            {messages.length === 0 ? (
-              /* ── SPREAD OUT EMPTY STATE ── */
-              <div className="w-full py-4 space-y-8 animate-in fade-in duration-300">
-                {/* Hero section */}
-                <div className="flex flex-col items-center text-center max-w-2xl mx-auto pt-6 pb-2">
-                  <div className="flex size-14 items-center justify-center rounded-2xl bg-black dark:bg-neutral-800 text-white font-bold text-xl shadow-md mb-4 border border-border">
-                    Y
-                  </div>
-                  <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-                    What are we mastering today?
-                  </h1>
-                  <p className="mt-2.5 text-sm sm:text-base text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                    Ask Yumna anything from past exam questions, difficult formulas, or paste a video link to study together.
-                  </p>
-                </div>
+        {isEmptyState ? (
+          /* ── CHATGPT-STYLE CENTERED EMPTY STATE ── */
+          <div className="flex flex-1 flex-col items-center justify-center px-4 pb-16 animate-in fade-in duration-300">
+            <h1 className="mb-7 text-center text-2xl sm:text-[28px] font-medium tracking-tight text-foreground">
+              What&apos;s on your mind today?
+            </h1>
 
-                {/* Subject Selector Tabs */}
-                <div className="flex items-center justify-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
-                  {subjectsList.map(({ name, icon: Icon }) => (
-                    <button
-                      key={name}
-                      type="button"
-                      onClick={() => setSelectedSubject(name)}
-                      className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer shrink-0 ${
-                        selectedSubject === name
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "bg-secondary text-secondary-foreground border border-border hover:bg-secondary/80"
-                      }`}
-                    >
-                      <Icon className="size-3.5" />
-                      <span>{name}</span>
-                    </button>
-                  ))}
-                </div>
+            {renderPillComposer(true)}
+          </div>
+        ) : (
+          /* ── ACTIVE CHAT STREAM + BOTTOM COMPOSER ── */
+          <div className="flex flex-1 min-h-0 flex-col">
+            <Conversation className="flex-1 overflow-y-auto">
+              <ConversationContent className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 sm:px-6 py-6">
+                {messages.map((m, i) => {
+                  const isUser = m.role === "user";
 
-                {/* Prompt Starters Grid */}
-                <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredStarters.map(({ title, prompt, badge }) => (
-                    <button
-                      key={title}
-                      type="button"
-                      onClick={() => {
-                        if (prompt.includes("youtube.com")) {
-                          setInput("https://www.youtube.com/watch?v=");
-                          setTimeout(() => inputRef.current?.focus(), 50);
-                        } else {
-                          void send(prompt);
-                        }
-                      }}
-                      className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-5 text-left transition hover:border-foreground/30 hover:shadow-md cursor-pointer"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-secondary-foreground border border-border/50">
-                            {badge}
-                          </span>
-                          <ArrowUpRight className="size-4 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+                  if (isUser) {
+                    const { text, docLabel } = formatVisibleUserContent(m.content);
+                    return (
+                      <div key={i} className="flex justify-end w-full">
+                        <div className="flex max-w-[82%] sm:max-w-[75%] flex-col items-end gap-2">
+                          {extractYouTubeId(m.content) && (
+                            <YouTubeVideoCard videoId={extractYouTubeId(m.content)!} />
+                          )}
+                          {m.attachment?.mimeType?.startsWith("image/") && m.attachment.data && (
+                            <img
+                              src={`data:${m.attachment.mimeType};base64,${m.attachment.data}`}
+                              alt="Uploaded attachment"
+                              className="max-h-64 rounded-2xl border border-border object-contain shadow-sm"
+                            />
+                          )}
+                          {(m.attachment?.mimeType === "application/pdf" || docLabel) && (
+                            <div className="flex items-center gap-2 rounded-xl border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-foreground">
+                              <FileText className="size-3.5 text-rose-500 shrink-0" />
+                              <span className="truncate max-w-[220px]">
+                                {docLabel || "Attached PDF"}
+                              </span>
+                            </div>
+                          )}
+                          {text && (
+                            <div className="rounded-3xl bg-[#1d4ed8] dark:bg-[#1b498a] text-white px-4.5 py-2.5 text-sm sm:text-[15px] leading-relaxed">
+                              <p className="whitespace-pre-wrap">{text}</p>
+                            </div>
+                          )}
                         </div>
-                        <h3 className="text-sm font-semibold text-foreground group-hover:text-foreground transition">
-                          {title}
-                        </h3>
-                        <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                          {prompt}
-                        </p>
                       </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              /* ── MESSAGES: USER HAS BUBBLE, AI HAS NO BUBBLE (SPREAD OUT) ── */
-              messages.map((m, i) => {
-                const isUser = m.role === "user";
+                    );
+                  }
 
-                if (isUser) {
+                  const isLastStreaming = status === "streaming" && i === messages.length - 1;
+
                   return (
-                    /* User Message: Styled Bubble on the Right */
-                    <div key={i} className="flex justify-end w-full">
-                      <div className="flex max-w-[80%] sm:max-w-[70%] flex-col items-end gap-2">
-                        {extractYouTubeId(m.content) && (
-                          <YouTubeVideoCard videoId={extractYouTubeId(m.content)!} />
-                        )}
-                        <div className="rounded-3xl rounded-tr-sm bg-neutral-900 dark:bg-neutral-800 border border-transparent dark:border-neutral-700 px-5 py-3.5 text-sm sm:text-[15px] leading-relaxed text-white shadow-sm">
-                          <p className="whitespace-pre-wrap">{m.content}</p>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                }
-
-                /* AI Message: NO BUBBLE, NO BORDER, NO BACKGROUND BOX - SPREAD NATURALLY */
-                const isLastStreaming = status === "streaming" && i === messages.length - 1;
-
-                return (
-                  <div key={i} className="flex items-start gap-4 w-full group py-2">
-                    {/* Yumna Avatar Mark */}
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-black dark:bg-neutral-800 text-white font-bold text-xs mt-1 shadow-sm border border-border">
-                      Y
-                    </div>
-
-                    {/* Clean unboxed body flowing across the reading width */}
-                    <div className="min-w-0 flex-1 space-y-3">
-                      {/* Name / author bar */}
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold text-sm text-neutral-900 dark:text-neutral-100">Yumna</span>
-                        <span className="text-[11px] font-medium text-neutral-400 dark:text-neutral-400">AI Study Tutor</span>
-                        {isLastStreaming && (
-                          <span className="inline-flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full ml-1">
-                            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            Streaming live…
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Content: Clean Markdown directly on the canvas without bubble */}
+                    <div key={i} className="w-full group">
                       <div className="ai-markdown-content text-sm sm:text-[15px] leading-relaxed text-foreground">
                         <MessageResponse>{cleanUnnecessaryDollars(m.content)}</MessageResponse>
                       </div>
 
-                      {/* Bottom utility bar: Listen, Copy, Stop */}
                       {!isLastStreaming && (
-                        <div className="flex items-center gap-3 pt-2 text-xs text-neutral-500 dark:text-neutral-400">
-                          {/* Copy button */}
+                        <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground opacity-80 group-hover:opacity-100 transition">
                           <button
                             type="button"
                             onClick={() => handleCopy(cleanUnnecessaryDollars(m.content), i)}
-                            className="flex items-center gap-1.5 rounded-lg px-2.5 py-1 hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition cursor-pointer"
-                            title="Copy message"
+                            className="flex items-center gap-1 rounded-lg px-2 py-1 hover:bg-secondary hover:text-foreground transition cursor-pointer"
+                            title="Copy"
                           >
                             {copiedIdx === i ? (
                               <>
-                                <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-                                <span className="text-emerald-600 dark:text-emerald-400 font-medium">Copied</span>
+                                <Check className="size-3.5 text-emerald-500" />
+                                <span className="text-emerald-500">Copied</span>
                               </>
                             ) : (
                               <>
@@ -852,7 +1008,6 @@ export function StudyChat({
                             )}
                           </button>
 
-                          {/* Voice Listen Button */}
                           {playingMsgIdx === i ? (
                             <button
                               type="button"
@@ -861,7 +1016,7 @@ export function StudyChat({
                                 setPlayingMsgIdx(null);
                                 setVoiceLoadingIdx(null);
                               }}
-                              className="flex items-center gap-1.5 rounded-lg bg-black dark:bg-neutral-100 px-3 py-1 font-medium text-white dark:text-neutral-900 transition hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
+                              className="flex items-center gap-1 rounded-lg bg-secondary px-2.5 py-1 text-foreground transition cursor-pointer"
                             >
                               <VolumeX className="size-3.5" />
                               <span>Stop</span>
@@ -873,10 +1028,10 @@ export function StudyChat({
                                 stopRealisticVoice();
                                 setVoiceLoadingIdx(null);
                               }}
-                              className="flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer"
+                              className="flex items-center gap-1 rounded-lg px-2 py-1 text-muted-foreground transition cursor-pointer"
                             >
                               <Loader2 className="size-3.5 animate-spin" />
-                              <span>Preparing voice…</span>
+                              <span>Preparing…</span>
                             </button>
                           ) : (
                             <button
@@ -898,8 +1053,8 @@ export function StudyChat({
                                   },
                                 });
                               }}
-                              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1 hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition cursor-pointer"
-                              title="Listen with realistic voice"
+                              className="flex items-center gap-1 rounded-lg px-2 py-1 hover:bg-secondary hover:text-foreground transition cursor-pointer"
+                              title="Listen"
                             >
                               <Volume2 className="size-3.5" />
                               <span>Listen</span>
@@ -908,239 +1063,45 @@ export function StudyChat({
                         </div>
                       )}
                     </div>
+                  );
+                })}
+
+                {status === "submitted" && (
+                  <div className="w-full py-1 animate-in fade-in duration-200">
+                    <span className="thinking-glaze text-sm font-medium text-muted-foreground select-none">
+                      Thinking
+                    </span>
                   </div>
-                );
-              })
-            )}
+                )}
 
-            {/* ── CLEAN THINKING TEXT WITH 2-SECOND LIGHT GLAZE ── */}
-            {status === "submitted" && (
-              <div className="flex items-start gap-4 w-full py-2 animate-in fade-in duration-200">
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-black dark:bg-neutral-800 text-white font-bold text-xs mt-1 shadow-sm border border-border">
-                  Y
-                </div>
+                {error && (
+                  <div className="rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-2.5 text-sm text-destructive flex items-center justify-between">
+                    <span>{error}</span>
+                    <button
+                      type="button"
+                      onClick={() => setError(null)}
+                      className="font-bold cursor-pointer"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                )}
+              </ConversationContent>
+              <ConversationScrollButton />
+            </Conversation>
 
-                <div className="min-w-0 flex-1 pt-1.5 flex items-center gap-3">
-                  <span className="thinking-glaze text-[15px] font-medium tracking-tight select-none text-foreground">
-                    Thinking…
-                  </span>
-                </div>
-              </div>
-            )}
-
-            {error && (
-              <div className="rounded-2xl border border-red-200 bg-red-50/80 px-5 py-3 text-sm text-red-600 flex items-center justify-between">
-                <span>{error}</span>
-                <button
-                  type="button"
-                  onClick={() => setError(null)}
-                  className="text-red-400 hover:text-red-700 font-bold cursor-pointer"
-                >
-                  ✕
-                </button>
-              </div>
-            )}
-          </ConversationContent>
-          <ConversationScrollButton />
-        </Conversation>
-      </div>
-
-      {/* ── EXPANSIVE BOTTOM DOCK / COMPOSER ── */}
-      <div
-        style={viewportBottomOffset > 0 ? { transform: `translateY(-${viewportBottomOffset}px)` } : undefined}
-        className="z-30 shrink-0 border-t border-border bg-card/95 px-6 pb-6 pt-3.5 backdrop-blur-md transition-all duration-200"
-      >
-        <div className="mx-auto w-full max-w-5xl">
-          {/* Active Attachment preview */}
-          {attachment && (
-            <div className="mb-2.5 flex items-center justify-between gap-3 rounded-xl border border-border bg-secondary px-3.5 py-2 text-xs text-secondary-foreground">
-              <span className="flex min-w-0 items-center gap-2">
-                <Paperclip className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
-                <span className="truncate font-semibold">{attachment.name}</span>
-                <span className="shrink-0 rounded-md bg-card border border-border px-1.5 py-0.5 text-[10px] font-bold uppercase text-muted-foreground">
-                  {attachment.type}
-                </span>
-              </span>
-              <button
-                type="button"
-                onClick={() => setAttachment(null)}
-                className="shrink-0 text-muted-foreground hover:text-foreground transition cursor-pointer"
-              >
-                <X className="size-3.5" />
-              </button>
-            </div>
-          )}
-
-          {/* Upload Dropdown Popover */}
-          {uploadOpen && (
-            <div className="mb-3 w-72 rounded-2xl border border-border bg-card p-2.5 shadow-xl text-foreground">
-              <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Upload &amp; Analyze
+            {/* Bottom Docked Pill Composer */}
+            <div
+              style={viewportBottomOffset > 0 ? { transform: `translateY(-${viewportBottomOffset}px)` } : undefined}
+              className="z-30 shrink-0 px-4 pb-4 pt-1 transition-all duration-200"
+            >
+              <p className="mb-2 text-center text-[11px] text-muted-foreground/75">
+                Yumna can make mistakes. Check important info.
               </p>
-              <div className="mt-1 flex flex-col gap-1">
-                <button
-                  type="button"
-                  onClick={() => pdfInputRef.current?.click()}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2 text-left text-xs font-medium hover:bg-secondary transition cursor-pointer"
-                >
-                  <FileText className="size-4 shrink-0 text-muted-foreground" />
-                  <div>
-                    <span className="block font-semibold text-foreground">PDF Past Paper</span>
-                    <span className="block text-[10px] text-muted-foreground">Upload exam questions or mark scheme</span>
-                  </div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => imgInputRef.current?.click()}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2 text-left text-xs font-medium hover:bg-secondary transition cursor-pointer"
-                >
-                  <ImageIcon className="size-4 shrink-0 text-muted-foreground" />
-                  <div>
-                    <span className="block font-semibold text-foreground">Image / Diagram</span>
-                    <span className="block text-[10px] text-muted-foreground">Homework photo or circuit graph</span>
-                  </div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => docInputRef.current?.click()}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2 text-left text-xs font-medium hover:bg-secondary transition cursor-pointer"
-                >
-                  <FileUp className="size-4 shrink-0 text-muted-foreground" />
-                  <div>
-                    <span className="block font-semibold text-foreground">Text Notes</span>
-                    <span className="block text-[10px] text-muted-foreground">Upload .txt or markdown summary</span>
-                  </div>
-                </button>
-              </div>
+              {renderPillComposer(false)}
             </div>
-          )}
-
-          {/* Tutor Mode Quick Launcher Chips */}
-          <div className="mb-2.5 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground shrink-0">
-              Tutor:
-            </span>
-            {[
-              { label: "💡 Explain Simply", prefix: "Explain this step-by-step with simple intuitive analogies: " },
-              { label: "📝 Solve Exam Question", prefix: "Solve this past paper problem with full mark scheme workings: " },
-              { label: "⚡ 3-Question Drill", prefix: "Give me 3 rigorous examination questions on: " },
-              { label: "📐 Formula Sheet", prefix: "List all key formulas, units, and definitions for: " },
-              { label: "🎯 Common Mistakes", prefix: "What are the most frequent student mistakes examiners look for in: " },
-            ].map(({ label, prefix }) => (
-              <button
-                key={label}
-                type="button"
-                onClick={() => {
-                  setInput(prefix);
-                  inputRef.current?.focus();
-                }}
-                className="rounded-full border border-border bg-secondary text-secondary-foreground hover:bg-secondary/80 px-3 py-1 text-[11px] font-medium transition cursor-pointer shrink-0"
-              >
-                {label}
-              </button>
-            ))}
           </div>
-
-          {/* Wide Composer Input Form */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (status !== "ready") return;
-              inputRef.current?.blur();
-              setIsInputFocused(false);
-              void send(input);
-            }}
-            className={`rounded-2xl border bg-card p-2.5 transition shadow-sm ${
-              isInputFocused
-                ? "border-primary/60 ring-2 ring-primary/10"
-                : "border-border"
-            }`}
-          >
-            <textarea
-              ref={inputRef}
-              rows={2}
-              value={input}
-              onFocus={() => setIsInputFocused(true)}
-              onBlur={() => setIsInputFocused(false)}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault();
-                  if (status !== "ready") return;
-                  inputRef.current?.blur();
-                  setIsInputFocused(false);
-                  void send(input);
-                }
-              }}
-              placeholder="Ask Yumna anything… (paste a question, formula, or YouTube video link)"
-              className="max-h-48 w-full resize-none bg-transparent px-3 py-1.5 text-sm sm:text-base leading-relaxed text-neutral-900 dark:text-neutral-100 outline-none placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
-            />
-
-            <div className="mt-1 flex items-center justify-between border-t border-border/60 pt-2 px-1">
-              <div className="flex items-center gap-1.5">
-                {!isMini && (
-                  <button
-                    type="button"
-                    onClick={() => setUploadOpen((v) => !v)}
-                    title="Upload file or image"
-                    className={`flex size-8 items-center justify-center rounded-xl transition cursor-pointer ${
-                      uploadOpen
-                        ? "bg-neutral-200 dark:bg-neutral-700 text-neutral-900 dark:text-neutral-100"
-                        : "text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100"
-                    }`}
-                  >
-                    <Plus className="size-4" />
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={toggleDictation}
-                  title={isDictating ? "Stop voice dictation" : "Voice dictation"}
-                  className={`flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-xs font-medium transition cursor-pointer ${
-                    isDictating
-                      ? "bg-rose-500 text-white"
-                      : "text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100"
-                  }`}
-                >
-                  <Mic className="size-3.5" />
-                  <span className="hidden sm:inline">
-                    {isDictating ? "Listening…" : "Dictate"}
-                  </span>
-                </button>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <span className="hidden text-[11px] text-neutral-400 dark:text-neutral-500 sm:inline">
-                  Enter to send · Shift+Enter for newline
-                </span>
-
-                {status !== "ready" ? (
-                  <button
-                    type="button"
-                    onClick={stopGenerating}
-                    title="Stop generating"
-                    className="flex size-8 items-center justify-center rounded-xl bg-neutral-900 dark:bg-neutral-700 text-white hover:bg-neutral-700 dark:hover:bg-neutral-600 transition cursor-pointer shadow-sm"
-                  >
-                    <Square className="size-3 fill-white" />
-                  </button>
-                ) : (
-                  <button
-                    type="submit"
-                    disabled={!input.trim() && !attachment}
-                    className={`flex size-8 items-center justify-center rounded-xl transition cursor-pointer ${
-                      input.trim() || attachment
-                        ? "bg-black dark:bg-neutral-100 text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 shadow-sm"
-                        : "bg-neutral-100 dark:bg-neutral-800 text-neutral-400 dark:text-neutral-600 cursor-not-allowed"
-                    }`}
-                  >
-                    <ArrowUp className="size-4" />
-                  </button>
-                )}
-              </div>
-            </div>
-          </form>
-        </div>
+        )}
       </div>
     </div>
   );

@@ -512,19 +512,21 @@ export function DashboardLayout({
   loading = false,
   panelClassName,
   topBarClassName,
+  contentClassName,
 }: {
   crumbs?: { label: string; icon?: ReactNode }[];
   children: ReactNode;
   loading?: boolean;
   panelClassName?: string;
   topBarClassName?: string;
+  contentClassName?: string;
 }) {
   return (
     <div className="flex h-dvh overflow-hidden app-frame">
       <DashboardSidebar />
       <main className={`app-panel min-w-0 flex-1 overflow-y-auto transition-all duration-300 ease-in-out ${panelClassName ?? ""}`}>
         <TopBar crumbs={crumbs} className={topBarClassName ?? ""} />
-        <div className="mx-auto max-w-[1280px] px-4 pb-20 pt-4 sm:px-6 lg:px-8">
+        <div className={contentClassName ?? "mx-auto max-w-[1280px] px-4 pb-20 pt-4 sm:px-6 lg:px-8"}>
           {loading ? <PageSkeleton /> : children}
         </div>
       </main>

@@ -15,8 +15,11 @@ export const Route = createFileRoute("/api/chat")({
           });
         }
 
-        // Check if client requested streaming
-        const wantsStream = body.stream === true || request.headers.get("accept")?.includes("text/event-stream");
+        // Check if client requested streaming (skip Together stream if raw PDF needs Gemini multimodal)
+        const hasPdf = userMessages.some((m) => m.attachment?.mimeType === "application/pdf");
+        const wantsStream =
+          !hasPdf &&
+          (body.stream === true || request.headers.get("accept")?.includes("text/event-stream"));
         if (wantsStream) {
           try {
             const stream = await callTogetherAiStream(userMessages, 2048, 0.7);
