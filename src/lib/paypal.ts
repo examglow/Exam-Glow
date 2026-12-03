@@ -4,8 +4,7 @@
  */
 
 export const PAYPAL_CLIENT_ID =
-  (import.meta.env["VITE_PAYPAL_CLIENT_ID"] as string | undefined)?.trim() ||
-  "EL8rb4m_-Uhvve-tVfLR9ngyhp2roT36rmA3vcJLf7CwQumma8zSpqS3iRFC2eIHxc7V2yDrXpiOT9zG";
+  (import.meta.env["VITE_PAYPAL_CLIENT_ID"] as string | undefined)?.trim() || "";
 
 // ─── Currency ─────────────────────────────────────────────────────────────────
 
@@ -142,6 +141,13 @@ let _sdkPromise: Promise<void> | null = null;
 let _sdkCurrency: string | null = null;
 
 export function loadPayPalSDK(currency: string = "USD"): Promise<void> {
+  if (!PAYPAL_CLIENT_ID) {
+    return Promise.reject(new Error("MISSING_CLIENT_ID"));
+  }
+  if (PAYPAL_CLIENT_ID.startsWith("E")) {
+    return Promise.reject(new Error("SECRET_USED_AS_CLIENT_ID"));
+  }
+
   // If window.paypal is already available on page, use it immediately
   if (typeof window !== "undefined" && window.paypal?.Buttons) {
     return Promise.resolve();

@@ -199,7 +199,14 @@ function CheckoutPage() {
       setSdkReady(true);
     } catch (err) {
       console.error("Failed to load PayPal SDK:", err);
-      setSdkError("Unable to load PayPal checkout. Check your connection or ad-blocker and retry.");
+      const code = err instanceof Error ? err.message : "";
+      if (code === "MISSING_CLIENT_ID") {
+        setSdkError("PayPal Client ID is not configured. Set VITE_PAYPAL_CLIENT_ID (starts with 'A...') in your environment variables.");
+      } else if (code === "SECRET_USED_AS_CLIENT_ID") {
+        setSdkError("VITE_PAYPAL_CLIENT_ID is set to a PayPal Secret (starts with 'E'). Please use your PayPal Client ID (starts with 'A...').");
+      } else {
+        setSdkError("Unable to load PayPal checkout. Check your connection or ad-blocker and retry.");
+      }
     }
   }, [activateSubscription, currency, paypalAmount, paypalCurrency, plan.name]);
 
@@ -270,147 +277,109 @@ function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-dvh bg-background px-4 py-6 text-foreground sm:px-6 lg:px-8">
-      {/* Top Header */}
-      <div className="mx-auto flex max-w-4xl items-center justify-between pb-6 border-b border-border/60">
+    <div className="min-h-dvh bg-white dark:bg-[#09090b] text-neutral-900 dark:text-neutral-100 px-4 py-8 sm:px-6">
+      {/* Minimal Top Bar */}
+      <header className="mx-auto flex max-w-3xl items-center justify-between pb-8">
         <Link
           to="/pricing"
-          className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors"
         >
-          <ArrowLeft className="size-4" /> Change Plan
+          <ArrowLeft className="size-3.5" />
+          <span>Back</span>
         </Link>
 
-        <div className="flex items-center gap-2">
-          <img
-            src={logoMark}
-            alt="ExamGlow"
-            width={28}
-            height={28}
-            className="size-7 rounded-full bg-primary/10 p-0.5"
-          />
-          <span className="font-bold text-sm text-foreground">Secure Checkout</span>
+        <div className="flex items-center gap-2 text-xs font-medium text-neutral-500 dark:text-neutral-400">
+          <Lock className="size-3.5" />
+          <span>Secure Checkout</span>
         </div>
+      </header>
 
-        <span className="text-xs text-muted-foreground flex items-center gap-1">
-          <Lock className="size-3 text-emerald-500" /> 256-bit SSL
-        </span>
-      </div>
-
-      <div className="mx-auto grid max-w-4xl gap-8 py-8 sm:py-12 md:grid-cols-[1.1fr_0.9fr]">
-        {/* Left: Real-Time PayPal & Card Checkout */}
-        <div className="space-y-6">
-          <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-sm">
-            <div className="flex items-center justify-between pb-4 border-b border-border/60">
-              <div>
-                <h2 className="text-base font-bold text-foreground">
-                  Complete Payment
-                </h2>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Pay securely with PayPal or Debit / Credit Card
-                </p>
-              </div>
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <CreditCard className="size-4 text-primary" />
-                <span>PayPal &amp; Cards</span>
-              </div>
-            </div>
-
-            <div className="mt-6 space-y-4">
-              {paymentError && (
-                <div className="flex items-start gap-2.5 rounded-2xl border border-destructive/30 bg-destructive/10 p-3.5 text-xs text-destructive">
-                  <AlertCircle className="size-4 shrink-0 mt-0.5" />
-                  <span>{paymentError}</span>
-                </div>
-              )}
-
-              {sdkError && (
-                <div className="space-y-3 rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-xs text-destructive">
-                  <div className="flex items-start gap-2.5">
-                    <AlertCircle className="size-4 shrink-0 mt-0.5" />
-                    <span>{sdkError}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => void initPayPal()}
-                    className="rounded-xl bg-foreground px-4 py-2 text-xs font-semibold text-background hover:opacity-90 transition cursor-pointer"
-                  >
-                    Retry Loading PayPal
-                  </button>
-                </div>
-              )}
-
-              {(!sdkReady || isCapturing) && !sdkError && (
-                <div className="flex items-center justify-center gap-2.5 rounded-2xl border border-border/70 bg-muted/30 py-6 text-xs text-muted-foreground">
-                  <Loader2 className="size-4 animate-spin text-primary" />
-                  <span>
-                    {isCapturing
-                      ? "Finalizing your payment..."
-                      : "Loading secure PayPal & Card checkout..."}
-                  </span>
-                </div>
-              )}
-
-              {/* Official PayPal JS SDK Buttons Container */}
-              <div
-                ref={paypalContainerRef}
-                className={!sdkReady || isCapturing ? "hidden" : "min-h-[110px]"}
-              />
-
-              <div className="pt-2 flex items-center justify-center gap-2 text-[11px] text-muted-foreground">
-                <Lock className="size-3 text-emerald-500" />
-                <span>Encrypted checkout powered by PayPal · Instant Pro activation</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right: Order Summary */}
-        <div className="space-y-4">
-          <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Order Summary
-            </h3>
-
-            <div className="mt-4 pb-4 border-b border-border/60">
-              <div className="flex items-baseline justify-between">
-                <h4 className="text-base font-bold text-foreground">{plan.name}</h4>
-                <span className="text-lg font-black text-foreground">
-                  {currency ? formatPrice(planKey, currency) : "..."}
-                </span>
-              </div>
-              <p className="text-xs text-muted-foreground mt-0.5">{plan.period}</p>
-            </div>
-
-            <div className="mt-4 space-y-2.5 text-xs text-foreground/80">
-              <p className="font-semibold text-foreground text-[11px] uppercase tracking-wider">
-                Included in your plan:
-              </p>
-              {plan.features.map((feat, i) => (
-                <div key={i} className="flex items-start gap-2">
-                  <Check className="size-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                  <span>{feat}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 border-t border-border/60 pt-4 flex items-center justify-between text-sm font-bold">
-              <span>Total Due Today:</span>
-              <span className="text-lg font-black text-foreground">
+      <main className="mx-auto grid max-w-3xl gap-8 md:grid-cols-[1fr_1.15fr] items-start">
+        {/* Order Summary */}
+        <section className="space-y-6 pt-1">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wider text-neutral-400">
+              ExamGlow Premium
+            </p>
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="text-3xl font-semibold tracking-tight">
                 {currency ? formatPrice(planKey, currency) : "..."}
               </span>
+              <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                {plan.period}
+              </span>
             </div>
+            <p className="mt-1 text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              {plan.name}
+            </p>
           </div>
 
-          <div className="rounded-2xl border border-border/70 bg-muted/30 p-4 text-xs text-muted-foreground space-y-1.5">
-            <p className="font-semibold text-foreground flex items-center gap-1.5">
-              <ShieldCheck className="size-4 text-emerald-500" /> 100% Risk-Free Guarantee
-            </p>
-            <p className="leading-relaxed">
-              If ExamGlow doesn't help you understand your Cambridge topics faster and boost your test scores, contact support within 30 days for a full refund.
+          <ul className="space-y-2.5 border-t border-neutral-200 dark:border-neutral-800 pt-5 text-xs text-neutral-600 dark:text-neutral-400">
+            {plan.features.slice(0, 4).map((feat, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <Check className="size-3.5 text-neutral-900 dark:text-white shrink-0 mt-0.5" />
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center justify-between border-t border-neutral-200 dark:border-neutral-800 pt-4 text-sm font-medium">
+            <span className="text-neutral-500 dark:text-neutral-400">Total due today</span>
+            <span>{currency ? formatPrice(planKey, currency) : "..."}</span>
+          </div>
+        </section>
+
+        {/* Payment Card */}
+        <section className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-[#111113] p-6">
+          <h1 className="text-sm font-semibold">Payment</h1>
+          <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+            Pay with PayPal or debit/credit card
+          </p>
+
+          <div className="mt-5 space-y-4">
+            {paymentError && (
+              <div className="flex items-start gap-2 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 p-3 text-xs text-red-600 dark:text-red-400">
+                <AlertCircle className="size-4 shrink-0 mt-0.5" />
+                <span>{paymentError}</span>
+              </div>
+            )}
+
+            {sdkError && (
+              <div className="space-y-3 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 p-4 text-xs text-red-600 dark:text-red-400">
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="size-4 shrink-0 mt-0.5" />
+                  <span>{sdkError}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void initPayPal()}
+                  className="rounded-lg bg-neutral-900 dark:bg-white px-3.5 py-2 text-xs font-medium text-white dark:text-neutral-900 hover:opacity-90 transition cursor-pointer"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
+
+            {(!sdkReady || isCapturing) && !sdkError && (
+              <div className="flex items-center justify-center gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 py-8 text-xs text-neutral-500">
+                <Loader2 className="size-4 animate-spin" />
+                <span>
+                  {isCapturing ? "Confirming payment..." : "Loading PayPal..."}
+                </span>
+              </div>
+            )}
+
+            <div
+              ref={paypalContainerRef}
+              className={!sdkReady || isCapturing ? "hidden" : "min-h-[100px]"}
+            />
+
+            <p className="pt-1 text-center text-[11px] text-neutral-400">
+              Cancel anytime · 30-day money-back guarantee
             </p>
           </div>
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }
