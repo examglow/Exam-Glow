@@ -167,6 +167,7 @@ function CheckoutPage() {
     setPaymentError(null);
     setSdkReady(false);
 
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
     try {
       let runtimeClientId: string | undefined;
       if (!import.meta.env["VITE_PAYPAL_CLIENT_ID"]) {
@@ -179,9 +180,14 @@ function CheckoutPage() {
         } catch {}
       }
 
-      const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error("PAYPAL_TIMEOUT")), 12000)
-      );
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        timeoutId = setTimeout(() => {
+          if (paypalContainerRef.current && paypalContainerRef.current.children.length > 0) {
+            return;
+          }
+          reject(new Error("PAYPAL_TIMEOUT"));
+        }, 25000);
+      });
 
       await Promise.race([loadPayPalSDK(paypalCurrency, runtimeClientId), timeoutPromise]);
       if (!window.paypal?.Buttons || !paypalContainerRef.current) {
@@ -190,56 +196,70 @@ function CheckoutPage() {
       }
 
       paypalContainerRef.current.innerHTML = "";
-      await Promise.race([
-        window.paypal
-          .Buttons({
-            style: {
-              layout: "vertical",
-              color: "blue",
-              shape: "pill",
-              label: "paypal",
-              height: 45,
-            },
-            createOrder: (_data, actions) =>
-              actions.order.create({
-                purchase_units: [
-                  {
-                    description: `ExamGlow Premium — ${plan.name}`,
-                    amount: {
-                      currency_code: paypalCurrency,
-                      value: paypalAmount,
-                    },
-                  },
-                ],
-              }),
-            onApprove: async (data, actions) => {
-              setIsCapturing(true);
-              setPaymentError(null);
-              try {
-                await actions.order.capture();
-                await activateSubscription(data.orderID);
-              } catch (err) {
-                console.error("PayPal capture failed:", err);
-                setIsCapturing(false);
-                setPaymentError("Payment could not be captured. Please try again.");
-              }
-            },
-            onCancel: () => {
-              setIsCapturing(false);
-              setPaymentError("Payment was cancelled. You can try again whenever you're ready.");
-            },
-            onError: (err) => {
-              console.error("PayPal error:", err);
-              setIsCapturing(false);
-              setPaymentError("PayPal encountered an error processing your payment. Please try again.");
-            },
-          })
-          .render(paypalContainerRef.current),
-        timeoutPromise,
-      ]);
+      const buttons = window.paypal.Buttons({
+        style: {
+          layout: "vertical",
+          color: "blue",
+          shape: "pill",
+          label: "paypal",
+          height: 45,
+        },
+        createOrder: (_data, actions) =>
+          actions.order.create({
+            purchase_units: [
+              {
+                description: `ExamGlow Premium — ${plan.name}`,
+                amount: {
+                  currency_code: paypalCurrency,
+                  value: paypalAmount,
+                },
+              },
+            ],
+          }),
+        onApprove: async (data, actions) => {
+          setIsCapturing(true);
+          setPaymentError(null);
+          try {
+            await actions.order.capture();
+            await activateSubscription(data.orderID);
+          } catch (err) {
+            console.error("PayPal capture failed:", err);
+            setIsCapturing(false);
+            setPaymentError("Payment could not be captured. Please try again.");
+          }
+        },
+        onCancel: () => {
+          setIsCapturing(false);
+          setPaymentError("Payment was cancelled. You can try again whenever you're ready.");
+        },
+        onError: (err) => {
+          console.error("PayPal error:", err);
+          setIsCapturing(false);
+          setPaymentError("PayPal encountered an error processing your payment. Please try again.");
+        },
+      });
 
-      setSdkReady(true);
+      // Mark ready as soon as PayPal injects its iframe into the container
+      const renderObserver = new MutationObserver(() => {
+        if (paypalContainerRef.current && paypalContainerRef.current.children.length > 0) {
+          setSdkReady(true);
+          setSdkError(null);
+        }
+      });
+      renderObserver.observe(paypalContainerRef.current, { childList: true });
+
+      try {
+        await Promise.race([buttons.render(paypalContainerRef.current), timeoutPromise]);
+        setSdkReady(true);
+      } finally {
+        renderObserver.disconnect();
+      }
     } catch (err) {
+      if (paypalContainerRef.current && paypalContainerRef.current.children.length > 0) {
+        setSdkReady(true);
+        setSdkError(null);
+        return;
+      }
       console.error("Failed to load PayPal SDK:", err);
       const code = err instanceof Error ? err.message : "";
       if (code === "MISSING_CLIENT_ID") {
@@ -251,6 +271,8 @@ function CheckoutPage() {
       } else {
         setSdkError("Unable to load PayPal checkout. Check your connection or ad-blocker and retry.");
       }
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
     }
   }, [activateSubscription, paypalAmount, paypalCurrency, plan.name]);
 
