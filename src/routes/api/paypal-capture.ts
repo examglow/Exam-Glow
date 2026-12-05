@@ -21,19 +21,27 @@ async function getAccessToken(clientId: string, secret: string): Promise<string>
  * Captures an approved PayPal order. Called after the user fills in
  * card details and PayPal Card Fields approves the transaction.
  */
+async function getEnvVar(key: string): Promise<string> {
+  const fromProcess = (process.env[key] as string | undefined)?.trim();
+  if (fromProcess) return fromProcess;
+  try {
+    const cf = await import("cloudflare:workers");
+    const val = (cf.env as Record<string, unknown> | undefined)?.[key];
+    if (typeof val === "string" && val.trim()) return val.trim();
+  } catch {}
+  return "";
+}
+
 export const Route = createFileRoute("/api/paypal-capture")({
   server: {
     handlers: {
       POST: async ({ request }) => {
         const headers = { "content-type": "application/json" };
 
-        const clientId =
-          (process.env["VITE_PAYPAL_CLIENT_ID"] as string | undefined) ??
-          "EL8rb4m_-Uhvve-tVfLR9ngyhp2roT36rmA3vcJLf7CwQumma8zSpqS3iRFC2eIHxc7V2yDrXpiOT9zG";
-        const secret =
-          (process.env["PAYPAL_CLIENT_SECRET"] as string | undefined) ?? "";
+        const clientId = await getEnvVar("VITE_PAYPAL_CLIENT_ID");
+        const secret = await getEnvVar("PAYPAL_CLIENT_SECRET");
 
-        if (!secret) {
+        if (!clientId || !secret) {
           return new Response(
             JSON.stringify({ error: "PayPal secret not configured." }),
             { status: 500, headers },

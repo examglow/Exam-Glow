@@ -204,8 +204,19 @@ function CheckoutPage() {
           label: "paypal",
           height: 45,
         },
-        createOrder: (_data, actions) =>
-          actions.order.create({
+        createOrder: async (_data, actions) => {
+          try {
+            const res = await fetch("/api/paypal-order", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ planId: planKey, currency: paypalCurrency }),
+            });
+            if (res.ok) {
+              const json = (await res.json()) as { id?: string };
+              if (json.id) return json.id;
+            }
+          } catch {}
+          return actions.order.create({
             purchase_units: [
               {
                 description: `ExamGlow Premium — ${plan.name}`,
@@ -215,11 +226,21 @@ function CheckoutPage() {
                 },
               },
             ],
-          }),
+          });
+        },
         onApprove: async (data, actions) => {
           setIsCapturing(true);
           setPaymentError(null);
           try {
+            const capRes = await fetch("/api/paypal-capture", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ orderId: data.orderID }),
+            });
+            if (capRes.ok) {
+              await activateSubscription(data.orderID);
+              return;
+            }
             await actions.order.capture();
             await activateSubscription(data.orderID);
           } catch (err) {

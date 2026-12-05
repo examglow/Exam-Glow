@@ -22,6 +22,8 @@ interface AppLayoutContextValue {
   sendMessage: (text: string) => Promise<void>;
   clearMessages: () => void;
   isAiLoading: boolean;
+  drawerWidth: number;
+  setDrawerWidth: (width: number) => void;
 }
 
 const AppLayoutContext = createContext<AppLayoutContextValue | null>(null);
@@ -56,6 +58,22 @@ export function AppLayoutProvider({ children }: { children: ReactNode }) {
   const [chatOpen, setChatOpenState] = useState(false);
   const [manualSidebarCollapsed, setManualSidebarCollapsed] = useState(false);
   const [isAiLoading, setIsAiLoading] = useState(false);
+  const [drawerWidth, setDrawerWidthState] = useState<number>(() => {
+    if (typeof window === "undefined") return 400;
+    try {
+      const saved = Number(localStorage.getItem("examglow.ai_drawer_width"));
+      if (saved >= 320 && saved <= 760) return saved;
+    } catch {}
+    return 400;
+  });
+
+  const setDrawerWidth = (width: number) => {
+    const clamped = Math.max(320, Math.min(760, Math.round(width)));
+    setDrawerWidthState(clamped);
+    try {
+      localStorage.setItem("examglow.ai_drawer_width", String(clamped));
+    } catch {}
+  };
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -186,6 +204,8 @@ export function AppLayoutProvider({ children }: { children: ReactNode }) {
         sendMessage,
         clearMessages,
         isAiLoading,
+        drawerWidth,
+        setDrawerWidth,
       }}
     >
       {children}
@@ -209,6 +229,8 @@ export function useAppLayout() {
       sendMessage: async () => {},
       clearMessages: () => {},
       isAiLoading: false,
+      drawerWidth: 400,
+      setDrawerWidth: () => {},
     };
   }
   return ctx;
