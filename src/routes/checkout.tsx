@@ -92,7 +92,7 @@ function CheckoutPage() {
   const planKey = PLANS[searchPlan] ? searchPlan : "termly";
   const plan = PLANS[planKey]!;
 
-  const [currency, setCurrency] = useState<CurrencyInfo | null>(null);
+  const [currency, setCurrency] = useState<CurrencyInfo>(CURRENCIES["USD"]);
   const [sdkReady, setSdkReady] = useState(false);
   const [sdkError, setSdkError] = useState<string | null>(null);
   const [paymentError, setPaymentError] = useState<string | null>(null);
@@ -102,19 +102,20 @@ function CheckoutPage() {
   const paypalContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    detectCurrency().then(setCurrency);
+    detectCurrency().then((detected) => {
+      if (detected.code !== "USD") setCurrency(detected);
+    });
   }, []);
 
-  const paypalCurrency =
-    currency && PAYPAL_SUPPORTED_CURRENCIES.has(currency.code) ? currency.code : "USD";
-  const paypalAmount =
-    currency && PAYPAL_SUPPORTED_CURRENCIES.has(currency.code)
-      ? convertPrice(planKey, currency)
-      : convertPrice(planKey, CURRENCIES["USD"]);
+  const paypalCurrency = PAYPAL_SUPPORTED_CURRENCIES.has(currency.code) ? currency.code : "USD";
+  const paypalAmount = PAYPAL_SUPPORTED_CURRENCIES.has(currency.code)
+    ? convertPrice(planKey, currency)
+    : convertPrice(planKey, CURRENCIES["USD"]);
 
   const activateSubscription = useCallback(
-    (capturedOrderId?: string) => {
-      const expiry = new Date(Date.now() + plan.days * 24 * 60 * 60 * 1000).toISOString();
+    async (capturedOrderId?: string) => {
+      const renewalDue = Date.now() + plan.days * 24 * 60 * 60 * 1000;
+      const expiry = new Date(renewalDue).toISOString();
       saveProfile({ plan: planKey as Parameters<typeof saveProfile>[0]["plan"] });
       if (typeof window !== "undefined") {
         try {
@@ -130,6 +131,30 @@ function CheckoutPage() {
           );
         } catch {}
       }
+
+      // Persist paid plan in the backend database so the user never loses it
+      try {
+        const prof = readProfile();
+        const sub =
+          typeof window !== "undefined" ? window.localStorage.getItem("examglow.google_sub") : null;
+        if (prof.email || sub) {
+          await fetch("/api/account-plan", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              email: prof.email || undefined,
+              sub: sub || undefined,
+              plan: planKey,
+              renewalDue,
+              autoRenew: true,
+              orderId: capturedOrderId ?? undefined,
+            }),
+          });
+        }
+      } catch (err) {
+        console.warn("Failed to persist paid plan to database:", err);
+      }
+
       if (capturedOrderId) setOrderId(capturedOrderId);
       setIsCapturing(false);
       setSuccess(true);
@@ -138,7 +163,6 @@ function CheckoutPage() {
   );
 
   const initPayPal = useCallback(async () => {
-    if (!currency) return;
     setSdkError(null);
     setPaymentError(null);
     setSdkReady(false);
@@ -155,57 +179,64 @@ function CheckoutPage() {
         } catch {}
       }
 
-      await loadPayPalSDK(paypalCurrency, runtimeClientId);
+      const timeoutPromise = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("PAYPAL_TIMEOUT")), 12000)
+      );
+
+      await Promise.race([loadPayPalSDK(paypalCurrency, runtimeClientId), timeoutPromise]);
       if (!window.paypal?.Buttons || !paypalContainerRef.current) {
         setSdkError("PayPal checkout could not be initialized. Please retry.");
         return;
       }
 
       paypalContainerRef.current.innerHTML = "";
-      await window.paypal
-        .Buttons({
-          style: {
-            layout: "vertical",
-            color: "blue",
-            shape: "pill",
-            label: "paypal",
-            height: 45,
-          },
-          createOrder: (_data, actions) =>
-            actions.order.create({
-              purchase_units: [
-                {
-                  description: `ExamGlow Premium — ${plan.name}`,
-                  amount: {
-                    currency_code: paypalCurrency,
-                    value: paypalAmount,
+      await Promise.race([
+        window.paypal
+          .Buttons({
+            style: {
+              layout: "vertical",
+              color: "blue",
+              shape: "pill",
+              label: "paypal",
+              height: 45,
+            },
+            createOrder: (_data, actions) =>
+              actions.order.create({
+                purchase_units: [
+                  {
+                    description: `ExamGlow Premium — ${plan.name}`,
+                    amount: {
+                      currency_code: paypalCurrency,
+                      value: paypalAmount,
+                    },
                   },
-                },
-              ],
-            }),
-          onApprove: async (data, actions) => {
-            setIsCapturing(true);
-            setPaymentError(null);
-            try {
-              await actions.order.capture();
-              activateSubscription(data.orderID);
-            } catch (err) {
-              console.error("PayPal capture failed:", err);
+                ],
+              }),
+            onApprove: async (data, actions) => {
+              setIsCapturing(true);
+              setPaymentError(null);
+              try {
+                await actions.order.capture();
+                await activateSubscription(data.orderID);
+              } catch (err) {
+                console.error("PayPal capture failed:", err);
+                setIsCapturing(false);
+                setPaymentError("Payment could not be captured. Please try again.");
+              }
+            },
+            onCancel: () => {
               setIsCapturing(false);
-              setPaymentError("Payment could not be captured. Please try again.");
-            }
-          },
-          onCancel: () => {
-            setIsCapturing(false);
-            setPaymentError("Payment was cancelled. You can try again whenever you're ready.");
-          },
-          onError: (err) => {
-            console.error("PayPal error:", err);
-            setIsCapturing(false);
-            setPaymentError("PayPal encountered an error processing your payment. Please try again.");
-          },
-        })
-        .render(paypalContainerRef.current);
+              setPaymentError("Payment was cancelled. You can try again whenever you're ready.");
+            },
+            onError: (err) => {
+              console.error("PayPal error:", err);
+              setIsCapturing(false);
+              setPaymentError("PayPal encountered an error processing your payment. Please try again.");
+            },
+          })
+          .render(paypalContainerRef.current),
+        timeoutPromise,
+      ]);
 
       setSdkReady(true);
     } catch (err) {
@@ -215,17 +246,19 @@ function CheckoutPage() {
         setSdkError("PayPal Client ID is not configured. Set VITE_PAYPAL_CLIENT_ID in your environment variables.");
       } else if (code === "SECRET_USED_AS_CLIENT_ID") {
         setSdkError("VITE_PAYPAL_CLIENT_ID is set to a PayPal Secret (starts with 'E'). Please use your PayPal Client ID instead.");
+      } else if (code === "PAYPAL_TIMEOUT") {
+        setSdkError("PayPal took too long to respond. Please check your connection or ad-blocker and retry.");
       } else {
         setSdkError("Unable to load PayPal checkout. Check your connection or ad-blocker and retry.");
       }
     }
-  }, [activateSubscription, currency, paypalAmount, paypalCurrency, plan.name]);
+  }, [activateSubscription, paypalAmount, paypalCurrency, plan.name]);
 
   useEffect(() => {
-    if (currency && !success) {
+    if (!success) {
       void initPayPal();
     }
-  }, [currency, initPayPal, success]);
+  }, [initPayPal, success]);
 
   if (success) {
     return (
@@ -372,7 +405,7 @@ function CheckoutPage() {
             )}
 
             {(!sdkReady || isCapturing) && !sdkError && (
-              <div className="flex items-center justify-center gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 py-8 text-xs text-neutral-500">
+              <div className="flex items-center justify-center gap-2 rounded-xl border border-neutral-200 dark:border-neutral-800 py-4 text-xs text-neutral-500">
                 <Loader2 className="size-4 animate-spin" />
                 <span>
                   {isCapturing ? "Confirming payment..." : "Loading PayPal..."}
@@ -382,7 +415,7 @@ function CheckoutPage() {
 
             <div
               ref={paypalContainerRef}
-              className={!sdkReady || isCapturing ? "hidden" : "min-h-[100px]"}
+              className={isCapturing ? "opacity-50 pointer-events-none min-h-[110px]" : "min-h-[110px]"}
             />
 
             <p className="pt-1 text-center text-[11px] text-neutral-400">

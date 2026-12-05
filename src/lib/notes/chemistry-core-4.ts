@@ -37,7 +37,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
           "Describe a chemical test to show that a liquid contains water.",
           "Explain why chlorine is added to domestic water supplies.",
         ],
-        figure: "![Chemical Tests & Treatment of Water](/notes/chemistry/chem-core-36-water-tests-treatment.svg)",
       },
       {
         title: "Air Quality and Pollutants",
@@ -72,7 +71,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
           "State the percentage of nitrogen and oxygen in clean, dry air.",
           "Name two air pollutants that contribute to acid rain and state their sources.",
         ],
-        figure: "![Clean Air Composition & Key Pollutants](/notes/chemistry/chem-core-37-air-composition-pollutants.svg)",
       },
     ],
   },
@@ -112,7 +110,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
           "Name the property used to separate crude oil into fractions.",
           "List three petroleum fractions and state one use for each.",
         ],
-        figure: "![Fractional Distillation of Petroleum](/notes/chemistry/chem-core-38-fractional-distillation.svg)",
       },
       {
         title: "Combustion of Hydrocarbon Fuels",
@@ -136,7 +133,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
           "Write a balanced equation for the complete combustion of propane ($\\text{C}_3\\text{H}_8$).",
           "Explain why incomplete combustion of fuels in gas heaters is hazardous.",
         ],
-        figure: "![Complete vs Incomplete Combustion](/notes/chemistry/chem-core-39-combustion-fuels.svg)",
       },
     ],
   },
@@ -170,7 +166,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
         recap: [
           "State the general formula for alkanes and draw the displayed formula of propane.",
         ],
-        figure: "![Alkanes: Saturated Hydrocarbons](/notes/chemistry/chem-core-40-alkanes-core.svg)",
       },
       {
         title: "Alkenes and Cracking",
@@ -198,7 +193,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
           "Describe a chemical test to distinguish between ethane and ethene.",
           "State the conditions required for catalytic cracking.",
         ],
-        figure: "![Alkenes (C=C) & Cracking](/notes/chemistry/chem-core-41-alkenes-cracking-core.svg)",
       },
     ],
   },
@@ -234,7 +228,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
           "Write the word and symbol equation for the fermentation of glucose.",
           "State two commercial uses of ethanol.",
         ],
-        figure: "![Ethanol (C₂H₅OH): Uses & Production](/notes/chemistry/chem-core-42-ethanol-core.svg)",
       },
       {
         title: "Ethanoic Acid (Carboxylic Acids)",
@@ -257,7 +250,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
           "Draw the displayed formula of ethanoic acid.",
           "Name the gas evolved when ethanoic acid reacts with magnesium carbonate.",
         ],
-        figure: "![Ethanoic Acid (CH₃COOH)](/notes/chemistry/chem-core-43-ethanoic-acid-core.svg)",
       },
     ],
   },
@@ -288,7 +280,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
           "Define the terms monomer and polymer.",
           "Draw the repeat unit for poly(ethene).",
         ],
-        figure: "![Addition Polymers & Everyday Uses](/notes/chemistry/chem-core-44-polymers-core.svg)",
       },
       {
         title: "Plastics and Environmental Challenges",
@@ -309,7 +300,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
         recap: [
           "State two environmental issues associated with the disposal of plastics.",
         ],
-        figure: "![Environmental Impact of Plastics](/notes/chemistry/chem-core-45-plastics-environment.svg)",
       },
     ],
   },
@@ -342,7 +332,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
         recap: [
           "Name the most suitable piece of apparatus to measure exactly $25.0\\,\\text{cm}^3$ of acid.",
         ],
-        figure: "![Laboratory Measurement Apparatus](/notes/chemistry/chem-core-46-lab-apparatus.svg)",
       },
       {
         title: "Separation and Purification Techniques",
@@ -364,7 +353,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
           "Name the method used to separate pure water from seawater.",
           "Explain why the baseline in paper chromatography must be drawn in pencil.",
         ],
-        figure: "![Separation & Purification Techniques](/notes/chemistry/chem-core-47-separation-techniques.svg)",
       },
     ],
   },
@@ -403,7 +391,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
           "State the flame test colour for: (a) sodium, (b) potassium, (c) copper(II).",
           "Describe how to test for the ammonium ion in solution.",
         ],
-        figure: "![Flame Tests & Cation Precipitates](/notes/chemistry/chem-core-48-flame-tests-cations.svg)",
       },
       {
         title: "Tests for Anions and Gases",
@@ -432,7 +419,6 @@ export const CHEMISTRY_CORE_PART4: Chapter[] = [
           "Describe the test for: (a) chloride ions, (b) sulfate ions.",
           "State the test and result for: (a) hydrogen gas, (b) chlorine gas.",
         ],
-        figure: "![Tests for Anions & Common Gases](/notes/chemistry/chem-core-49-anions-gases-core.svg)",
       },
     ],
   },

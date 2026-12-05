@@ -23,11 +23,22 @@ async function getAccessToken(clientId: string, secret: string): Promise<string>
  * Creates a PayPal order server-side and returns the order ID to the frontend.
  * The frontend uses this ID to initialise PayPal Card Fields.
  */
+async function getEnvVar(key: string): Promise<string> {
+  const fromProcess = (process.env[key] as string | undefined)?.trim();
+  if (fromProcess) return fromProcess;
+  try {
+    const cf = await import("cloudflare:workers");
+    const val = (cf.env as Record<string, unknown> | undefined)?.[key];
+    if (typeof val === "string" && val.trim()) return val.trim();
+  } catch {}
+  return "";
+}
+
 export const Route = createFileRoute("/api/paypal-order")({
   server: {
     handlers: {
       GET: async () => {
-        const clientId = (process.env["VITE_PAYPAL_CLIENT_ID"] as string | undefined)?.trim() ?? "";
+        const clientId = await getEnvVar("VITE_PAYPAL_CLIENT_ID");
         return new Response(JSON.stringify({ clientId }), {
           headers: { "content-type": "application/json", "cache-control": "no-store" },
         });
@@ -35,10 +46,8 @@ export const Route = createFileRoute("/api/paypal-order")({
       POST: async ({ request }) => {
         const headers = { "content-type": "application/json" };
 
-        const clientId =
-          (process.env["VITE_PAYPAL_CLIENT_ID"] as string | undefined)?.trim() ?? "";
-        const secret =
-          (process.env["PAYPAL_CLIENT_SECRET"] as string | undefined) ?? "";
+        const clientId = await getEnvVar("VITE_PAYPAL_CLIENT_ID");
+        const secret = await getEnvVar("PAYPAL_CLIENT_SECRET");
 
         if (!clientId || !secret) {
           return new Response(

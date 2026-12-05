@@ -3,7 +3,7 @@ import { useState, type FormEvent, useEffect } from "react";
 import { useNavigate } from "@tanstack/react-router";
 
 import { AuthLayout } from "@/components/auth-layout";
-import { saveProfile } from "@/lib/onboarding";
+import { saveProfile, readProfile, syncGoogleAccountPlan } from "@/lib/onboarding";
 import { isLoggedIn, markLoggedIn } from "@/lib/auth";
 
 export const Route = createFileRoute("/login")({
@@ -34,17 +34,19 @@ function LoginPage() {
     }
   }, [navigate]);
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!email.trim()) {
       setError("Please enter your email address.");
       return;
     }
+    const existing = readProfile();
     saveProfile({
       name: email.split("@")[0] || "Student",
       email: email.trim(),
-      plan: "free",
+      plan: existing.plan && existing.plan !== "free" ? existing.plan : "free",
     });
+    await syncGoogleAccountPlan(email.trim()).catch(() => {});
     try {
       if (typeof window !== "undefined") {
         window.localStorage.setItem("examglow.auth_method", "email");

@@ -48,7 +48,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "Describe the arrangement and motion of particles in a liquid compared to a gas.",
           "State the name of the change of state when solid iodine turns directly into a purple vapour.",
         ],
-        figure: "![States of Matter & Changes of State](/notes/chemistry/chem-core-01-states-of-matter.svg)",
       },
       {
         title: "Diffusion",
@@ -70,7 +69,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "Define the term diffusion.",
           "Explain why diffusion is much faster in air than in water.",
         ],
-        figure: "![Diffusion in Gases & Liquids](/notes/chemistry/chem-core-02-diffusion-bromine.svg)",
       },
     ],
   },
@@ -111,7 +109,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "Distinguish between an element and a compound.",
           "State two physical differences between a mixture of iron and sulfur and the compound iron(II) sulfide.",
         ],
-        figure: "![Elements, Compounds & Mixtures](/notes/chemistry/chem-core-03-elements-compounds-mixtures.svg)",
       },
     ],
   },
@@ -145,7 +142,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "State the relative charge and relative mass of: (a) a proton, (b) a neutron, (c) an electron.",
           "Explain why atoms are electrically neutral.",
         ],
-        figure: "![Structure of the Atom](/notes/chemistry/chem-core-04-atom-structure-core.svg)",
       },
       {
         title: "Proton Number and Nucleon Number",
@@ -165,7 +161,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
         recap: [
           "Deduce the number of protons, neutrons, and electrons in an atom of $^{35}_{17}\\text{Cl}$.",
         ],
-        figure: "![Proton Number (Z) & Nucleon Number (A)](/notes/chemistry/chem-core-05-proton-nucleon-number.svg)",
       },
       {
         title: "Electronic Configuration",
@@ -194,7 +189,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "Write the electronic configuration for: (a) oxygen ($Z=8$), (b) magnesium ($Z=12$), (c) potassium ($Z=19$).",
           "Explain what the group number of an element tells you about its electronic structure.",
         ],
-        figure: "![Electronic Configuration (2, 8, 8 Rule)](/notes/chemistry/chem-core-06-electron-config-288.svg)",
       },
     ],
   },
@@ -228,7 +222,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "Define the term isotopes.",
           "Explain why $^{35}_{17}\\text{Cl}$ and $^{37}_{17}\\text{Cl}$ have identical chemical reactions.",
         ],
-        figure: "![Isotopes: Carbon-12 vs Carbon-14](/notes/chemistry/chem-core-07-isotopes-carbon.svg)",
       },
     ],
   },
@@ -264,7 +257,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "State the charge and electron configuration of: (a) a sodium ion, (b) an oxide ion.",
           "Explain why magnesium forms an ion with a $2+$ charge.",
         ],
-        figure: "![Formation of Cations (+) & Anions (−)](/notes/chemistry/chem-core-08-ion-formation.svg)",
       },
       {
         title: "Ionic Bonding and Properties",
@@ -290,7 +282,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "Define the term ionic bond.",
           "Explain why sodium chloride conducts electricity when molten but not when solid.",
         ],
-        figure: "![Ionic Bonding & Properties of Salts](/notes/chemistry/chem-core-09-ionic-properties-core.svg)",
       },
     ],
   },
@@ -326,7 +317,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "Define a covalent bond.",
           "State how many pairs of electrons are shared in a molecule of methane ($\\text{CH}_4$).",
         ],
-        figure: "![Covalent Bonding in Simple Molecules](/notes/chemistry/chem-core-10-covalent-simple-core.svg)",
       },
       {
         title: "Properties of Simple Covalent Substances",
@@ -347,7 +337,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "Explain why oxygen ($\\text{O}_2$) has a very low boiling point.",
           "State why liquid water does not conduct electricity well.",
         ],
-        figure: "![Why Simple Molecules Have Low Boiling Points](/notes/chemistry/chem-core-11-simple-molecular-props.svg)",
       },
     ],
   },
@@ -388,7 +377,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "Explain why graphite conducts electricity while diamond does not.",
           "Describe how the structure of graphite makes it suitable for use as a solid lubricant.",
         ],
-        figure: "![Diamond vs Graphite (Allotropes of Carbon)](/notes/chemistry/chem-core-12-diamond-graphite-core.svg)",
       },
       {
         title: "Metallic Bonding",
@@ -411,7 +399,6 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
           "Describe metallic bonding in terms of ions and electrons.",
           "Explain why copper is malleable and a good conductor of electricity.",
         ],
-        figure: "![Metallic Bonding & Properties](/notes/chemistry/chem-core-13-metallic-core.svg)",
       },
     ],
   },

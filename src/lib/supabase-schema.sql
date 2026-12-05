@@ -19,3 +19,20 @@ alter table public.examglow_accounts enable row level security;
 
 create policy "allow_all" on public.examglow_accounts
   for all using (true) with check (true);
+
+-- Paid subscription records (persists paid plans across devices and logins)
+create table if not exists public.paid_users (
+  account_key  text primary key,          -- email (lowercased) or Google sub
+  email        text,
+  sub          text,
+  plan         text not null default 'free',
+  renewal_due  bigint,
+  auto_renew   boolean not null default true,
+  order_id     text,
+  updated_at   bigint not null
+);
+
+alter table public.paid_users enable row level security;
+
+create policy "allow_all_paid" on public.paid_users
+  for all using (true) with check (true);
