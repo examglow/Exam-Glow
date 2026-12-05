@@ -40,6 +40,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
         recap: [
           "Write the ionic equation with state symbols for the reaction between zinc and dilute hydrochloric acid.",
         ],
+        figure: "![Constructing Net Ionic Equations](/notes/chemistry/chem-ext-09-ionic-equations.svg)",
       },
     ],
   },
@@ -70,6 +71,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
         recap: [
           "Calculate the mass of $0.40\\,\\text{mol}$ of sodium hydroxide ($\\text{NaOH}$, $M_r = 40$).",
         ],
+        figure: "![The Mole and Molar Mass Formula Triangle](/notes/chemistry/chem-ext-10-mole-molar-mass.svg)",
       },
       {
         title: "Molar Gas Volume and Solution Concentrations",
@@ -93,6 +95,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
         recap: [
           "Calculate the concentration in $\\text{mol/dm}^3$ when $10.6\\,\\text{g}$ of $\\text{Na}_2\\text{CO}_3$ ($M_r = 106$) is dissolved in $250\\,\\text{cm}^3$ of water.",
         ],
+        figure: "![Molar Gas Volume & Solution Concentration](/notes/chemistry/chem-ext-11-gas-volume-concentration.svg)",
       },
       {
         title: "Empirical and Molecular Formulae",
@@ -121,6 +124,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
         recap: [
           "A compound contains $40.0\\%$ C, $6.7\\%$ H, and $53.3\\%$ O by mass. Determine its empirical formula. If $M_r = 60$, deduce its molecular formula.",
         ],
+        figure: "![Empirical and Molecular Formulae](/notes/chemistry/chem-ext-12-empirical-molecular-formula.svg)",
       },
       {
         title: "Percentage Yield and Percentage Purity",
@@ -142,6 +146,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
         recap: [
           "Heating $20.0\\,\\text{g}$ of $\\text{CaCO}_3$ ($M_r = 100$) produced $8.4\\,\\text{g}$ of $\\text{CaO}$ ($M_r = 56$). Calculate the percentage yield.",
         ],
+        figure: "![Percentage Yield vs Percentage Purity](/notes/chemistry/chem-ext-13-yield-and-purity.svg)",
       },
     ],
   },
@@ -177,6 +182,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
         recap: [
           "Write the ionic half-equations at the cathode and anode during the electrolysis of concentrated aqueous sodium chloride.",
         ],
+        figure: "![Principles of Electrolysis Cell](/notes/chemistry/chem-ext-14-electrolysis-cell.svg)",
       },
       {
         title: "Hydrogen–Oxygen Fuel Cells",
@@ -205,6 +211,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
           "Write the overall equation for a hydrogen-oxygen fuel cell.",
           "State two advantages and one disadvantage of using fuel cells in vehicles compared to petrol engines.",
         ],
+        figure: "![Hydrogen-Oxygen Fuel Cell](/notes/chemistry/chem-ext-15-hydrogen-fuel-cell.svg)",
       },
     ],
   },
@@ -240,6 +247,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
         recap: [
           "Sketch and label an energy profile diagram for an exothermic reaction, showing reactants, products, $\\Delta H$, and $E_a$.",
         ],
+        figure: "![Reaction Pathway Diagrams (Exothermic vs Endothermic)](/notes/chemistry/chem-ext-16-reaction-pathway.svg)",
       },
       {
         title: "Bond Energy Calculations",
@@ -271,6 +279,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
         recap: [
           "Calculate $\\Delta H$ for: $\\text{H}_2 + \\text{Cl}_2 \\to 2\\text{HCl}$ using: $\\text{H}-\\text{H} = 436$, $\\text{Cl}-\\text{Cl} = 242$, $\\text{H}-\\text{Cl} = 431\\,\\text{kJ/mol}$.",
         ],
+        figure: "![Bond Energy Calculations](/notes/chemistry/chem-ext-17-bond-energy-calc.svg)",
       },
     ],
   },
@@ -313,6 +322,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
           "Use collision theory to explain why a $10°\\text{C}$ temperature rise can double the rate of a chemical reaction.",
           "Describe how a catalyst alters the activation energy of a reaction.",
         ],
+        figure: "![Collision Theory and Factors Affecting Rates](/notes/chemistry/chem-ext-18-collision-theory-rates.svg)",
       },
     ],
   },
@@ -354,6 +364,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
         recap: [
           "For $2\\text{SO}_2\\text{(g)} + \\text{O}_2\\text{(g)} \\rightleftharpoons 2\\text{SO}_3\\text{(g)}$ ($\\Delta H = -197\\,\\text{kJ/mol}$), predict the effect of increasing temperature and increasing pressure on the yield of $\\text{SO}_3$.",
         ],
+        figure: "![Dynamic Equilibrium and Le Chatelier's Principle](/notes/chemistry/chem-ext-19-le-chatelier-equilibrium.svg)",
       },
       {
         title: "Industrial Conditions: Haber and Contact Processes",
@@ -381,6 +392,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
           "State the temperature, pressure, and catalyst used in the Haber process.",
           "Explain why $450°\\text{C}$ is described as a compromise temperature in the Haber process.",
         ],
+        figure: "![Haber and Contact Processes](/notes/chemistry/chem-ext-20-haber-contact-processes.svg)",
       },
     ],
   },
@@ -421,6 +433,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
           "Deduce the oxidation number of sulfur in: (a) $\\text{SO}_2$, (b) $\\text{SO}_4^{2-}$.",
           "Explain using electron transfer why the reaction $\\text{Mg} + 2\\text{H}^+ \\to \\text{Mg}^{2+} + \\text{H}_2$ is a redox reaction.",
         ],
+        figure: "![Redox: OIL RIG and Oxidation Numbers](/notes/chemistry/chem-ext-21-redox-oil-rig.svg)",
       },
     ],
   },
@@ -453,6 +466,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
         recap: [
           "Describe what happens to the mass of the anode and cathode during the electrolytic refining of copper.",
         ],
+        figure: "![Copper Refining and Chlor-Alkali Process](/notes/chemistry/chem-ext-22-copper-refining-chlor-alkali.svg)",
       },
     ],
   },

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+<text x="480" y="44" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Basic vs Acidic Oxides</text>
+<text x="480" y="72" text-anchor="middle" font-size="14" fill="#475569">Metals form basic oxides; non-metals form acidic oxides</text>
+<rect x="35.0" y="92" width="435.0" height="375" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+<text x="252.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">Basic Oxides (Metal + O₂)</text>
+<text x="252.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">pH &gt; 7 if soluble</text>
+<text x="55.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Examples: Na₂O, CaO, MgO, CuO</text>
+<text x="55.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• Neutralise acids → Salt + Water</text>
+<text x="55.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Turn red litmus blue (if soluble)</text>
+<rect x="490.0" y="92" width="435.0" height="375" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+<text x="707.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#991b1b">Acidic Oxides (Non-metal + O₂)</text>
+<text x="707.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">pH &lt; 7 in water</text>
+<text x="510.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Examples: CO₂, SO₂, NO₂</text>
+<text x="510.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• Neutralise alkalis → Salt + Water</text>
+<text x="510.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Cause acid rain (SO₂, NO₂)</text>
+<rect x="35" y="483" width="890" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="480" y="510" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Al₂O₃ and ZnO are amphoteric (react with both acids and alkalis)</text>
+
+</svg>

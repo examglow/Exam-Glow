@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text x="480" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#0f172a">Industrial Equilibria: Haber &amp; Contact Processes</text>
+
+  <!-- Left: Haber -->
+  <rect x="35" y="85" width="430" height="415" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="250" y="124" text-anchor="middle" font-size="21" font-weight="800" fill="#1e3a8a">Haber Process (Ammonia)</text>
+  <text x="250" y="160" text-anchor="middle" font-size="18" font-weight="800" fill="#2563eb">N₂(g) + 3H₂(g)  ⇌  2NH₃(g)</text>
+  <text x="250" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">Forward reaction is EXOTHERMIC (ΔH = −92 kJ/mol)</text>
+  <text x="250" y="206" text-anchor="middle" font-size="13" fill="#475569">4 mol gas → 2 mol gas</text>
+
+  <rect x="60" y="228" width="380" height="245" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="80" y="262" font-size="15" font-weight="800" fill="#0f172a">Compromise Conditions:</text>
+  <text x="80" y="294" font-size="14" font-weight="700" fill="#2563eb">• Temperature: 450°C</text>
+  <text x="95" y="315" font-size="12" fill="#475569">Compromise between yield (low T) &amp; rate (high T)</text>
+  <text x="80" y="346" font-size="14" font-weight="700" fill="#2563eb">• Pressure: 200 atm (20,000 kPa)</text>
+  <text x="95" y="367" font-size="12" fill="#475569">Shifts right (4→2 moles) without extreme pipe cost</text>
+  <text x="80" y="398" font-size="14" font-weight="700" fill="#059669">• Catalyst: Finely divided Iron (Fe)</text>
+  <text x="80" y="428" font-size="13" fill="#334155">Sources: N₂ from air · H₂ from methane + steam</text>
+  <text x="80" y="452" font-size="13" fill="#334155">Unreacted N₂ &amp; H₂ are recycled</text>
+
+  <!-- Right: Contact -->
+  <rect x="495" y="85" width="430" height="415" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="1.8"/>
+  <text x="710" y="124" text-anchor="middle" font-size="21" font-weight="800" fill="#854d0e">Contact Process (Sulfuric Acid)</text>
+  <text x="710" y="160" text-anchor="middle" font-size="18" font-weight="800" fill="#b45309">2SO₂(g) + O₂(g)  ⇌  2SO₃(g)</text>
+  <text x="710" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">Forward reaction is EXOTHERMIC (ΔH = −197 kJ/mol)</text>
+  <text x="710" y="206" text-anchor="middle" font-size="13" fill="#475569">3 mol gas → 2 mol gas</text>
+
+  <rect x="520" y="228" width="380" height="245" rx="12" fill="#ffffff" stroke="#fde047"/>
+  <text x="540" y="262" font-size="15" font-weight="800" fill="#0f172a">Compromise Conditions:</text>
+  <text x="540" y="294" font-size="14" font-weight="700" fill="#b45309">• Temperature: 450°C</text>
+  <text x="555" y="315" font-size="12" fill="#475569">Fast enough rate with high conversion (&gt;98%)</text>
+  <text x="540" y="346" font-size="14" font-weight="700" fill="#b45309">• Pressure: 2 atm (200 kPa)</text>
+  <text x="555" y="367" font-size="12" fill="#475569">Yield is already high at 2 atm (higher P unnecessary)</text>
+  <text x="540" y="398" font-size="14" font-weight="700" fill="#059669">• Catalyst: Vanadium(V) oxide (V₂O₅)</text>
+  <text x="540" y="428" font-size="13" fill="#334155">SO₃ + H₂SO₄ → H₂S₂O₇ (oleum)</text>
+  <text x="540" y="452" font-size="13" fill="#334155">H₂S₂O₇ + H₂O → 2H₂SO₄</text>
+
+</svg>

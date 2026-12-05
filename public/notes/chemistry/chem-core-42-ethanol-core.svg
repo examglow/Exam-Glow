@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+<text x="480" y="44" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Ethanol (C₂H₅OH): Uses &amp; Production</text>
+<text x="480" y="72" text-anchor="middle" font-size="14" fill="#475569">Contains the —OH functional group</text>
+<rect x="35.0" y="92" width="435.0" height="375" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
+<text x="252.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#065f46">Two Production Routes</text>
+<text x="252.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Fermentation vs Hydration</text>
+<text x="55.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Fermentation: Sugar + yeast (30°C)</text>
+<text x="55.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• Hydration: Ethene + steam (300°C)</text>
+<text x="55.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Ethanol burns cleanly as biofuel</text>
+<rect x="490.0" y="92" width="435.0" height="375" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+<text x="707.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">Everyday Uses</text>
+<text x="707.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Solvent &amp; fuel</text>
+<text x="510.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Solvent in perfumes &amp; inks</text>
+<text x="510.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• Fuel (C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O)</text>
+<text x="510.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Alcoholic drinks &amp; antiseptics</text>
+<rect x="35" y="483" width="890" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="480" y="510" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Fermentation uses renewable plant sugars; hydration uses non-renewable crude oil</text>
+
+</svg>

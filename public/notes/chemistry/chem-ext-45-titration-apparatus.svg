@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text x="480" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#0f172a">Acid–Base Titration Apparatus &amp; Technique</text>
+
+  <!-- Burette -->
+  <rect x="260" y="85" width="22" height="190" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+  <rect x="256" y="250" width="30" height="10" fill="#334155"/>
+  <polygon points="266,275 276,275 271,298" fill="#0284c7"/>
+  <text x="235" y="135" text-anchor="end" font-size="14" font-weight="800" fill="#0284c7">Burette</text>
+  <text x="235" y="155" text-anchor="end" font-size="12" fill="#475569">Reads to ±0.05 cm³</text>
+  <text x="235" y="173" text-anchor="end" font-size="12" fill="#475569">(2 decimal places)</text>
+
+  <!-- Conical Flask & White Tile -->
+  <polygon points="250,310 292,310 340,420 202,420" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+  <rect x="175" y="422" width="192" height="14" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="190" y="375" text-anchor="end" font-size="14" font-weight="800" fill="#be185d">Conical Flask</text>
+  <text x="190" y="395" text-anchor="end" font-size="12" fill="#475569">25.0 cm³ by pipette</text>
+  <text x="271" y="462" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">White Tile (see colour change clearly)</text>
+
+  <!-- Indicators & Technique -->
+  <rect x="440" y="90" width="480" height="395" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="465" y="126" font-size="17" font-weight="800" fill="#0f172a">Key Titration Rules:</text>
+  <text x="465" y="158" font-size="14" fill="#334155">• Rinse burette with acid, pipette with alkali</text>
+  <text x="465" y="186" font-size="14" fill="#334155">• Read meniscus at eye level (bottom of curve)</text>
+  <text x="465" y="214" font-size="14" fill="#334155">• Swirl flask &amp; add dropwise near end-point</text>
+  <text x="465" y="242" font-size="14" fill="#334155">• Repeat until concordant titres (within 0.10 cm³)</text>
+
+  <text x="465" y="294" font-size="17" font-weight="800" fill="#0f172a">Indicators (Acid → Alkali):</text>
+  <text x="465" y="330" font-size="14" font-weight="700" fill="#dc2626">• Methyl Orange: Red (acid) → Orange → Yellow (alkali)</text>
+  <text x="465" y="364" font-size="14" font-weight="700" fill="#7c3aed">• Thymolphthalein: Colourless (acid) → Blue (alkali)</text>
+  <text x="465" y="398" font-size="14" font-weight="700" fill="#2563eb">• Litmus: Red (acid) → Blue (alkali)</text>
+  <text x="465" y="444" font-size="13" fill="#475569">Avoid Universal Indicator (gradual colour change)</text>
+
+</svg>

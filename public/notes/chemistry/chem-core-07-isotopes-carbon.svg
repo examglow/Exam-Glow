@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+<text x="480" y="44" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Isotopes: Carbon-12 vs Carbon-14</text>
+<text x="480" y="72" text-anchor="middle" font-size="14" fill="#475569">Same element, same protons, different neutrons</text>
+<rect x="35.0" y="92" width="435.0" height="375" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+<text x="252.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">Carbon-12 (¹²₆C)</text>
+<text x="252.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">98.9% of natural carbon</text>
+<text x="55.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• 6 Protons</text>
+<text x="55.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• 6 Neutrons (12 − 6)</text>
+<text x="55.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• 6 Electrons (config: 2,4)</text>
+<rect x="490.0" y="92" width="435.0" height="375" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.8"/>
+<text x="707.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#5b21b6">Carbon-14 (¹⁴₆C)</text>
+<text x="707.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Radioactive isotope</text>
+<text x="510.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• 6 Protons</text>
+<text x="510.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• 8 Neutrons (14 − 6)</text>
+<text x="510.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• 6 Electrons (config: 2,4)</text>
+<rect x="35" y="483" width="890" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="480" y="510" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Identical chemical properties because they have the same electron configuration</text>
+
+</svg>

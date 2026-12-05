@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text x="480" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#0f172a">Addition Reactions of Ethene (C₂H₄)</text>
+
+  <!-- Center box -->
+  <rect x="355" y="215" width="250" height="90" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="480" y="255" text-anchor="middle" font-size="20" font-weight="800" fill="#1e3a8a">CH₂=CH₂</text>
+  <text x="480" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">Ethene (C=C opens up)</text>
+
+  <!-- Top: + H2 -->
+  <line x1="480" y1="215" x2="480" y2="155" stroke="#059669" stroke-width="2.5"/>
+  <rect x="290" y="80" width="380" height="75" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+  <text x="480" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#065f46">+ H₂(g)  [Ni catalyst, 150–200°C]</text>
+  <text x="480" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">→ CH₃—CH₃ (Ethane) · Hydrogenation</text>
+
+  <!-- Left: + Br2 -->
+  <line x1="355" y1="260" x2="295" y2="260" stroke="#c2410c" stroke-width="2.5"/>
+  <rect x="30" y="205" width="265" height="110" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"/>
+  <text x="162" y="236" text-anchor="middle" font-size="15" font-weight="800" fill="#9a3412">+ Br₂(aq) [Room temp]</text>
+  <text x="162" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">→ CH₂Br—CH₂Br</text>
+  <text x="162" y="290" text-anchor="middle" font-size="12" fill="#c2410c">1,2-dibromoethane (colourless)</text>
+
+  <!-- Right: + H2O -->
+  <line x1="605" y1="260" x2="665" y2="260" stroke="#7c3aed" stroke-width="2.5"/>
+  <rect x="665" y="205" width="265" height="110" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.8"/>
+  <text x="797" y="236" text-anchor="middle" font-size="15" font-weight="800" fill="#5b21b6">+ H₂O(g) [Steam]</text>
+  <text x="797" y="262" text-anchor="middle" font-size="12" fill="#6d28d9">H₃PO₄ catalyst, 300°C, 60 atm</text>
+  <text x="797" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">→ CH₃CH₂OH (Ethanol)</text>
+
+  <!-- Bottom note -->
+  <rect x="130" y="365" width="700" height="110" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="402" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">In EVERY addition reaction, only ONE product is formed</text>
+  <text x="480" y="434" text-anchor="middle" font-size="13" fill="#475569">The C=C double bond becomes a C—C single bond as two new atoms bond to the carbons</text>
+
+</svg>

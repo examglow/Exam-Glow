@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+<text x="480" y="44" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Investigating Rusting (3 Test Tubes)</text>
+<text x="480" y="72" text-anchor="middle" font-size="14" fill="#475569">Proving that BOTH water and oxygen are needed for iron to rust</text>
+<rect x="35.0" y="92" width="283.3" height="375" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"/>
+<text x="176.7" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#9a3412">Tube 1: Water + Air</text>
+<text x="176.7" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Iron nail in tap water</text>
+<text x="55.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Oxygen &amp; water both present</text>
+<text x="55.0" y="218" font-size="13.5" font-weight="700" fill="#9a3412">Result: Nail RUSTS!</text>
+<rect x="338.3" y="92" width="283.3" height="375" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+<text x="480.0" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">Tube 2: Water Only</text>
+<text x="480.0" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Boiled water + oil layer</text>
+<text x="358.3" y="188" font-size="13.5" font-weight="500" fill="#334155">• Boiling removes dissolved O₂</text>
+<text x="358.3" y="218" font-size="13.5" font-weight="500" fill="#334155">• Oil blocks air</text>
+<text x="358.3" y="248" font-size="13.5" font-weight="700" fill="#1e3a8a">Result: No rust</text>
+<rect x="641.7" y="92" width="283.3" height="375" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+<text x="783.3" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">Tube 3: Air Only</text>
+<text x="783.3" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Anhydrous CaCl₂</text>
+<text x="661.7" y="188" font-size="13.5" font-weight="500" fill="#334155">• CaCl₂ absorbs all moisture</text>
+<text x="661.7" y="218" font-size="13.5" font-weight="500" fill="#334155">• Dry air only</text>
+<text x="661.7" y="248" font-size="13.5" font-weight="700" fill="#0f172a">Result: No rust</text>
+<rect x="35" y="483" width="890" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="480" y="510" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Barrier methods (paint, oil, plastic) or galvanising (Zn) stop rusting</text>
+
+</svg>

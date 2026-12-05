@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+<text x="480" y="44" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Extracting Iron from Haematite</text>
+<text x="480" y="72" text-anchor="middle" font-size="14" fill="#475569">Reduction using Carbon / Carbon Monoxide</text>
+<rect x="35.0" y="92" width="435.0" height="375" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+<text x="252.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">Why Carbon Works</text>
+<text x="252.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Carbon is above Iron in series</text>
+<text x="55.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Coke (C) burns in hot air → CO₂</text>
+<text x="55.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• CO₂ + C → 2CO (reducing agent)</text>
+<text x="55.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Fe₂O₃ + 3CO → 2Fe + 3CO₂</text>
+<rect x="490.0" y="92" width="435.0" height="375" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+<text x="707.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">Limestone Removes Sand</text>
+<text x="707.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Forms molten slag</text>
+<text x="510.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• CaCO₃ → CaO + CO₂</text>
+<text x="510.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• CaO + SiO₂ → CaSiO₃ (slag)</text>
+<text x="510.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Slag floats above molten iron</text>
+<rect x="35" y="483" width="890" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="480" y="510" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Iron from the blast furnace is brittle (~4% C) and converted into steel</text>
+
+</svg>

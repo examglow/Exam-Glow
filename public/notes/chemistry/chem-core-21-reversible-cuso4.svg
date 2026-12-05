@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+<text x="480" y="44" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Reversible Reactions (⇌)</text>
+<text x="480" y="72" text-anchor="middle" font-size="14" fill="#475569">Hydrated vs anhydrous salts</text>
+<rect x="35.0" y="92" width="435.0" height="375" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+<text x="252.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">Copper(II) Sulfate</text>
+<text x="252.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">CuSO₄·5H₂O  ⇌  CuSO₄ + 5H₂O</text>
+<text x="55.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Hydrated = BLUE crystals</text>
+<text x="55.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• Heat (endo) → WHITE anhydrous powder</text>
+<text x="55.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Add water (exo) → turns BLUE again</text>
+<rect x="490.0" y="92" width="435.0" height="375" rx="16" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.8"/>
+<text x="707.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#9d174d">Cobalt(II) Chloride</text>
+<text x="707.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">CoCl₂·6H₂O  ⇌  CoCl₂ + 6H₂O</text>
+<text x="510.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Hydrated = PINK</text>
+<text x="510.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• Anhydrous = BLUE</text>
+<text x="510.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Both test for presence of water!</text>
+<rect x="35" y="483" width="890" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="480" y="510" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">If forward reaction is endothermic, reverse reaction is exothermic</text>
+
+</svg>

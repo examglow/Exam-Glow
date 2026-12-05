@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text x="480" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#0f172a">Addition Polymerisation (Monomer → Polymer)</text>
+
+  <rect x="45" y="88" width="870" height="225" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="480" y="124" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">Ethene Monomers → Poly(ethene)</text>
+  <text x="230" y="200" text-anchor="middle" font-size="22" font-weight="800" fill="#2563eb">n  ( CH₂=CH₂ )</text>
+  <text x="230" y="232" text-anchor="middle" font-size="13" fill="#475569">Alkene monomer (C=C)</text>
+  <text x="460" y="200" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">→</text>
+  <text x="700" y="200" text-anchor="middle" font-size="24" font-weight="800" fill="#059669">[ —CH₂—CH₂— ]ₙ</text>
+  <text x="700" y="232" text-anchor="middle" font-size="13" fill="#065f46">Repeat unit (C=C opens to C—C)</text>
+  <text x="480" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Only ONE product is formed (no small molecule lost)</text>
+
+  <rect x="45" y="338" width="870" height="155" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="372" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Drawing Repeat Units from Any Alkene</text>
+  <text x="480" y="406" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">1. Draw the C=C carbons horizontally with 4 vertical groups (e.g. H, CH₃, Cl)</text>
+  <text x="480" y="434" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">2. Change C=C to C—C and extend trailing bonds through square brackets [ ]ₙ</text>
+  <text x="480" y="464" text-anchor="middle" font-size="13" fill="#dc2626">Non-biodegradable: saturated C—C chains are inert and persist in landfill</text>
+
+</svg>

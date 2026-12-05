@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+<text x="480" y="44" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Diffusion in Gases &amp; Liquids</text>
+<text x="480" y="72" text-anchor="middle" font-size="14" fill="#475569">Net movement from high to low concentration by random motion</text>
+<rect x="35.0" y="92" width="435.0" height="375" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"/>
+<text x="252.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#9a3412">Diffusion in Gases (Fast)</text>
+<text x="252.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">e.g. Brown Br₂ vapour in air</text>
+<text x="55.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Gas particles move fast</text>
+<text x="55.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• Large spaces between particles</text>
+<text x="55.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Brown colour spreads evenly</text>
+<text x="55.0" y="278" font-size="13.5" font-weight="700" fill="#9a3412">Faster at higher temperature</text>
+<rect x="490.0" y="92" width="435.0" height="375" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.8"/>
+<text x="707.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#5b21b6">Diffusion in Liquids (Slower)</text>
+<text x="707.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">e.g. KMnO₄ crystal in water</text>
+<text x="510.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Liquid particles closer together</text>
+<text x="510.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• Frequent collisions slow spread</text>
+<text x="510.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Purple colour spreads slowly</text>
+<text x="510.0" y="278" font-size="13.5" font-weight="700" fill="#5b21b6">Lower Mr = faster diffusion</text>
+<rect x="35" y="483" width="890" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="480" y="510" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Evidence that particles are in constant random motion</text>
+
+</svg>

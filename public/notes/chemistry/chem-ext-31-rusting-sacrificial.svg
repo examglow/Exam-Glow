@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text x="480" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#0f172a">Rusting of Iron &amp; Sacrificial Protection</text>
+  <rect x="45" y="82" width="870" height="86" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"/>
+  <text x="480" y="114" text-anchor="middle" font-size="17" font-weight="800" fill="#9a3412">Rusting requires BOTH Water (H₂O) AND Oxygen (O₂)</text>
+  <text x="480" y="144" text-anchor="middle" font-size="14" fill="#c2410c">4Fe + 3O₂ + 2xH₂O → 2Fe₂O₃·xH₂O (hydrated iron(III) oxide) · Salt speeds it up</text>
+
+  <rect x="45" y="192" width="420" height="305" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="255" y="228" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">1. Barrier Methods</text>
+  <text x="75" y="268" font-size="14" fill="#334155">• Painting, oiling, greasing, plastic coating</text>
+  <text x="75" y="298" font-size="14" fill="#334155">• Blocks O₂ and H₂O from reaching iron</text>
+  <text x="75" y="328" font-size="14" font-weight="700" fill="#dc2626">• Fails if scratched (except Zinc!)</text>
+  <text x="75" y="375" font-size="15" font-weight="800" fill="#2563eb">Galvanising (Zinc Coating):</text>
+  <text x="75" y="405" font-size="13" fill="#334155">Acts as a barrier AND sacrificial metal</text>
+  <text x="75" y="430" font-size="13" fill="#334155">even when the zinc layer is scratched!</text>
+
+  <rect x="495" y="192" width="420" height="305" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
+  <text x="705" y="228" text-anchor="middle" font-size="18" font-weight="800" fill="#065f46">2. Sacrificial Protection</text>
+  <rect x="545" y="260" width="220" height="70" rx="8" fill="#64748b"/>
+  <text x="655" y="300" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">Iron Hull / Pipe</text>
+  <rect x="765" y="272" width="70" height="46" rx="6" fill="#2563eb"/>
+  <text x="800" y="300" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">Zn / Mg</text>
+  <text x="705" y="370" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">Zn is MORE reactive than Fe</text>
+  <text x="705" y="400" text-anchor="middle" font-size="13" fill="#0f172a">Zn → Zn²⁺ + 2e⁻ (Zn corrodes instead)</text>
+  <text x="705" y="428" text-anchor="middle" font-size="13" fill="#0f172a">Electrons flow to Fe, preventing Fe → Fe²⁺</text>
+
+</svg>

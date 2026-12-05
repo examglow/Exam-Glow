@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+<text x="480" y="44" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">The Reactivity Series of Metals</text>
+<text x="480" y="72" text-anchor="middle" font-size="14" fill="#475569">Please Stop Calling Me A Careless Zebra Instead Try Learning How Copper Saves Gold</text>
+<rect x="35.0" y="92" width="435.0" height="375" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+<text x="252.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#991b1b">Most Reactive (Top)</text>
+<text x="252.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">React vigorously with cold water</text>
+<text x="55.0" y="188" font-size="13.5" font-weight="500" fill="#334155">1. Potassium (K) &amp; Sodium (Na)</text>
+<text x="55.0" y="218" font-size="13.5" font-weight="500" fill="#334155">2. Calcium (Ca) &amp; Magnesium (Mg)</text>
+<text x="55.0" y="248" font-size="13.5" font-weight="500" fill="#334155">3. [Carbon] — extraction cutoff!</text>
+<text x="55.0" y="278" font-size="13.5" font-weight="500" fill="#334155">4. Zinc (Zn) &amp; Iron (Fe)</text>
+<rect x="490.0" y="92" width="435.0" height="375" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
+<text x="707.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#065f46">Least Reactive (Bottom)</text>
+<text x="707.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Do not react with dilute acid</text>
+<text x="510.0" y="188" font-size="13.5" font-weight="500" fill="#334155">5. [Hydrogen] — acid cutoff!</text>
+<text x="510.0" y="218" font-size="13.5" font-weight="500" fill="#334155">6. Copper (Cu)</text>
+<text x="510.0" y="248" font-size="13.5" font-weight="500" fill="#334155">7. Silver (Ag)</text>
+<text x="510.0" y="278" font-size="13.5" font-weight="500" fill="#334155">8. Gold (Au) — found native</text>
+<rect x="35" y="483" width="890" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="480" y="510" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">A more reactive metal displaces a less reactive metal from its salt solution</text>
+
+</svg>

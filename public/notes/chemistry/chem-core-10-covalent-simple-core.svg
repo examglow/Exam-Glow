@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+<text x="480" y="44" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Covalent Bonding in Simple Molecules</text>
+<text x="480" y="72" text-anchor="middle" font-size="14" fill="#475569">Non-metals sharing pairs of outer electrons</text>
+<rect x="35.0" y="92" width="435.0" height="375" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+<text x="252.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">H₂ &amp; Cl₂ (Diatomic)</text>
+<text x="252.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">1 shared pair (single bond)</text>
+<text x="55.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• H—H: 2 shared e⁻ (full 1st shell)</text>
+<text x="55.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• Cl—Cl: 1 shared pair + 3 lone pairs</text>
+<text x="55.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Strong covalent bond inside molecule</text>
+<rect x="490.0" y="92" width="435.0" height="375" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
+<text x="707.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#065f46">H₂O &amp; CH₄</text>
+<text x="707.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Multiple single bonds</text>
+<text x="510.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• H₂O: O shares 2 pairs with 2 H atoms</text>
+<text x="510.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• NH₃: N shares 3 pairs with 3 H atoms</text>
+<text x="510.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• CH₄: C shares 4 pairs with 4 H atoms</text>
+<rect x="35" y="483" width="890" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="480" y="510" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Covalent bond = electrostatic attraction between nuclei and shared e⁻ pair</text>
+
+</svg>

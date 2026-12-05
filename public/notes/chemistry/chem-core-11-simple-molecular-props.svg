@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+<text x="480" y="44" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Why Simple Molecules Have Low Boiling Points</text>
+<text x="480" y="72" text-anchor="middle" font-size="14" fill="#475569">Strong covalent bonds INSIDE vs weak forces BETWEEN</text>
+<rect x="35.0" y="92" width="435.0" height="375" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+<text x="252.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">Low Melting &amp; Boiling Points</text>
+<text x="252.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Often gases or volatile liquids</text>
+<text x="55.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Weak intermolecular forces</text>
+<text x="55.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• Little energy needed to separate</text>
+<text x="55.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• Covalent bonds do NOT break!</text>
+<rect x="490.0" y="92" width="435.0" height="375" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+<text x="707.5" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">Electrical Insulators</text>
+<text x="707.5" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Poor conductors in all states</text>
+<text x="510.0" y="188" font-size="13.5" font-weight="500" fill="#334155">• Molecules are neutral (no charge)</text>
+<text x="510.0" y="218" font-size="13.5" font-weight="500" fill="#334155">• No mobile ions</text>
+<text x="510.0" y="248" font-size="13.5" font-weight="500" fill="#334155">• No delocalised electrons</text>
+<rect x="35" y="483" width="890" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="480" y="510" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Larger molecules have stronger intermolecular forces → higher b.p.</text>
+
+</svg>

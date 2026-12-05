@@ -39,6 +39,7 @@ export const CHEMISTRY_EXTENDED_PART1: Chapter[] = [
           "Explain why the temperature does not change while ice is melting at $0°\\text{C}$.",
           "Sketch a cooling curve for liquid water turning into ice and label the freezing point.",
         ],
+        figure: "![Kinetic Theory & Heating Curve](/notes/chemistry/chem-ext-01-heating-curve.jpg)",
       },
       {
         title: "Diffusion and Effect of Molecular Mass (Mr)",
@@ -63,6 +64,7 @@ export const CHEMISTRY_EXTENDED_PART1: Chapter[] = [
           "Nitrogen gas ($\\text{N}_2, M_r = 28$) and chlorine gas ($\\text{Cl}_2, M_r = 71$) are released at opposite ends of a tube. Predict which gas diffuses faster and explain why.",
           "Write the balanced equation for the reaction that produces the white ring in the ammonia-hydrogen chloride diffusion experiment.",
         ],
+        figure: "![Diffusion of Gases: NH3 vs HCl](/notes/chemistry/chem-ext-02-diffusion-nh3-hcl.jpg)",
       },
     ],
   },
@@ -99,6 +101,7 @@ export const CHEMISTRY_EXTENDED_PART1: Chapter[] = [
         recap: [
           "State the electronic configuration of phosphorus ($Z=15$) and use it to identify its group and period.",
         ],
+        figure: "![Atomic Structure & Electron Shells (Na: 2,8,1)](/notes/chemistry/chem-ext-03-atomic-structure-shells.svg)",
       },
     ],
   },
@@ -134,6 +137,7 @@ export const CHEMISTRY_EXTENDED_PART1: Chapter[] = [
         recap: [
           "A sample of boron contains $20\\%$ $^{10}\\text{B}$ and $80\\%$ $^{11}\\text{B}$. Calculate the relative atomic mass of boron.",
         ],
+        figure: "![Isotopes & Relative Atomic Mass (Cl-35 vs Cl-37)](/notes/chemistry/chem-ext-04-isotopes-chlorine.svg)",
       },
     ],
   },
@@ -168,6 +172,7 @@ export const CHEMISTRY_EXTENDED_PART1: Chapter[] = [
         recap: [
           "Explain why magnesium oxide has a significantly higher melting point than sodium chloride.",
         ],
+        figure: "![Ionic Bonding & Giant Ionic Lattice (NaCl)](/notes/chemistry/chem-ext-05-ionic-bonding-nacl.svg)",
       },
     ],
   },
@@ -201,6 +206,7 @@ export const CHEMISTRY_EXTENDED_PART1: Chapter[] = [
           "State the number of shared pairs of electrons in a molecule of nitrogen ($\\text{N}_2$).",
           "Explain in terms of structure and bonding why methanol ($\\text{CH}_3\\text{OH}$) is a liquid at room temperature with a low boiling point.",
         ],
+        figure: "![Covalent Bonding: Multiple Bonds (O2, N2, CO2)](/notes/chemistry/chem-ext-06-covalent-multiple-bonds.svg)",
       },
     ],
   },
@@ -237,6 +243,7 @@ export const CHEMISTRY_EXTENDED_PART1: Chapter[] = [
         recap: [
           "Describe the structure and bonding of silicon(IV) oxide and explain why it has a very high melting point.",
         ],
+        figure: "![Giant Covalent Structures: Diamond, Graphite & SiO2](/notes/chemistry/chem-ext-07-giant-covalent-structures.svg)",
       },
     ],
   },
@@ -265,6 +272,7 @@ export const CHEMISTRY_EXTENDED_PART1: Chapter[] = [
         recap: [
           "Describe metallic bonding and explain why metals can be bent and shaped without breaking.",
         ],
+        figure: "![Metallic Bonding & Malleability](/notes/chemistry/chem-ext-08-metallic-bonding-lattice.jpg)",
       },
     ],
   },

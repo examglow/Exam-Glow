@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text x="480" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#0f172a">Titration Calculations (4-Step Method)</text>
+  <text x="480" y="76" text-anchor="middle" font-size="14" fill="#475569">Example: 25.0 cm³ of NaOH neutralised by 20.0 cm³ of 0.10 mol/dm³ H₂SO₄</text>
+
+  <rect x="60" y="102" width="840" height="80" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="85" y="132" font-size="14" font-weight="800" fill="#2563eb">STEP 1 · Write Balanced Equation (Find Mole Ratio)</text>
+  <text x="85" y="162" font-size="17" font-weight="700" fill="#0f172a">2NaOH(aq) + H₂SO₄(aq) → Na₂SO₄(aq) + 2H₂O(l)   (Ratio 2 : 1)</text>
+
+  <rect x="60" y="198" width="840" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="85" y="228" font-size="14" font-weight="800" fill="#2563eb">STEP 2 · Moles of Known Solution (n = c × V in dm³)</text>
+  <text x="85" y="260" font-size="17" font-weight="700" fill="#0f172a">n(H₂SO₄) = 0.10 × (20.0 ÷ 1000) = 0.0020 mol</text>
+
+  <rect x="60" y="300" width="840" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="85" y="330" font-size="14" font-weight="800" fill="#2563eb">STEP 3 · Use Mole Ratio to Find Moles of Unknown</text>
+  <text x="85" y="362" font-size="17" font-weight="700" fill="#0f172a">n(NaOH) = 2 × 0.0020 = 0.0040 mol</text>
+
+  <rect x="60" y="402" width="840" height="96" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="432" font-size="14" font-weight="800" fill="#059669">STEP 4 · Calculate Concentration (c = n ÷ V in dm³)</text>
+  <text x="85" y="468" font-size="19" font-weight="800" fill="#065f46">c(NaOH) = 0.0040 ÷ (25.0 ÷ 1000) = 0.16 mol/dm³</text>
+
+</svg>

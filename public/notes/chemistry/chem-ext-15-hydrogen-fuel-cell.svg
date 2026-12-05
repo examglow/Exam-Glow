@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text x="480" y="44" text-anchor="middle" font-size="27" font-weight="800" fill="#0f172a">Hydrogen–Oxygen Fuel Cell</text>
+
+  <!-- External circuit -->
+  <polyline points="355,150 355,95 605,95 605,150" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <rect x="440" y="75" width="80" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="480" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">Load / Motor</text>
+  <text x="480" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">e⁻ flow →</text>
+
+  <!-- Cell body -->
+  <rect x="260" y="150" width="440" height="250" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+  <!-- Anode -->
+  <rect x="330" y="150" width="50" height="250" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="355" y="280" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a" transform="rotate(-90 355 280)">ANODE (−)</text>
+  <!-- Membrane -->
+  <rect x="462" y="150" width="36" height="250" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="480" y="280" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e" transform="rotate(-90 480 280)">Electrolyte / Membrane</text>
+  <!-- Cathode -->
+  <rect x="580" y="150" width="50" height="250" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="605" y="280" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b" transform="rotate(-90 605 280)">CATHODE (+)</text>
+
+  <!-- Inlets & Outlets -->
+  <line x1="150" y1="220" x2="255" y2="220" stroke="#2563eb" stroke-width="3.5"/>
+  <text x="140" y="215" text-anchor="end" font-size="16" font-weight="800" fill="#2563eb">H₂ gas in</text>
+  <text x="140" y="235" text-anchor="end" font-size="12" fill="#475569">2H₂ → 4H⁺ + 4e⁻</text>
+
+  <line x1="810" y1="220" x2="705" y2="220" stroke="#dc2626" stroke-width="3.5"/>
+  <text x="820" y="215" text-anchor="start" font-size="16" font-weight="800" fill="#dc2626">O₂ gas in</text>
+  <text x="820" y="235" text-anchor="start" font-size="12" fill="#475569">O₂ + 4H⁺ + 4e⁻ → 2H₂O</text>
+
+  <!-- H+ flow -->
+  <line x1="400" y1="275" x2="560" y2="275" stroke="#d97706" stroke-width="2.5"/>
+  <text x="480" y="264" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">H⁺ ions →</text>
+
+  <!-- Water exhaust -->
+  <line x1="650" y1="360" x2="780" y2="360" stroke="#0284c7" stroke-width="3.5"/>
+  <text x="790" y="365" text-anchor="start" font-size="16" font-weight="800" fill="#0284c7">H₂O out (only product)</text>
+
+  <rect x="140" y="430" width="680" height="72" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+  <text x="480" y="460" text-anchor="middle" font-size="17" font-weight="800" fill="#065f46">Overall Reaction:  2H₂(g) + O₂(g) → 2H₂O(l)</text>
+  <text x="480" y="485" text-anchor="middle" font-size="13" fill="#047857">Zero CO₂ emissions at point of use · High efficiency</text>
+
+</svg>

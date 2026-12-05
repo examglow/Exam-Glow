@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text x="480" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#0f172a">Empirical &amp; Molecular Formulae</text>
+  <text x="480" y="74" text-anchor="middle" font-size="14" fill="#475569">Example: Hydrocarbon with 85.7% C and 14.3% H, Mr = 56</text>
+
+  <!-- Table -->
+  <rect x="60" y="98" width="840" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="60" y="98" width="840" height="44" rx="14" fill="#0f172a"/>
+  <rect x="60" y="128" width="840" height="14" fill="#0f172a"/>
+  <text x="230" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Calculation Step</text>
+  <text x="530" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Carbon (C, Ar = 12)</text>
+  <text x="770" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Hydrogen (H, Ar = 1)</text>
+
+  <text x="85" y="176" font-size="14" font-weight="700" fill="#0f172a">1. Mass or %</text>
+  <text x="530" y="176" text-anchor="middle" font-size="15" fill="#334155">85.7 g</text>
+  <text x="770" y="176" text-anchor="middle" font-size="15" fill="#334155">14.3 g</text>
+  <line x1="80" y1="194" x2="880" y2="194" stroke="#e2e8f0"/>
+
+  <text x="85" y="226" font-size="14" font-weight="700" fill="#0f172a">2. Divide by Ar (Moles)</text>
+  <text x="530" y="226" text-anchor="middle" font-size="15" fill="#2563eb" font-weight="700">85.7 ÷ 12 = 7.14</text>
+  <text x="770" y="226" text-anchor="middle" font-size="15" fill="#2563eb" font-weight="700">14.3 ÷ 1 = 14.3</text>
+  <line x1="80" y1="244" x2="880" y2="244" stroke="#e2e8f0"/>
+
+  <text x="85" y="276" font-size="14" font-weight="700" fill="#0f172a">3. Divide by smallest (7.14)</text>
+  <text x="530" y="276" text-anchor="middle" font-size="15" fill="#0f172a" font-weight="700">7.14 ÷ 7.14 = 1</text>
+  <text x="770" y="276" text-anchor="middle" font-size="15" fill="#0f172a" font-weight="700">14.3 ÷ 7.14 = 2</text>
+  <line x1="80" y1="294" x2="880" y2="294" stroke="#e2e8f0"/>
+
+  <text x="85" y="326" font-size="14" font-weight="800" fill="#059669">4. Empirical Formula</text>
+  <text x="650" y="328" text-anchor="middle" font-size="20" font-weight="800" fill="#059669">CH₂  (Empirical mass = 12 + 2 = 14)</text>
+
+  <!-- Molecular formula box -->
+  <rect x="60" y="370" width="840" height="128" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="480" y="405" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">5. Scale up to Molecular Formula using Mr = 56</text>
+  <text x="480" y="440" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Multiplier = Mr ÷ Empirical mass = 56 ÷ 14 = 4</text>
+  <text x="480" y="476" text-anchor="middle" font-size="21" font-weight="800" fill="#2563eb">Molecular Formula = (CH₂) × 4 = C₄H₈</text>
+
+</svg>

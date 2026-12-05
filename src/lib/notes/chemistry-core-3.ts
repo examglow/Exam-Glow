@@ -39,6 +39,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
           "State the products when sulfuric acid reacts with: (a) zinc, (b) copper(II) oxide, (c) sodium carbonate.",
           "Distinguish between a base and an alkali.",
         ],
+        figure: "![Reactions of Acids & Bases](/notes/chemistry/chem-core-23-acids-bases-core.svg)",
       },
       {
         title: "The pH Scale and Indicators",
@@ -67,6 +68,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
           "State the colour of methyl orange and litmus in hydrochloric acid.",
           "A solution has a pH of 12. Describe the solution and state its colour in Universal Indicator.",
         ],
+        figure: "![The pH Scale (0–14) & Indicators](/notes/chemistry/chem-core-24-ph-scale-indicators.svg)",
       },
     ],
   },
@@ -96,6 +98,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
         recap: [
           "Classify each oxide as acidic, basic, amphoteric, or neutral: $\\text{SO}_2, \\text{MgO}, \\text{CO}, \\text{Al}_2\\text{O}_3$.",
         ],
+        figure: "![Basic vs Acidic Oxides](/notes/chemistry/chem-core-25-oxides-core.svg)",
       },
       {
         title: "Salt Preparation",
@@ -119,6 +122,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
         recap: [
           "Describe step-by-step how to prepare pure, dry crystals of hydrated copper(II) sulfate starting from copper(II) oxide and dilute sulfuric acid.",
         ],
+        figure: "![Preparing a Soluble Salt (Excess Base)](/notes/chemistry/chem-core-26-salt-prep-core.svg)",
       },
     ],
   },
@@ -152,6 +156,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
           "Describe two observations when a small piece of sodium is added to water.",
           "Write a balanced equation for the reaction of potassium with water.",
         ],
+        figure: "![Group I: The Alkali Metals (Li, Na, K)](/notes/chemistry/chem-core-27-group1-alkali-metals.svg)",
       },
       {
         title: "Group VII (The Halogens) & Group VIII (Noble Gases)",
@@ -181,6 +186,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
           "State the colour and physical state of chlorine, bromine, and iodine at room temperature.",
           "Predict whether chlorine reacts with aqueous potassium iodide. State the observation.",
         ],
+        figure: "![Group VII (Halogens) & Group VIII (Noble Gases)](/notes/chemistry/chem-core-28-group7-group8-core.svg)",
       },
       {
         title: "Transition Elements",
@@ -203,6 +209,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
         recap: [
           "State three general properties of transition elements that distinguish them from Group I metals.",
         ],
+        figure: "![Transition Elements (Central Block)](/notes/chemistry/chem-core-29-transition-core.svg)",
       },
     ],
   },
@@ -241,6 +248,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
           "Explain why aluminium is used for overhead power cables.",
           "State two properties of copper that make it ideal for electrical cables.",
         ],
+        figure: "![Properties & Uses of Metals](/notes/chemistry/chem-core-30-metals-uses.svg)",
       },
       {
         title: "Alloys",
@@ -264,6 +272,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
           "Define an alloy.",
           "Explain why brass is harder than pure copper in terms of atomic structure.",
         ],
+        figure: "![Common Alloys & Their Uses](/notes/chemistry/chem-core-31-alloys-uses.svg)",
       },
     ],
   },
@@ -297,6 +306,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
           "Place these metals in order of reactivity: iron, magnesium, copper, potassium, zinc.",
           "Write an equation for the reaction of magnesium with steam.",
         ],
+        figure: "![The Reactivity Series of Metals](/notes/chemistry/chem-core-32-reactivity-series.svg)",
       },
       {
         title: "Corrosion of Metals (Rusting)",
@@ -324,6 +334,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
           "State the two substances needed for iron to rust.",
           "Explain how galvanising protects iron from rusting.",
         ],
+        figure: "![Investigating Rusting (3 Test Tubes)](/notes/chemistry/chem-core-33-rusting-tubes.svg)",
       },
     ],
   },
@@ -364,6 +375,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
           "Name the three raw materials fed into the top of the blast furnace.",
           "Write the equation for the reduction of hematite by carbon monoxide.",
         ],
+        figure: "![Extracting Iron from Haematite](/notes/chemistry/chem-core-34-iron-extraction-core.svg)",
       },
       {
         title: "Extraction of Aluminium",
@@ -388,6 +400,7 @@ export const CHEMISTRY_CORE_PART3: Chapter[] = [
           "State why cryolite is added to aluminium oxide during electrolysis.",
           "Explain why the carbon anodes in the aluminium extraction cell must be replaced periodically.",
         ],
+        figure: "![Extracting Aluminium by Electrolysis](/notes/chemistry/chem-core-35-aluminium-core.svg)",
       },
     ],
   },

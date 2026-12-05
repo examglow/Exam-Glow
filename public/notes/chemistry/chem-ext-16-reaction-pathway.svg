@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text x="480" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#0f172a">Reaction Pathway Diagrams (ΔH &amp; Ea)</text>
+
+  <!-- Left: Exothermic -->
+  <rect x="35" y="78" width="435" height="425" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="252" y="112" text-anchor="middle" font-size="19" font-weight="800" fill="#dc2626">Exothermic (ΔH is negative)</text>
+  <line x1="85" y1="140" x2="85" y2="420" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="85" y1="420" x2="430" y2="420" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="70" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" transform="rotate(-90 70 280)">Energy</text>
+  <text x="258" y="445" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Progress of reaction</text>
+  <!-- Curve -->
+  <line x1="100" y1="230" x2="175" y2="230" stroke="#0f172a" stroke-width="3"/>
+  <line x1="320" y1="355" x2="410" y2="355" stroke="#0f172a" stroke-width="3"/>
+  <path d="M 175 230 Q 245 110 320 355" fill="none" stroke="#dc2626" stroke-width="3"/>
+  <path d="M 175 230 Q 245 165 320 355" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <text x="135" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Reactants</text>
+  <text x="365" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Products</text>
+  <!-- Ea & dH -->
+  <line x1="245" y1="230" x2="245" y2="165" stroke="#2563eb" stroke-width="2"/>
+  <text x="254" y="192" font-size="13" font-weight="800" fill="#2563eb">Ea</text>
+  <line x1="340" y1="230" x2="340" y2="355" stroke="#dc2626" stroke-width="2"/>
+  <text x="348" y="295" font-size="13" font-weight="800" fill="#dc2626">ΔH &lt; 0</text>
+  <text x="252" y="480" text-anchor="middle" font-size="12" fill="#16a34a">Dashed green = catalysed (lower Ea)</text>
+
+  <!-- Right: Endothermic -->
+  <rect x="490" y="78" width="435" height="425" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="708" y="112" text-anchor="middle" font-size="19" font-weight="800" fill="#2563eb">Endothermic (ΔH is positive)</text>
+  <line x1="540" y1="140" x2="540" y2="420" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="540" y1="420" x2="885" y2="420" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="525" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" transform="rotate(-90 525 280)">Energy</text>
+  <text x="712" y="445" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Progress of reaction</text>
+  <!-- Curve -->
+  <line x1="555" y1="355" x2="630" y2="355" stroke="#0f172a" stroke-width="3"/>
+  <line x1="775" y1="225" x2="865" y2="225" stroke="#0f172a" stroke-width="3"/>
+  <path d="M 630 355 Q 705 110 775 225" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <path d="M 630 355 Q 705 170 775 225" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <text x="592" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Reactants</text>
+  <text x="820" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Products</text>
+  <!-- Ea & dH -->
+  <line x1="705" y1="355" x2="705" y2="170" stroke="#dc2626" stroke-width="2"/>
+  <text x="713" y="265" font-size="13" font-weight="800" fill="#dc2626">Ea</text>
+  <line x1="795" y1="355" x2="795" y2="225" stroke="#2563eb" stroke-width="2"/>
+  <text x="803" y="295" font-size="13" font-weight="800" fill="#2563eb">ΔH &gt; 0</text>
+  <text x="708" y="480" text-anchor="middle" font-size="12" fill="#475569">Energy absorbed from surroundings</text>
+
+</svg>

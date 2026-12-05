@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text x="480" y="44" text-anchor="middle" font-size="27" font-weight="800" fill="#0f172a">Extraction of Iron in the Blast Furnace</text>
+
+  <!-- Furnace silhouette -->
+  <polygon points="180,90 290,90 330,360 315,445 155,445 140,360" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+  <text x="235" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Haematite (Fe₂O₃) + Coke (C) + Limestone (CaCO₃)</text>
+  <!-- Hot air blasts -->
+  <line x1="70" y1="360" x2="140" y2="360" stroke="#dc2626" stroke-width="4"/>
+  <text x="62" y="355" text-anchor="end" font-size="12" font-weight="800" fill="#dc2626">Hot air</text>
+  <line x1="400" y1="360" x2="330" y2="360" stroke="#dc2626" stroke-width="4"/>
+  <text x="408" y="355" text-anchor="start" font-size="12" font-weight="800" fill="#dc2626">Hot air</text>
+  <!-- Slag & Molten Iron -->
+  <rect x="157" y="385" width="156" height="24" fill="#94a3b8"/>
+  <text x="235" y="402" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Molten Slag (CaSiO₃)</text>
+  <rect x="157" y="410" width="156" height="33" fill="#ea580c"/>
+  <text x="235" y="431" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Molten Iron (Fe)</text>
+
+  <!-- Reactions box on right -->
+  <rect x="445" y="88" width="480" height="395" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="122" font-size="16" font-weight="800" fill="#dc2626">1. Heat &amp; Reducing Agent Formation:</text>
+  <text x="470" y="148" font-size="14" font-weight="700" fill="#0f172a">C(s) + O₂(g) → CO₂(g)  (exothermic)</text>
+  <text x="470" y="172" font-size="14" font-weight="700" fill="#0f172a">CO₂(g) + C(s) → 2CO(g)</text>
+
+  <text x="470" y="216" font-size="16" font-weight="800" fill="#2563eb">2. Reduction of Iron(III) Oxide:</text>
+  <text x="470" y="244" font-size="14" font-weight="700" fill="#0f172a">Fe₂O₃(s) + 3CO(g) → 2Fe(l) + 3CO₂(g)</text>
+  <text x="470" y="268" font-size="12" fill="#475569">(CO is the main reducing agent; C also reduces Fe₂O₃)</text>
+
+  <text x="470" y="312" font-size="16" font-weight="800" fill="#059669">3. Removal of Sandy Impurities (SiO₂):</text>
+  <text x="470" y="340" font-size="14" font-weight="700" fill="#0f172a">CaCO₃(s) → CaO(s) + CO₂(g)</text>
+  <text x="470" y="366" font-size="14" font-weight="700" fill="#0f172a">CaO(s) + SiO₂(s) → CaSiO₃(l)  (slag)</text>
+  <text x="470" y="392" font-size="12" fill="#475569">Basic CaO neutralises acidic SiO₂; slag floats on molten Fe</text>
+
+</svg>

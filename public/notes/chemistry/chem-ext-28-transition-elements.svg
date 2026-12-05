@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <text x="480" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#0f172a">Transition Elements: Key Properties</text>
+
+  <rect x="50" y="88" width="415" height="185" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="257" y="124" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">1. Physical Properties vs Group I</text>
+  <text x="75" y="160" font-size="14" fill="#334155">• High densities (sink in water)</text>
+  <text x="75" y="190" font-size="14" fill="#334155">• High melting &amp; boiling points</text>
+  <text x="75" y="220" font-size="14" fill="#334155">• Hard, strong, tough metals</text>
+  <text x="75" y="250" font-size="14" fill="#334155">• Less reactive with water/oxygen</text>
+
+  <rect x="495" y="88" width="415" height="185" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="702" y="124" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">2. Variable Oxidation Numbers</text>
+  <text x="520" y="162" font-size="14" font-weight="700" fill="#0f172a">• Iron: Fe²⁺ (green) &amp; Fe³⁺ (red-brown)</text>
+  <text x="520" y="194" font-size="14" font-weight="700" fill="#0f172a">• Copper: Cu⁺ &amp; Cu²⁺ (blue)</text>
+  <text x="520" y="226" font-size="14" font-weight="700" fill="#0f172a">• Manganese: Mn²⁺ to Mn⁷⁺ (MnO₄⁻)</text>
+
+  <rect x="50" y="298" width="415" height="195" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.8"/>
+  <text x="257" y="334" text-anchor="middle" font-size="18" font-weight="800" fill="#5b21b6">3. Coloured Compounds</text>
+  <circle cx="115" cy="382" r="14" fill="#2563eb"/><text x="145" y="387" font-size="14" font-weight="700" fill="#0f172a">CuSO₄(aq) — Blue</text>
+  <circle cx="115" cy="422" r="14" fill="#22c55e"/><text x="145" y="427" font-size="14" font-weight="700" fill="#0f172a">FeSO₄(aq) — Pale Green</text>
+  <circle cx="115" cy="462" r="14" fill="#9333ea"/><text x="145" y="467" font-size="14" font-weight="700" fill="#0f172a">KMnO₄(aq) — Deep Purple</text>
+
+  <rect x="495" y="298" width="415" height="195" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
+  <text x="702" y="334" text-anchor="middle" font-size="18" font-weight="800" fill="#065f46">4. Industrial Catalysts</text>
+  <text x="520" y="376" font-size="14" font-weight="700" fill="#0f172a">• Iron (Fe) — Haber process (NH₃)</text>
+  <text x="520" y="410" font-size="14" font-weight="700" fill="#0f172a">• V₂O₅ — Contact process (H₂SO₄)</text>
+  <text x="520" y="444" font-size="14" font-weight="700" fill="#0f172a">• Nickel (Ni) — Hydrogenation of alkenes</text>
+  <text x="520" y="476" font-size="14" font-weight="700" fill="#0f172a">• Pt / Rh — Catalytic converters</text>
+
+</svg>
