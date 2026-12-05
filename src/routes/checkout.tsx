@@ -43,7 +43,7 @@ export const Route = createFileRoute("/checkout")({
 
 const PLANS: Record<string, { name: string; period: string; days: number; features: string[] }> = {
   weekly: {
-    name: "Weekly Plan",
+    name: "Weekly",
     period: "billed every week",
     days: 7,
     features: [
@@ -51,12 +51,25 @@ const PLANS: Record<string, { name: string; period: string; days: number; featur
       "Important Definitions chapters with exact marking criteria",
       "Unlimited Cambridge mock exams & past papers",
       "Flashcard generator & active recall revision",
-      "Online tutor booking discounts",
+      "Yumna AI study assistant",
+      "Cancel anytime",
+    ],
+  },
+  monthly: {
+    name: "Monthly",
+    period: "billed every month",
+    days: 30,
+    features: [
+      "Full Cambridge syllabus notes for all 40+ subjects",
+      "Important Definitions chapters with exact marking criteria",
+      "Unlimited Cambridge mock exams & past papers",
+      "Flashcard generator & active recall revision",
+      "Yumna AI voice masterclasses & chat",
       "Cancel anytime",
     ],
   },
   termly: {
-    name: "3 Months (Term Pass)",
+    name: "Term Pass",
     period: "billed once per 3 months",
     days: 90,
     features: [
@@ -70,7 +83,7 @@ const PLANS: Record<string, { name: string; period: string; days: number; featur
     ],
   },
   yearly: {
-    name: "1 Year Complete Pass",
+    name: "Complete",
     period: "billed annually",
     days: 365,
     features: [
@@ -209,7 +222,11 @@ function CheckoutPage() {
             const res = await fetch("/api/paypal-order", {
               method: "POST",
               headers: { "content-type": "application/json" },
-              body: JSON.stringify({ planId: planKey, currency: paypalCurrency }),
+              body: JSON.stringify({
+                planId: planKey,
+                currency: paypalCurrency,
+                amount: paypalAmount,
+              }),
             });
             if (res.ok) {
               const json = (await res.json()) as { id?: string };

@@ -1,56 +1,197 @@
-import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, ShieldCheck, Sparkles, Zap, Award, BookOpen, Clock } from "lucide-react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { ArrowLeft, Check, ShieldCheck, Layers } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import {
-  saveProfile,
   readProfile,
   getActiveSubscription,
   syncGoogleAccountPlan,
 } from "@/lib/onboarding";
-import { detectCurrency, formatPrice, type CurrencyInfo } from "@/lib/paypal";
+import { CURRENCIES, detectCurrency, formatPrice, type CurrencyInfo } from "@/lib/paypal";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Unlock ExamGlow Premium — Cambridge IGCSE & A-Level Prep" },
-      { name: "description", content: "Upgrade to ExamGlow Premium. Access complete Cambridge notes, mock exams, and AI voice tutor. Cancel anytime." },
+      { title: "Select plan — ExamGlow Premium" },
+      {
+        name: "description",
+        content:
+          "Plans starting at $2. Choose Weekly, Monthly, Term Pass, or Complete for full Cambridge IGCSE & A-Level notes, mock exams, and Yumna AI.",
+      },
     ],
   }),
   component: PricingPage,
 });
 
-const PLAN_META = [
-  { id: "weekly" as const, name: "Weekly Plan", per: "/wk", badge: "EXAM CRAM" },
-  { id: "termly" as const, name: "3 Months (Term Pass)", per: "/3mo", badge: "MOST POPULAR" },
-  { id: "yearly" as const, name: "1 Year Complete Pass", per: "/yr", badge: "BEST VALUE" },
-] as const;
+type PlanId = "weekly" | "monthly" | "termly" | "yearly";
 
-type PlanId = (typeof PLAN_META)[number]["id"];
+interface PlanCardDef {
+  id: PlanId;
+  name: string;
+  subtitle: string;
+  badge?: string;
+  per: string;
+  cta: string;
+  features: string[];
+}
 
-function planSubline(id: PlanId, c: CurrencyInfo): string {
-  const p = formatPrice(id, c);
-  switch (id) {
-    case "weekly":
-      return `${p} billed every week · cancel anytime`;
-    case "termly":
-      return `${p} billed once per 3 months · save 45%`;
-    case "yearly":
-      return `${p} billed annually · save 65%`;
-  }
+const PLANS: PlanCardDef[] = [
+  {
+    id: "weekly",
+    name: "Weekly",
+    subtitle: "For quick exam cramming",
+    badge: "Exam cram",
+    per: "/wk",
+    cta: "Select Weekly",
+    features: [
+      "Full syllabus notes for 40+ subjects",
+      "Important Definitions with marking keywords",
+      "Unlimited Cambridge mock exams",
+      "Built-in Yumna AI tutor",
+      "Flashcards & active recall",
+    ],
+  },
+  {
+    id: "monthly",
+    name: "Monthly",
+    subtitle: "For steady monthly prep",
+    badge: "Popular",
+    per: "/mo",
+    cta: "Select Monthly",
+    features: [
+      "Everything in Weekly",
+      "Yumna AI voice masterclasses",
+      "Step-by-step past paper workings",
+      "Custom study plan generator",
+      "Priority AI response speed",
+    ],
+  },
+  {
+    id: "termly",
+    name: "Term Pass",
+    subtitle: "For full term mastery",
+    badge: "Best value",
+    per: "/3mo",
+    cta: "Select Term Pass",
+    features: [
+      "Everything in Monthly",
+      "3 full months of uninterrupted prep",
+      "Save 20% vs monthly billing",
+      "Full topic & syllabus progress tracking",
+      "Online tutor booking discounts",
+      "Cancel anytime",
+    ],
+  },
+  {
+    id: "yearly",
+    name: "Complete",
+    subtitle: "For year-round excellence",
+    per: "/yr",
+    cta: "Select Complete",
+    features: [
+      "Everything in Term Pass",
+      "12 months full IGCSE & A-Level coverage",
+      "Save 72% vs monthly billing",
+      "Full exam season protection",
+      "Unlimited PDF & image AI problem solving",
+      "All future syllabus updates included",
+      "Priority 24/7 support",
+    ],
+  },
+];
+
+type CompareRow = {
+  label: string;
+  values: Record<PlanId, boolean | string>;
+};
+
+const COMPARE_GROUPS: { title: string; rows: CompareRow[] }[] = [
+  {
+    title: "Pricing",
+    rows: [
+      {
+        label: "Pay per period",
+        values: {
+          weekly: "$2 USD/wk",
+          monthly: "$10 USD/mo",
+          termly: "$24 USD/3mo",
+          yearly: "$34 USD/yr",
+        },
+      },
+      {
+        label: "Effective monthly cost",
+        values: {
+          weekly: "$8 USD/mo",
+          monthly: "$10 USD/mo",
+          termly: "$8 USD/mo",
+          yearly: "$2.83 USD/mo",
+        },
+      },
+    ],
+  },
+  {
+    title: "Core features",
+    rows: [
+      {
+        label: "Cambridge syllabus notes",
+        values: {
+          weekly: "40+ subjects",
+          monthly: "40+ subjects",
+          termly: "40+ subjects",
+          yearly: "40+ subjects",
+        },
+      },
+      {
+        label: "Important Definitions chapters",
+        values: { weekly: true, monthly: true, termly: true, yearly: true },
+      },
+      {
+        label: "Timed mock exams & past papers",
+        values: { weekly: true, monthly: true, termly: true, yearly: true },
+      },
+      {
+        label: "Flashcard deck generator",
+        values: { weekly: true, monthly: true, termly: true, yearly: true },
+      },
+      {
+        label: "Yumna AI chat & problem solver",
+        values: { weekly: true, monthly: true, termly: true, yearly: true },
+      },
+      {
+        label: "Yumna AI voice masterclasses",
+        values: { weekly: false, monthly: true, termly: true, yearly: true },
+      },
+      {
+        label: "Online tutor booking discounts",
+        values: { weekly: false, monthly: false, termly: true, yearly: true },
+      },
+      {
+        label: "Full exam season updates",
+        values: { weekly: false, monthly: false, termly: true, yearly: true },
+      },
+    ],
+  },
+];
+
+function BlackCheck() {
+  return (
+    <span className="inline-flex size-5 items-center justify-center rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">
+      <Check className="size-3 stroke-[3]" />
+    </span>
+  );
 }
 
 function PricingPage() {
   const navigate = useNavigate();
-  const [selected, setSelected] = useState<PlanId>("termly");
-  const [currency, setCurrency] = useState<CurrencyInfo | null>(null);
+  const [currency, setCurrency] = useState<CurrencyInfo>(CURRENCIES["USD"]);
   const [activeSub, setActiveSub] = useState(() => getActiveSubscription());
 
   useEffect(() => {
     detectCurrency().then(setCurrency);
     const prof = readProfile();
     const email = prof.email;
-    const sub = typeof window !== "undefined" ? window.localStorage.getItem("examglow.google_sub") : null;
+    const sub =
+      typeof window !== "undefined" ? window.localStorage.getItem("examglow.google_sub") : null;
     if (email || sub) {
       syncGoogleAccountPlan(email || "", sub || undefined).then((synced) => {
         if (synced) {
@@ -61,148 +202,157 @@ function PricingPage() {
     }
   }, []);
 
+  const goCheckout = (planId: PlanId) => {
+    void navigate({ to: "/checkout", search: { plan: planId } });
+  };
+
   return (
-    <div className="min-h-dvh bg-background px-4 py-6 text-foreground sm:px-6 lg:px-8">
-      {/* Top Bar */}
-      <div className="mx-auto flex max-w-5xl items-center justify-between">
+    <div className="min-h-dvh bg-[#f8f8f8] dark:bg-[#09090b] text-neutral-900 dark:text-neutral-100">
+      {/* Top Breadcrumb Header */}
+      <header className="mx-auto flex max-w-[1200px] items-center gap-3 px-4 pt-5 pb-3 sm:px-8">
         <button
           type="button"
           onClick={() => navigate({ to: "/home" })}
-          className="flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted transition-colors shadow-xs"
+          aria-label="Back to dashboard"
+          className="flex size-8 items-center justify-center rounded-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer shadow-2xs"
         >
-          <ArrowLeft className="size-4" /> Back to Dashboard
+          <ArrowLeft className="size-4" />
         </button>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-          <ShieldCheck className="size-3.5" /> 30-Day Money-Back Guarantee
-        </span>
-      </div>
+        <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+          <Layers className="size-3.5" />
+          <span>Plan</span>
+          <span>/</span>
+          <span className="font-medium text-neutral-900 dark:text-white">Select plan</span>
+        </div>
+      </header>
 
-      <div className="mx-auto max-w-5xl py-10 sm:py-14 text-center">
-        <span className="rounded-full bg-primary/10 border border-primary/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-          Cambridge Exam Prep
-        </span>
-        <h1 className="mt-3 text-3xl sm:text-5xl font-black text-foreground tracking-tight">
-          Upgrade to ExamGlow Premium
+      <main className="mx-auto max-w-[1200px] px-4 pb-20 pt-4 sm:px-8">
+        <h1 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-neutral-900 dark:text-white">
+          Plans starting at {formatPrice("weekly", currency)}
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
-          Full Cambridge syllabus notes for all 40+ subjects, authentic timed mock examination booklets, instant flashcard revision, and AI voice masterclasses.
-        </p>
 
         {activeSub && (
-          <div className="mx-auto mt-6 max-w-lg rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-800 dark:text-emerald-300 text-left">
-            <span className="font-bold flex items-center gap-1.5 text-sm text-emerald-700 dark:text-emerald-200">
-              <ShieldCheck className="size-4 text-emerald-500" /> Active Subscription Found
+          <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-800 dark:text-emerald-300">
+            <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span>
+              Active <strong>{activeSub.planName}</strong> plan until{" "}
+              <strong>{activeSub.formattedExpiry}</strong> ({activeSub.daysRemaining} days remaining).
             </span>
-            <p className="mt-1">
-              You currently have an active <strong className="text-foreground">{activeSub.planName}</strong> plan until <strong className="text-foreground">{activeSub.formattedExpiry}</strong> ({activeSub.daysRemaining} days remaining).
-            </p>
           </div>
         )}
 
-        {/* Plan Cards Grid */}
-        <div className="mt-10 grid gap-6 sm:grid-cols-3 text-left">
-          {PLAN_META.map((plan) => {
-            const isSelected = selected === plan.id;
-            const isPopular = plan.id === "termly";
-
-            return (
-              <div
-                key={plan.id}
-                onClick={() => setSelected(plan.id)}
-                className={`relative flex flex-col justify-between rounded-3xl border-2 p-6 sm:p-7 cursor-pointer transition-all ${
-                  isSelected
-                    ? "border-primary bg-primary/[0.03] shadow-lg scale-[1.02]"
-                    : "border-border bg-card hover:border-foreground/30 shadow-xs"
-                }`}
-              >
+        {/* 4-Column Cards */}
+        <section className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {PLANS.map((plan) => (
+            <div
+              key={plan.id}
+              className="flex flex-col rounded-2xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#141416] p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)]"
+            >
+              {/* Title + Green Badge */}
+              <div className="flex items-start justify-between gap-2">
+                <h2 className="text-[22px] font-semibold tracking-tight leading-tight">
+                  {plan.name}
+                </h2>
                 {plan.badge && (
-                  <span
-                    className={`absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-xs ${
-                      isPopular
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-foreground text-background"
-                    }`}
-                  >
+                  <span className="shrink-0 rounded-md bg-[#b6f47e] px-2 py-0.5 text-[11px] font-semibold text-[#1a3a05]">
                     {plan.badge}
                   </span>
                 )}
-
-                <div>
-                  <h3 className="text-lg font-bold text-foreground">
-                    {plan.name}
-                  </h3>
-                  <div className="mt-4 flex items-baseline gap-1">
-                    <span className="text-3xl sm:text-4xl font-black text-foreground">
-                      {currency ? formatPrice(plan.id, currency) : "..."}
-                    </span>
-                    <span className="text-xs font-semibold text-muted-foreground">
-                      {plan.per}
-                    </span>
-                  </div>
-
-                  <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                    {currency ? planSubline(plan.id, currency) : "Detecting local currency..."}
-                  </p>
-
-                  <div className="mt-6 space-y-2.5 border-t border-border/60 pt-5 text-xs text-foreground/85">
-                    <div className="flex items-start gap-2">
-                      <Check className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>Full syllabus notes &amp; formulas for all 40+ subjects</span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <Check className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>Important Definitions chapters with examiner marking keywords</span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <Check className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>Unlimited Cambridge mock exam papers &amp; mark schemes</span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <Check className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>Interactive flashcard deck conversion</span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <Check className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>Yumna AI voice masterclasses &amp; chat tutor</span>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    navigate({ to: "/checkout", search: { plan: plan.id } });
-                  }}
-                  className={`mt-8 w-full rounded-2xl py-3 text-xs font-bold transition-transform hover:-translate-y-0.5 shadow-xs ${
-                    isSelected
-                      ? "bg-ink text-ink-foreground"
-                      : "bg-muted text-foreground hover:bg-muted/80"
-                  }`}
-                >
-                  Choose {plan.name}
-                </button>
               </div>
-            );
-          })}
-        </div>
 
-        {/* Checkout CTA */}
-        <div className="mx-auto mt-10 max-w-md space-y-3">
-          <button
-            type="button"
-            disabled={!currency}
-            onClick={() => navigate({ to: "/checkout", search: { plan: selected } })}
-            className="w-full rounded-full bg-ink py-4 text-sm font-bold text-ink-foreground transition-transform hover:-translate-y-0.5 shadow-md disabled:opacity-50"
-          >
-            {currency ? `Proceed to Checkout · ${formatPrice(selected, currency)}` : "Loading pricing..."}
-          </button>
-          <p className="text-xs text-muted-foreground">
-            Instant online access · PayPal, Debit/Credit Card · Cancel anytime
-          </p>
-        </div>
-      </div>
+              <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                {plan.subtitle}
+              </p>
+
+              {/* Price */}
+              <div className="mt-5 flex items-baseline gap-1">
+                <span className="text-3xl font-semibold tracking-tight">
+                  {formatPrice(plan.id, currency).replace(/\.00$/, "")}
+                </span>
+                <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                  {plan.per}
+                </span>
+              </div>
+
+              {/* Black Glossy Pill CTA */}
+              <button
+                type="button"
+                onClick={() => goCheckout(plan.id)}
+                className="mt-4 w-full rounded-full bg-gradient-to-b from-neutral-800 to-neutral-950 dark:from-white dark:to-neutral-200 py-2.5 text-xs font-semibold text-white dark:text-neutral-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_1px_3px_rgba(0,0,0,0.2)] hover:opacity-90 transition-opacity cursor-pointer"
+              >
+                {plan.cta}
+              </button>
+
+              {/* Divider-separated features */}
+              <ul className="mt-5 divide-y divide-neutral-100 dark:divide-neutral-800/80 text-xs text-neutral-700 dark:text-neutral-300">
+                {plan.features.map((feat, i) => (
+                  <li key={i} className="py-2.5 leading-snug">
+                    {feat}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+
+        {/* Compare Plans Table */}
+        <section className="mt-14 overflow-x-auto">
+          <div className="min-w-[720px]">
+            {/* Table Header */}
+            <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] items-center gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-4">
+              <h2 className="text-xl font-semibold tracking-tight">Compare plans</h2>
+              {PLANS.map((plan) => (
+                <div key={plan.id} className="flex flex-col items-center gap-2.5 text-center">
+                  <span className="text-base font-semibold">{plan.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => goCheckout(plan.id)}
+                    className="w-full max-w-[140px] rounded-full bg-gradient-to-b from-neutral-800 to-neutral-950 dark:from-white dark:to-neutral-200 py-2 text-xs font-semibold text-white dark:text-neutral-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_1px_3px_rgba(0,0,0,0.2)] hover:opacity-90 transition-opacity cursor-pointer"
+                  >
+                    {plan.cta}
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            {/* Groups */}
+            {COMPARE_GROUPS.map((group) => (
+              <div key={group.title} className="mt-6">
+                <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                  {group.title}
+                </div>
+                <div className="divide-y divide-neutral-200/80 dark:divide-neutral-800/80">
+                  {group.rows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] items-center gap-4 py-4 text-[13px]"
+                    >
+                      <span className="text-neutral-700 dark:text-neutral-300">{row.label}</span>
+                      {PLANS.map((plan) => {
+                        const val = row.values[plan.id];
+                        return (
+                          <div key={plan.id} className="flex items-center justify-center text-center">
+                            {val === true ? (
+                              <BlackCheck />
+                            ) : val === false ? (
+                              <span className="text-neutral-400">—</span>
+                            ) : (
+                              <span className="font-medium text-neutral-800 dark:text-neutral-200">
+                                {val}
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
     </div>
   );
 }
