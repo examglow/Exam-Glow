@@ -34,13 +34,19 @@ async function getBindings(): Promise<{
   supabaseUrl?: string | undefined;
   supabaseKey?: string | undefined;
 }> {
-  let cfEnv: Record<string, unknown> = {};
-  try {
-    const cf = await import("cloudflare:workers");
-    cfEnv = (cf.env as Record<string, unknown>) ?? {};
-  } catch {}
+  const g = globalThis as unknown as {
+    __env__?: Record<string, unknown>;
+    EXAMGLOW_ACCOUNTS?: KVLike;
+    DB?: D1Like;
+  };
+  let cfEnv: Record<string, unknown> = g.__env__ ?? {};
+  if (Object.keys(cfEnv).length === 0) {
+    try {
+      const cf = await import("cloudflare:workers");
+      cfEnv = (cf.env as Record<string, unknown>) ?? {};
+    } catch {}
+  }
 
-  const g = globalThis as unknown as { EXAMGLOW_ACCOUNTS?: KVLike; DB?: D1Like };
   const kv = (cfEnv["EXAMGLOW_ACCOUNTS"] as KVLike | undefined) ?? g.EXAMGLOW_ACCOUNTS;
   const db = (cfEnv["DB"] as D1Like | undefined) ?? g.DB;
 

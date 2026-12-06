@@ -22,6 +22,9 @@ async function getAccessToken(clientId: string, secret: string): Promise<string>
  * card details and PayPal Card Fields approves the transaction.
  */
 async function getEnvVar(key: string): Promise<string> {
+  const gEnv = (globalThis as { __env__?: Record<string, unknown> }).__env__;
+  const fromGlobal = gEnv?.[key];
+  if (typeof fromGlobal === "string" && fromGlobal.trim()) return fromGlobal.trim();
   const fromProcess = (process.env[key] as string | undefined)?.trim();
   if (fromProcess) return fromProcess;
   try {

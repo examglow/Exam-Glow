@@ -31,6 +31,8 @@ import {
 export const Route = createFileRoute("/checkout")({
   validateSearch: (s: Record<string, unknown>) => ({
     plan: (s["plan"] as string) || "termly",
+    token: (s["token"] as string) || "",
+    cancelled: (s["cancelled"] as string) || "",
   }),
   head: () => ({
     meta: [
@@ -101,7 +103,7 @@ const PLANS: Record<string, { name: string; period: string; days: number; featur
 
 function CheckoutPage() {
   const navigate = useNavigate();
-  const { plan: searchPlan } = useSearch({ from: "/checkout" });
+  const { plan: searchPlan, token: returnToken, cancelled } = useSearch({ from: "/checkout" });
   const planKey = PLANS[searchPlan] ? searchPlan : "termly";
   const plan = PLANS[planKey]!;
 
@@ -110,6 +112,7 @@ function CheckoutPage() {
   const [sdkError, setSdkError] = useState<string | null>(null);
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [isCapturing, setIsCapturing] = useState(false);
+  const [isRedirecting, setIsRedirecting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
   const paypalContainerRef = useRef<HTMLDivElement | null>(null);
@@ -315,10 +318,75 @@ function CheckoutPage() {
   }, [activateSubscription, paypalAmount, paypalCurrency, plan.name]);
 
   useEffect(() => {
-    if (!success) {
+    if (cancelled) {
+      setPaymentError("Payment was cancelled. You can try again whenever you're ready.");
+    }
+  }, [cancelled]);
+
+  // Handle return from full-page PayPal / Card redirect (?token=ORDER_ID)
+  useEffect(() => {
+    if (!returnToken || success) return;
+    let active = true;
+    setIsCapturing(true);
+    setPaymentError(null);
+    fetch("/api/paypal-capture", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ orderId: returnToken }),
+    })
+      .then(async (res) => {
+        if (!active) return;
+        if (res.ok) {
+          await activateSubscription(returnToken);
+        } else {
+          const data = (await res.json().catch(() => ({}))) as { error?: string };
+          setIsCapturing(false);
+          setPaymentError(data.error || "Payment could not be completed. Please try again.");
+        }
+      })
+      .catch(() => {
+        if (!active) return;
+        setIsCapturing(false);
+        setPaymentError("Network error while confirming payment. Please try again.");
+      });
+    return () => {
+      active = false;
+    };
+  }, [activateSubscription, returnToken, success]);
+
+  const handleFullPagePayPal = async () => {
+    setIsRedirecting(true);
+    setPaymentError(null);
+    try {
+      const res = await fetch("/api/paypal-order", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          planId: planKey,
+          currency: paypalCurrency,
+          amount: paypalAmount,
+          returnUrl: `${window.location.origin}/checkout?plan=${planKey}`,
+          cancelUrl: `${window.location.origin}/checkout?plan=${planKey}&cancelled=1`,
+        }),
+      });
+      const data = (await res.json()) as { approveUrl?: string; error?: string };
+      if (res.ok && data.approveUrl) {
+        window.location.href = data.approveUrl;
+        return;
+      }
+      setPaymentError(data.error || "Unable to open PayPal checkout. Please try again.");
+    } catch {
+      setPaymentError("Network error starting PayPal checkout. Please try again.");
+    } finally {
+      setIsRedirecting(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!success && !returnToken) {
       void initPayPal();
     }
-  }, [initPayPal, success]);
+  }, [initPayPal, returnToken, success]);
 
   if (success) {
     return (
@@ -477,6 +545,21 @@ function CheckoutPage() {
               ref={paypalContainerRef}
               className={isCapturing ? "opacity-50 pointer-events-none min-h-[110px]" : "min-h-[110px]"}
             />
+
+            <button
+              type="button"
+              disabled={isRedirecting || isCapturing}
+              onClick={() => void handleFullPagePayPal()}
+              className="w-full rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 py-2.5 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors disabled:opacity-50 cursor-pointer"
+            >
+              {isRedirecting ? "Opening PayPal..." : "Popup not loading? Pay on PayPal / Card (Full Page)"}
+            </button>
+
+            {currency.code !== paypalCurrency && (
+              <p className="text-center text-[11px] text-neutral-500">
+                Displayed in {currency.code} · Processed as {paypalAmount} {paypalCurrency} via PayPal
+              </p>
+            )}
 
             <p className="pt-1 text-center text-[11px] text-neutral-400">
               Cancel anytime · 30-day money-back guarantee

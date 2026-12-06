@@ -24,6 +24,9 @@ async function getAccessToken(clientId: string, secret: string): Promise<string>
  * The frontend uses this ID to initialise PayPal Card Fields.
  */
 async function getEnvVar(key: string): Promise<string> {
+  const gEnv = (globalThis as { __env__?: Record<string, unknown> }).__env__;
+  const fromGlobal = gEnv?.[key];
+  if (typeof fromGlobal === "string" && fromGlobal.trim()) return fromGlobal.trim();
   const fromProcess = (process.env[key] as string | undefined)?.trim();
   if (fromProcess) return fromProcess;
   try {
@@ -37,9 +40,10 @@ async function getEnvVar(key: string): Promise<string> {
 export const Route = createFileRoute("/api/paypal-order")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
         const clientId = await getEnvVar("VITE_PAYPAL_CLIENT_ID");
-        return new Response(JSON.stringify({ clientId }), {
+        const country = request.headers.get("cf-ipcountry") ?? "";
+        return new Response(JSON.stringify({ clientId, country }), {
           headers: { "content-type": "application/json", "cache-control": "no-store" },
         });
       },
@@ -58,13 +62,9 @@ export const Route = createFileRoute("/api/paypal-order")({
           );
         }
 
-        let body: { amount?: string; currency?: string; planId?: string };
+        let body: { amount?: string; currency?: string; planId?: string; returnUrl?: string; cancelUrl?: string };
         try {
-          body = (await request.json()) as {
-            amount?: string;
-            currency?: string;
-            planId?: string;
-          };
+          body = (await request.json()) as typeof body;
         } catch {
           return new Response(JSON.stringify({ error: "Invalid request body" }), {
             status: 400,
@@ -72,7 +72,7 @@ export const Route = createFileRoute("/api/paypal-order")({
           });
         }
 
-        const { amount, currency, planId } = body;
+        const { amount, currency, planId, returnUrl, cancelUrl } = body;
         if (!amount || !currency || !planId) {
           return new Response(
             JSON.stringify({ error: "Missing required fields: amount, currency, planId" }),
@@ -82,6 +82,7 @@ export const Route = createFileRoute("/api/paypal-order")({
 
         try {
           const accessToken = await getAccessToken(clientId, secret);
+          const origin = new URL(request.url).origin;
 
           const orderRes = await fetch(`${PAYPAL_API}/v2/checkout/orders`, {
             method: "POST",
@@ -101,11 +102,23 @@ export const Route = createFileRoute("/api/paypal-order")({
                   },
                 },
               ],
+              payment_source: {
+                paypal: {
+                  experience_context: {
+                    brand_name: "ExamGlow",
+                    landing_page: "GUEST_CHECKOUT",
+                    user_action: "PAY_NOW",
+                    return_url: returnUrl || `${origin}/checkout?plan=${planId}`,
+                    cancel_url: cancelUrl || `${origin}/checkout?plan=${planId}&cancelled=1`,
+                  },
+                },
+              },
             }),
           });
 
           const orderData = (await orderRes.json()) as {
             id?: string;
+            links?: { rel: string; href: string }[];
             details?: { description?: string }[];
           };
 
@@ -118,7 +131,14 @@ export const Route = createFileRoute("/api/paypal-order")({
             });
           }
 
-          return new Response(JSON.stringify({ orderId: orderData.id }), { headers });
+          const approveUrl =
+            orderData.links?.find((l) => l.rel === "payer-action" || l.rel === "approve")?.href ??
+            null;
+
+          return new Response(
+            JSON.stringify({ id: orderData.id, orderId: orderData.id, approveUrl }),
+            { headers },
+          );
         } catch (err: unknown) {
           const msg = err instanceof Error ? err.message : "PayPal order creation failed";
           return new Response(JSON.stringify({ error: msg }), { status: 500, headers });

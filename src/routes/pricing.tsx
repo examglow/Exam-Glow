@@ -102,7 +102,7 @@ const PLANS: PlanCardDef[] = [
 
 type CompareRow = {
   label: string;
-  values: Record<PlanId, boolean | string>;
+  values: Record<PlanId, boolean | string> | ((c: CurrencyInfo) => Record<PlanId, string>);
 };
 
 const COMPARE_GROUPS: { title: string; rows: CompareRow[] }[] = [
@@ -111,21 +111,21 @@ const COMPARE_GROUPS: { title: string; rows: CompareRow[] }[] = [
     rows: [
       {
         label: "Pay per period",
-        values: {
-          weekly: "$2 USD/wk",
-          monthly: "$10 USD/mo",
-          termly: "$24 USD/3mo",
-          yearly: "$34 USD/yr",
-        },
+        values: (c) => ({
+          weekly: `${formatPrice("weekly", c).replace(/\.00$/, "")}/wk`,
+          monthly: `${formatPrice("monthly", c).replace(/\.00$/, "")}/mo`,
+          termly: `${formatPrice("termly", c).replace(/\.00$/, "")}/3mo`,
+          yearly: `${formatPrice("yearly", c).replace(/\.00$/, "")}/yr`,
+        }),
       },
       {
         label: "Effective monthly cost",
-        values: {
-          weekly: "$8 USD/mo",
-          monthly: "$10 USD/mo",
-          termly: "$8 USD/mo",
-          yearly: "$2.83 USD/mo",
-        },
+        values: (c) => ({
+          weekly: `${c.symbol}${(8 * c.rate).toLocaleString(undefined, { maximumFractionDigits: c.decimals })}/mo`,
+          monthly: `${formatPrice("monthly", c).replace(/\.00$/, "")}/mo`,
+          termly: `${c.symbol}${(8 * c.rate).toLocaleString(undefined, { maximumFractionDigits: c.decimals })}/mo`,
+          yearly: `${c.symbol}${((34 / 12) * c.rate).toLocaleString(undefined, { maximumFractionDigits: c.decimals })}/mo`,
+        }),
       },
     ],
   },
@@ -323,30 +323,34 @@ function PricingPage() {
                   {group.title}
                 </div>
                 <div className="divide-y divide-neutral-200/80 dark:divide-neutral-800/80">
-                  {group.rows.map((row) => (
-                    <div
-                      key={row.label}
-                      className="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] items-center gap-4 py-4 text-[13px]"
-                    >
-                      <span className="text-neutral-700 dark:text-neutral-300">{row.label}</span>
-                      {PLANS.map((plan) => {
-                        const val = row.values[plan.id];
-                        return (
-                          <div key={plan.id} className="flex items-center justify-center text-center">
-                            {val === true ? (
-                              <BlackCheck />
-                            ) : val === false ? (
-                              <span className="text-neutral-400">—</span>
-                            ) : (
-                              <span className="font-medium text-neutral-800 dark:text-neutral-200">
-                                {val}
-                              </span>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ))}
+                  {group.rows.map((row) => {
+                    const rowValues =
+                      typeof row.values === "function" ? row.values(currency) : row.values;
+                    return (
+                      <div
+                        key={row.label}
+                        className="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] items-center gap-4 py-4 text-[13px]"
+                      >
+                        <span className="text-neutral-700 dark:text-neutral-300">{row.label}</span>
+                        {PLANS.map((plan) => {
+                          const val = rowValues[plan.id];
+                          return (
+                            <div key={plan.id} className="flex items-center justify-center text-center">
+                              {val === true ? (
+                                <BlackCheck />
+                              ) : val === false ? (
+                                <span className="text-neutral-400">—</span>
+                              ) : (
+                                <span className="font-medium text-neutral-800 dark:text-neutral-200">
+                                  {val}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             ))}
