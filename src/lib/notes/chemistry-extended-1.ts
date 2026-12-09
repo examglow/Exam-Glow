@@ -39,6 +39,7 @@ export const CHEMISTRY_EXTENDED_PART1: Chapter[] = [
           "Explain why the temperature does not change while ice is melting at $0°\\text{C}$.",
           "Sketch a cooling curve for liquid water turning into ice and label the freezing point.",
         ],
+        figure: "![States of Matter & Kinetic Particle Theory](/notes/chemistry/chem-ext-01-states-of-matter.jpg)",
       },
       {
         title: "Diffusion and Effect of Molecular Mass (Mr)",
