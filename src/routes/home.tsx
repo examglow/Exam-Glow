@@ -96,7 +96,7 @@ const partnerships = [
   },
 ];
 
-function HomePage() {
+export function HomePage() {
   const [searchQuery, setSearchQuery] = useState("");
 
   return (

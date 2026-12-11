@@ -43,6 +43,7 @@ import { MessageResponse } from "@/components/ai-elements/message";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { callGemini, cleanUnnecessaryDollars, type ChatMessage } from "@/lib/ai-router";
 import { incrementAiMessageCount } from "@/lib/onboarding";
+import { checkAndTrackAiMessage } from "@/lib/guest-gate";
 import { playRealisticVoice, stopRealisticVoice } from "@/lib/gemini-tts";
 import { extractPdfText } from "@/lib/pdf-extract";
 
@@ -326,6 +327,8 @@ export function StudyChat({
   async function send(text: string) {
     const trimmed = text.trim();
     if ((!trimmed && !attachment) || status !== "ready") return;
+    const allowed = await checkAndTrackAiMessage();
+    if (!allowed) return;
 
     let composedContent = trimmed;
     if (!composedContent && attachment) {

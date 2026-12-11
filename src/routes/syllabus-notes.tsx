@@ -38,6 +38,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { DashboardLayout } from "@/components/dashboard-page";
+import { checkAndTrackNoteView } from "@/lib/guest-gate";
 import { useAppLayout } from "@/lib/app-layout-context";
 import { ThemeColorChooser } from "@/components/theme-color-chooser";
 import { MessageResponse } from "@/components/ai-elements/message";
@@ -1590,6 +1591,21 @@ export function SyllabusNotesPage() {
   const activeArticle = STUDY_ARTICLES.find((a) => a.id === articleId || a.slug === articleId) ?? null;
 
   const view = rawView || (activeChapter ? "reader" : activeArticle ? "article" : subjectId ? "hub" : "directory");
+
+  // Enforce 2-note guest trial limit (tracked by IP)
+  useEffect(() => {
+    if (!activeChapter || !selectedSubject) return;
+    const noteKey = `${selectedSubject.id}:${activeChapter.number}`;
+    let cancelled = false;
+    checkAndTrackNoteView(noteKey).then((allowed) => {
+      if (!cancelled && !allowed) {
+        goTo(selectedSubject.id, undefined, "topics", board, undefined, biologyLevel);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeChapter?.number, selectedSubject?.id]);
 
   const goTo = (
     subject: string | null,

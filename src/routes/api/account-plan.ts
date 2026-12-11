@@ -169,11 +169,127 @@ async function writeToSupabase(url: string, key: string, record: AccountRecord) 
   }
 }
 
+export const GUEST_AI_LIMIT = 3;
+export const GUEST_NOTES_LIMIT = 2;
+
+export interface GuestUsageRecord {
+  aiMessages: number;
+  notesViewed: string[];
+  updatedAt: number;
+}
+
+export function getClientIp(request: Request): string {
+  const cfIp = request.headers.get("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
+  const xff = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (xff) return xff;
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+  return "127.0.0.1";
+}
+
+async function ensureGuestD1Table(db: D1Like) {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS guest_usage_ip (
+        ip TEXT PRIMARY KEY,
+        ai_messages INTEGER NOT NULL DEFAULT 0,
+        notes_viewed TEXT NOT NULL DEFAULT '[]',
+        updated_at INTEGER NOT NULL
+      )`
+    )
+    .run();
+}
+
+export async function readGuestUsage(ip: string): Promise<GuestUsageRecord> {
+  const { kv, db } = await getBindings();
+  const key = `ip:${ip}`;
+
+  if (db) {
+    try {
+      await ensureGuestD1Table(db);
+      const row = await db
+        .prepare("SELECT ai_messages, notes_viewed, updated_at FROM guest_usage_ip WHERE ip = ? LIMIT 1")
+        .bind(ip)
+        .first<{ ai_messages: number; notes_viewed: string; updated_at: number }>();
+      if (row) {
+        return {
+          aiMessages: Number(row.ai_messages) || 0,
+          notesViewed: JSON.parse(row.notes_viewed || "[]") as string[],
+          updatedAt: row.updated_at || Date.now(),
+        };
+      }
+    } catch {}
+  }
+
+  if (kv) {
+    try {
+      const raw = await kv.get(key);
+      if (raw) return JSON.parse(raw) as GuestUsageRecord;
+    } catch {}
+  }
+
+  const memRaw = memoryStore.get(key);
+  if (memRaw) {
+    try {
+      return JSON.parse(memRaw) as GuestUsageRecord;
+    } catch {}
+  }
+
+  return { aiMessages: 0, notesViewed: [], updatedAt: Date.now() };
+}
+
+export async function writeGuestUsage(ip: string, record: GuestUsageRecord): Promise<void> {
+  const { kv, db } = await getBindings();
+  const key = `ip:${ip}`;
+  const jsonStr = JSON.stringify(record);
+
+  memoryStore.set(key, jsonStr);
+
+  if (kv) {
+    try {
+      await kv.put(key, jsonStr);
+    } catch {}
+  }
+
+  if (db) {
+    try {
+      await ensureGuestD1Table(db);
+      await db
+        .prepare(
+          `INSERT INTO guest_usage_ip (ip, ai_messages, notes_viewed, updated_at)
+           VALUES (?, ?, ?, ?)
+           ON CONFLICT(ip) DO UPDATE SET
+             ai_messages = excluded.ai_messages,
+             notes_viewed = excluded.notes_viewed,
+             updated_at = excluded.updated_at`
+        )
+        .bind(ip, record.aiMessages, JSON.stringify(record.notesViewed), record.updatedAt)
+        .run();
+    } catch {}
+  }
+}
+
 export const Route = createFileRoute("/api/account-plan")({
   server: {
     handlers: {
       GET: async ({ request }) => {
         const url = new URL(request.url);
+        if (url.searchParams.get("usage") === "1") {
+          const ip = getClientIp(request);
+          const usage = await readGuestUsage(ip);
+          return new Response(
+            JSON.stringify({
+              aiMessages: usage.aiMessages,
+              notesCount: usage.notesViewed.length,
+              notesViewed: usage.notesViewed,
+              aiLimit: GUEST_AI_LIMIT,
+              notesLimit: GUEST_NOTES_LIMIT,
+            }),
+            { headers: { "content-type": "application/json", "cache-control": "no-store" } }
+          );
+        }
+
         const email = url.searchParams.get("email")?.trim().toLowerCase();
         const sub = url.searchParams.get("sub")?.trim();
 
@@ -267,6 +383,8 @@ export const Route = createFileRoute("/api/account-plan")({
 
       POST: async ({ request }) => {
         let body: {
+          action?: "track_ai" | "track_note";
+          noteKey?: string;
           email?: string;
           sub?: string;
           plan?: "weekly" | "termly" | "yearly" | "free";
@@ -282,6 +400,73 @@ export const Route = createFileRoute("/api/account-plan")({
             status: 400,
             headers: { "content-type": "application/json" },
           });
+        }
+
+        if (body.action === "track_ai" || body.action === "track_note") {
+          const ip = getClientIp(request);
+          const usage = await readGuestUsage(ip);
+
+          if (body.action === "track_ai") {
+            if (usage.aiMessages >= GUEST_AI_LIMIT) {
+              return new Response(
+                JSON.stringify({
+                  allowed: false,
+                  reason: "ai_limit",
+                  aiMessages: usage.aiMessages,
+                  notesCount: usage.notesViewed.length,
+                  aiLimit: GUEST_AI_LIMIT,
+                  notesLimit: GUEST_NOTES_LIMIT,
+                }),
+                { status: 402, headers: { "content-type": "application/json" } }
+              );
+            }
+            usage.aiMessages += 1;
+            usage.updatedAt = Date.now();
+            await writeGuestUsage(ip, usage);
+            return new Response(
+              JSON.stringify({
+                allowed: true,
+                aiMessages: usage.aiMessages,
+                notesCount: usage.notesViewed.length,
+                aiLimit: GUEST_AI_LIMIT,
+                notesLimit: GUEST_NOTES_LIMIT,
+              }),
+              { headers: { "content-type": "application/json" } }
+            );
+          }
+
+          if (body.action === "track_note") {
+            const noteKey = (body.noteKey ?? "").trim();
+            const alreadyViewed = noteKey ? usage.notesViewed.includes(noteKey) : false;
+            if (!alreadyViewed && usage.notesViewed.length >= GUEST_NOTES_LIMIT) {
+              return new Response(
+                JSON.stringify({
+                  allowed: false,
+                  reason: "notes_limit",
+                  aiMessages: usage.aiMessages,
+                  notesCount: usage.notesViewed.length,
+                  aiLimit: GUEST_AI_LIMIT,
+                  notesLimit: GUEST_NOTES_LIMIT,
+                }),
+                { status: 402, headers: { "content-type": "application/json" } }
+              );
+            }
+            if (noteKey && !alreadyViewed) {
+              usage.notesViewed.push(noteKey);
+              usage.updatedAt = Date.now();
+              await writeGuestUsage(ip, usage);
+            }
+            return new Response(
+              JSON.stringify({
+                allowed: true,
+                aiMessages: usage.aiMessages,
+                notesCount: usage.notesViewed.length,
+                aiLimit: GUEST_AI_LIMIT,
+                notesLimit: GUEST_NOTES_LIMIT,
+              }),
+              { headers: { "content-type": "application/json" } }
+            );
+          }
         }
 
         const email = body.email?.trim().toLowerCase();

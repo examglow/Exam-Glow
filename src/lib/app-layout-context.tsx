@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
+import { checkAndTrackAiMessage } from "@/lib/guest-gate";
 
 export type ThemeMode = "light" | "dark" | "pink";
 
@@ -128,6 +129,8 @@ export function AppLayoutProvider({ children }: { children: ReactNode }) {
 
   const sendMessage = async (text: string) => {
     if (!text.trim() || isAiLoading) return;
+    const allowed = await checkAndTrackAiMessage();
+    if (!allowed) return;
     const userMsg: ChatMessage = {
       id: Date.now().toString(),
       role: "user",

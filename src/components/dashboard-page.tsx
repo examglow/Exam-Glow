@@ -36,6 +36,7 @@ import {
 } from "@/lib/onboarding";
 import { markLoggedOut } from "@/lib/auth";
 import { ExamGlowAiDrawer, BottomRightFloatingControls } from "@/components/due-otter-ai-drawer";
+import { TrialGateModal } from "@/components/trial-gate-modal";
 import { useAppLayout } from "@/lib/app-layout-context";
 import { Bot, Sparkles } from "lucide-react";
 
@@ -534,6 +535,8 @@ export function DashboardLayout({
       <ExamGlowAiDrawer />
       {/* Bottom Right Floating Controls: Color Chooser (slides out) & Chatbot SVG */}
       <BottomRightFloatingControls />
+      {/* Guest Trial Gate (3 AI messages / 2 notes) */}
+      <TrialGateModal />
     </div>
   );
 }
