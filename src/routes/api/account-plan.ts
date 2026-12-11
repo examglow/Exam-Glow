@@ -59,7 +59,8 @@ async function getBindings(): Promise<{
 
   const renderUrl = (
     (cfEnv["RENDER_API_URL"] as string | undefined) ??
-    process.env["RENDER_API_URL"]
+    process.env["RENDER_API_URL"] ??
+    "https://exam-glow.onrender.com"
   )?.trim().replace(/\/+$/, "");
 
   const renderKey = (
