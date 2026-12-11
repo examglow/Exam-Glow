@@ -1,25 +1,28 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, useCallback, useRef } from "react";
 import {
   Users,
-  Mail,
+  Crown,
+  UserCheck,
+  DollarSign,
+  Bot,
+  RefreshCw,
   LogOut,
+  ArrowLeft,
+  Mail,
   Trash2,
   Search,
-  Crown,
-  RefreshCw,
   X,
   Send,
   ChevronDown,
   Loader2,
   AlertCircle,
-  Bot,
   Sparkles,
   ArrowUp,
+  Menu,
 } from "lucide-react";
 
 import logoMark from "@/assets/logo-mark.png";
-import { DashboardLayout } from "@/components/dashboard-page";
 import {
   fetchAccounts,
   logoutAccount,
@@ -39,6 +42,8 @@ export const Route = createFileRoute("/admin")({
 const ADMIN_PASSWORD = "examglow-admin-2026";
 const ADMIN_AUTH_KEY = "examglow.admin_authed";
 const PLANS = Object.keys(PLAN_LABELS) as PlanLabel[];
+
+type AdminSection = "all" | "paid" | "free" | "revenue";
 
 function EmailModal({ account, onClose }: { account: AdminAccount; onClose: () => void }) {
   const [subject, setSubject] = useState("");
@@ -198,9 +203,7 @@ function PlanSelector({
                     setOpen(false);
                   }}
                   className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition cursor-pointer ${
-                    active
-                      ? "bg-[#FFD634] text-zinc-950 font-bold"
-                      : "text-foreground hover:bg-muted"
+                    active ? "bg-[#FFD634] text-zinc-950 font-bold" : "text-foreground hover:bg-muted"
                   }`}
                 >
                   <span className="flex items-center gap-1.5">
@@ -279,7 +282,6 @@ function UserRow({
               type="button"
               onClick={() => onAdjustDays(7)}
               className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
-              title="Add 7 days"
             >
               +7d
             </button>
@@ -287,7 +289,6 @@ function UserRow({
               type="button"
               onClick={() => onAdjustDays(30)}
               className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
-              title="Add 30 days"
             >
               +30d
             </button>
@@ -295,7 +296,6 @@ function UserRow({
               type="button"
               onClick={() => onAdjustDays(-7)}
               className="rounded-md bg-rose-500/15 px-1.5 py-0.5 font-semibold text-rose-600 dark:text-rose-300 hover:bg-rose-500/25 cursor-pointer"
-              title="Reduce 7 days"
             >
               -7d
             </button>
@@ -369,9 +369,18 @@ function UserRow({
   );
 }
 
+type AgentAction = {
+  type: "set_plan" | "adjust_days" | "delete" | "filter";
+  email?: string;
+  plan?: PlanLabel;
+  days?: number;
+  query?: string;
+};
+
 type AgentMessage = {
   role: "user" | "assistant";
   content: string;
+  actionsApplied?: string[];
 };
 
 function AdminPage() {
@@ -386,6 +395,8 @@ function AdminPage() {
   const [passwordInput, setPasswordInput] = useState("");
   const [authError, setAuthError] = useState(false);
 
+  const [section, setSection] = useState<AdminSection>("all");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [accounts, setAccounts] = useState<AdminAccount[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -393,7 +404,7 @@ function AdminPage() {
   const [planFilter, setPlanFilter] = useState<PlanLabel | "all">("all");
   const [emailTarget, setEmailTarget] = useState<AdminAccount | null>(null);
 
-  // Right Slide-Out Admin AI Agent
+  // Full-Agentic Admin AI (Right Slide-Out)
   const [agentOpen, setAgentOpen] = useState(false);
   const [agentInput, setAgentInput] = useState("");
   const [agentBusy, setAgentBusy] = useState(false);
@@ -401,7 +412,7 @@ function AdminPage() {
     {
       role: "assistant",
       content:
-        'Hi! I\'m your **Admin Agent**. Ask me to manage accounts or inspect data — e.g. `"show me all free users"`, `"delete all free users"`, or `"upgrade user@gmail.com to yearly"`.',
+        'I am your **ExamGlow Admin Agent**. I can inspect accounts and execute real database changes.\n\nTry: `"delete all free users"`, `"upgrade user@gmail.com to yearly"`, `"give user@gmail.com +30 days"`, or `"show all paid users"`.',
     },
   ]);
 
@@ -411,8 +422,7 @@ function AdminPage() {
     try {
       setAccounts(await fetchAccounts());
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Failed to load accounts";
-      setLoadError(msg);
+      setLoadError(e instanceof Error ? e.message : "Failed to load accounts");
     } finally {
       setLoading(false);
     }
@@ -480,6 +490,54 @@ function AdminPage() {
     );
   }
 
+  async function executeAgentActions(actions: AgentAction[], currentAccounts: AdminAccount[]) {
+    const applied: string[] = [];
+    let working = [...currentAccounts];
+
+    for (const act of actions) {
+      if (act.type === "filter") {
+        if (act.plan) {
+          setSection(act.plan === "free" ? "free" : "all");
+          setPlanFilter(act.plan);
+          applied.push(`Filtered by ${PLAN_LABELS[act.plan]}`);
+        }
+        if (typeof act.query === "string") {
+          setSearch(act.query);
+          applied.push(`Search: "${act.query}"`);
+        }
+      } else if (act.type === "set_plan" && act.plan) {
+        const targets = act.email
+          ? working.filter((a) => a.email.toLowerCase() === act.email!.toLowerCase())
+          : [];
+        for (const acc of targets) {
+          await handlePlanChange(acc, act.plan);
+          applied.push(`${acc.email} → ${PLAN_LABELS[act.plan]}`);
+        }
+      } else if (act.type === "adjust_days" && typeof act.days === "number") {
+        const targets = act.email
+          ? working.filter((a) => a.email.toLowerCase() === act.email!.toLowerCase())
+          : [];
+        for (const acc of targets) {
+          await handleAdjustDays(acc, act.days);
+          applied.push(`${acc.email} (${act.days >= 0 ? "+" : ""}${act.days}d)`);
+        }
+      } else if (act.type === "delete") {
+        const targets = act.email
+          ? working.filter((a) => a.email.toLowerCase() === act.email!.toLowerCase())
+          : act.plan
+            ? working.filter((a) => a.plan === act.plan)
+            : [];
+        for (const acc of targets) {
+          await deleteAccount(acc.id, acc.email);
+          working = working.filter((w) => w.id !== acc.id);
+          applied.push(`Deleted ${acc.email || acc.name}`);
+        }
+        setAccounts(working);
+      }
+    }
+    return applied;
+  }
+
   async function runAdminAgent(promptText: string) {
     const q = promptText.trim();
     if (!q || agentBusy) return;
@@ -488,134 +546,88 @@ function AdminPage() {
     setAgentBusy(true);
 
     try {
-      const lower = q.toLowerCase();
+      const accountSnapshot = accounts.slice(0, 60).map((a) => ({
+        name: a.name,
+        email: a.email,
+        plan: a.plan,
+        auth: a.role || "Google",
+        renewalDue: a.renewalDue ? new Date(a.renewalDue).toISOString().slice(0, 10) : null,
+      }));
 
-      // 1. Delete all <plan> users
-      const deleteAllMatch = lower.match(/delete\s+(?:all\s+)?(free|weekly|monthly|termly|yearly)\s+users?/i);
-      if (deleteAllMatch) {
-        const targetPlan = deleteAllMatch[1]!.toLowerCase() as PlanLabel;
-        const targets = accounts.filter((a) => a.plan === targetPlan);
-        if (targets.length === 0) {
-          setAgentMessages((prev) => [
-            ...prev,
-            { role: "assistant", content: `There are 0 accounts on the **${PLAN_LABELS[targetPlan]}** plan.` },
-          ]);
-          return;
-        }
-        for (const acc of targets) {
-          await deleteAccount(acc.id, acc.email);
-        }
-        setAccounts((prev) => prev.filter((a) => a.plan !== targetPlan));
-        setAgentMessages((prev) => [
-          ...prev,
-          {
-            role: "assistant",
-            content: `Deleted **${targets.length}** ${PLAN_LABELS[targetPlan]} account(s): ${targets
-              .map((t) => t.email || t.name)
-              .join(", ")}.`,
-          },
-        ]);
-        return;
-      }
-
-      // 2. Upgrade / downgrade specific email
-      const emailMatch = q.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-      const planMatch = lower.match(/\b(free|weekly|monthly|termly|yearly|complete|term\s*pass|exam-pass)\b/);
-      if (emailMatch && planMatch && /\b(upgrade|downgrade|change|set|make|reduce|increase|give)\b/i.test(lower)) {
-        const targetEmail = emailMatch[0].toLowerCase();
-        const rawPlan = planMatch[1]!.replace(/\s+/g, "");
-        const targetPlan: PlanLabel =
-          rawPlan === "complete" ? "yearly" : rawPlan === "termpass" ? "termly" : (rawPlan as PlanLabel);
-        const targetAcc = accounts.find((a) => a.email.toLowerCase() === targetEmail);
-        if (!targetAcc) {
-          setAgentMessages((prev) => [
-            ...prev,
-            { role: "assistant", content: `No account found with email **${targetEmail}**.` },
-          ]);
-          return;
-        }
-        await handlePlanChange(targetAcc, targetPlan);
-        setAgentMessages((prev) => [
-          ...prev,
-          {
-            role: "assistant",
-            content: `Updated **${targetAcc.name}** (${targetAcc.email}) to **${PLAN_LABELS[targetPlan]} (${PLAN_PRICES[targetPlan]})**.`,
-          },
-        ]);
-        return;
-      }
-
-      // 3. Show / filter accounts
-      if (/\b(show|list|find|filter|who)\b/i.test(lower)) {
-        const filterPlanMatch = lower.match(/\b(free|weekly|monthly|termly|yearly|paid|google|email)\b/);
-        let matched = accounts;
-        if (filterPlanMatch) {
-          const k = filterPlanMatch[1]!;
-          if (k === "paid") {
-            matched = accounts.filter((a) => a.plan !== "free");
-          } else if (k === "google" || k === "email") {
-            matched = accounts.filter((a) => (a.role || "google").toLowerCase() === k);
-          } else {
-            const p = k as PlanLabel;
-            matched = accounts.filter((a) => a.plan === p);
-            setPlanFilter(p);
-          }
-        } else {
-          setPlanFilter("all");
-        }
-
-        const listText =
-          matched.length === 0
-            ? "No matching accounts found."
-            : `Found **${matched.length}** account(s):\n` +
-              matched
-                .slice(0, 20)
-                .map((a) => `• **${a.name}** (${a.email || "no email"}) — ${PLAN_LABELS[a.plan]} · ${a.role || "Google"}`)
-                .join("\n");
-        setAgentMessages((prev) => [...prev, { role: "assistant", content: listText }]);
-        return;
-      }
-
-      // 4. General AI query over live accounts summary
-      const summary = accounts
-        .slice(0, 50)
-        .map((a) => `${a.name} | ${a.email} | plan=${a.plan} | auth=${a.role || "Google"}`)
-        .join("\n");
+      const systemAgentPrompt = `You are the ExamGlow Admin AI Agent with full authority to inspect and modify user accounts.
+You MUST respond with valid JSON only (no markdown fences) in this exact shape:
+{
+  "actions": [
+    { "type": "set_plan", "email": "user@example.com", "plan": "free|weekly|monthly|termly|yearly|exam-pass" },
+    { "type": "adjust_days", "email": "user@example.com", "days": 30 },
+    { "type": "delete", "email": "user@example.com" },
+    { "type": "delete", "plan": "free" },
+    { "type": "filter", "plan": "free", "query": "" }
+  ],
+  "reply": "Clear concise summary of what you found or executed."
+}
+Rules:
+- Only include actions in "actions" that the admin actually requested. If it's just a question, return "actions": [].
+- For bulk deletes like "delete all free users", emit {"type":"delete","plan":"free"}.
+- For specific user plan changes, match their exact email from the live database below.
+- Never invent accounts not present in the live database.`;
 
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           stream: false,
-          customInstruction:
-            "You are the ExamGlow Admin AI Agent. Answer concisely using ONLY the live user database rows provided. Never invent accounts.",
+          customInstruction: systemAgentPrompt,
           messages: [
             {
               role: "user",
-              content: `Live accounts (${accounts.length} total):\n${summary || "(none)"}\n\nAdmin request: ${q}`,
+              content: `Live accounts (${accounts.length} total):\n${JSON.stringify(accountSnapshot)}\n\nAdmin command: ${q}`,
             },
           ],
         }),
       });
+
       const data = (await res.json().catch(() => ({}))) as { text?: string };
+      const rawText = (data.text || "").trim();
+      const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        try {
+          const parsed = JSON.parse(jsonMatch[0]) as { actions?: AgentAction[]; reply?: string };
+          const applied = Array.isArray(parsed.actions)
+            ? await executeAgentActions(parsed.actions, accounts)
+            : [];
+          setAgentMessages((prev) => [
+            ...prev,
+            {
+              role: "assistant",
+              content: parsed.reply || "Done.",
+              ...(applied.length > 0 ? { actionsApplied: applied } : {}),
+            },
+          ]);
+          return;
+        } catch {}
+      }
+
       setAgentMessages((prev) => [
         ...prev,
-        {
-          role: "assistant",
-          content: data.text || `There are currently **${accounts.length}** accounts (${paidCount} paid, ${accounts.length - paidCount} free).`,
-        },
+        { role: "assistant", content: rawText || "Action completed." },
       ]);
     } catch {
       setAgentMessages((prev) => [
         ...prev,
-        { role: "assistant", content: "Could not complete that action. Please try again." },
+        { role: "assistant", content: "Could not complete that request. Please try again." },
       ]);
     } finally {
       setAgentBusy(false);
     }
   }
 
+  const paidAccounts = accounts.filter((a) => a.plan !== "free");
+  const freeAccounts = accounts.filter((a) => a.plan === "free");
+
   const filtered = accounts.filter((a) => {
+    if (section === "paid" && a.plan === "free") return false;
+    if (section === "free" && a.plan !== "free") return false;
     const q = search.trim().toLowerCase();
     return (
       (!q || a.name.toLowerCase().includes(q) || a.email.toLowerCase().includes(q)) &&
@@ -623,190 +635,376 @@ function AdminPage() {
     );
   });
 
-  const activeCount = accounts.filter((a) => a.sessionActive).length;
-  const paidCount = accounts.filter((a) => a.plan !== "free").length;
+  if (!authed) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-background px-4">
+        <div className="w-full max-w-sm rounded-3xl border border-border bg-card p-7 shadow-xl">
+          <div className="mb-6 text-center">
+            <img src={logoMark} alt="ExamGlow" className="mx-auto mb-3 size-12 rounded-full" />
+            <h1 className="text-xl font-bold text-foreground">ExamGlow Admin</h1>
+            <p className="mt-1 text-xs text-muted-foreground">Enter admin password to continue</p>
+          </div>
+          <form onSubmit={login} className="space-y-3.5">
+            <input
+              type="password"
+              value={passwordInput}
+              onChange={(e) => setPasswordInput(e.target.value)}
+              placeholder="Admin password"
+              autoFocus
+              className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none focus:border-[#FFD634]"
+            />
+            {authError && <p className="text-xs text-rose-500">Incorrect password.</p>}
+            <button
+              type="submit"
+              className="w-full rounded-full bg-[#FFD634] py-3 text-sm font-bold text-zinc-950 hover:bg-amber-300 transition cursor-pointer"
+            >
+              Sign in
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
-  return (
-    <DashboardLayout crumbs={[{ label: "Admin" }]}>
-      {emailTarget && <EmailModal account={emailTarget} onClose={() => setEmailTarget(null)} />}
+  const renderSidebarContent = (mobile = false) => (
+    <aside
+      className={
+        mobile
+          ? "flex h-full w-64 flex-col bg-sidebar text-sidebar-foreground"
+          : "app-sidebar hidden md:flex shrink-0 flex-col w-60"
+      }
+    >
+      <div className="flex h-14 items-center justify-between px-4">
+        <Link to="/admin" className="flex items-center gap-2.5">
+          <img src={logoMark} alt="ExamGlow" className="size-8 rounded-full" />
+          <span className="text-[15px] font-bold tracking-tight">ExamGlow</span>
+          <span className="rounded-full bg-[#FFD634]/20 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-600 dark:text-[#FFD634]">
+            Admin
+          </span>
+        </Link>
+        {mobile && (
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(false)}
+            className="rounded-lg p-1 text-muted-foreground hover:bg-muted cursor-pointer"
+          >
+            <X className="size-4" />
+          </button>
+        )}
+      </div>
 
-      {!authed ? (
-        <div className="flex min-h-[75dvh] items-center justify-center px-4">
-          <div className="w-full max-w-sm rounded-3xl border border-border bg-card p-7 shadow-xl">
-            <div className="mb-6 text-center">
-              <img src={logoMark} alt="ExamGlow" className="mx-auto mb-3 size-12 rounded-full" />
-              <h1 className="text-xl font-bold text-foreground">ExamGlow Admin</h1>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Enter admin password to manage users &amp; plans
-              </p>
-            </div>
-            <form onSubmit={login} className="space-y-3.5">
-              <input
-                type="password"
-                value={passwordInput}
-                onChange={(e) => setPasswordInput(e.target.value)}
-                placeholder="Admin password"
-                autoFocus
-                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none focus:border-[#FFD634]"
-              />
-              {authError && <p className="text-xs text-rose-500">Incorrect password.</p>}
-              <button
-                type="submit"
-                className="w-full rounded-full bg-[#FFD634] py-3 text-sm font-bold text-zinc-950 hover:bg-amber-300 transition cursor-pointer"
-              >
-                Sign in
-              </button>
-            </form>
+      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-5">
+        <div>
+          <p className="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-sidebar-muted">
+            Users
+          </p>
+          <div className="space-y-0.5">
+            <button
+              type="button"
+              onClick={() => {
+                setSection("all");
+                setPlanFilter("all");
+                if (mobile) setMobileNavOpen(false);
+              }}
+              className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-[13px] font-medium transition cursor-pointer ${
+                section === "all"
+                  ? "bg-sidebar-hover text-foreground font-semibold"
+                  : "text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground"
+              }`}
+            >
+              <span className="flex items-center gap-2.5">
+                <Users className="size-4" />
+                <span>All Accounts</span>
+              </span>
+              <span className="text-[11px] opacity-70">{accounts.length}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSection("paid");
+                setPlanFilter("all");
+                if (mobile) setMobileNavOpen(false);
+              }}
+              className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-[13px] font-medium transition cursor-pointer ${
+                section === "paid"
+                  ? "bg-sidebar-hover text-foreground font-semibold"
+                  : "text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground"
+              }`}
+            >
+              <span className="flex items-center gap-2.5">
+                <Crown className="size-4 text-amber-500" />
+                <span>Paid Users</span>
+              </span>
+              <span className="text-[11px] opacity-70">{paidAccounts.length}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSection("free");
+                setPlanFilter("all");
+                if (mobile) setMobileNavOpen(false);
+              }}
+              className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-[13px] font-medium transition cursor-pointer ${
+                section === "free"
+                  ? "bg-sidebar-hover text-foreground font-semibold"
+                  : "text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground"
+              }`}
+            >
+              <span className="flex items-center gap-2.5">
+                <UserCheck className="size-4" />
+                <span>Free Users</span>
+              </span>
+              <span className="text-[11px] opacity-70">{freeAccounts.length}</span>
+            </button>
           </div>
         </div>
-      ) : (
-        <div className="mx-auto max-w-[1200px] py-1">
-          {/* Top Action Bar */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h1 className="text-xl font-bold tracking-tight text-foreground">Accounts &amp; Plans</h1>
-              <p className="text-xs text-muted-foreground">
-                Manage Google &amp; email users, plans, and subscriptions
-              </p>
-            </div>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setAgentOpen(true)}
-                className="flex items-center gap-1.5 rounded-full bg-[#FFD634] px-4 py-2 text-xs font-bold text-zinc-950 shadow-xs hover:bg-amber-300 transition cursor-pointer"
-              >
-                <Bot className="size-3.5" />
-                <span>Admin Agent</span>
-              </button>
-              <button
-                type="button"
-                onClick={load}
-                disabled={loading}
-                className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50 cursor-pointer"
-              >
-                {loading ? <Loader2 className="size-3.5 animate-spin" /> : <RefreshCw className="size-3.5" />}
-                <span>Refresh</span>
-              </button>
-              <button
-                type="button"
-                onClick={signOutAdmin}
-                className="rounded-full border border-border bg-card px-3.5 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
-              >
-                Sign out
-              </button>
-            </div>
-          </div>
-
-          {/* Stats Row */}
-          <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <StatCard value={accounts.length} label="Total accounts" dot="bg-violet-400" />
-            <StatCard value={activeCount} label="Active sessions" dot="bg-emerald-400" />
-            <StatCard value={paidCount} label="Paid subscribers" dot="bg-[#FFD634]" />
-            <StatCard value={accounts.length - paidCount} label="Free plan users" dot="bg-zinc-400" />
-          </div>
-
-          {/* Search & Plan Filters */}
-          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="relative flex-1 sm:max-w-xs">
-              <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by name or email…"
-                className="w-full rounded-full border border-border bg-card py-2 pl-10 pr-4 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-[#FFD634]"
-              />
-            </div>
-            <div className="flex gap-2 overflow-x-auto pb-0.5">
-              {(["all", ...PLANS] as const).map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => setPlanFilter(p)}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                    planFilter === p
-                      ? "bg-[#FFD634] text-zinc-950"
-                      : "border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted"
-                  }`}
-                >
-                  {p === "all" ? "All plans" : PLAN_LABELS[p]}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {loadError && (
-            <div className="mb-4 flex items-center gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-500">
-              <AlertCircle className="size-4 shrink-0" />
-              {loadError}
-              <button type="button" onClick={load} className="ml-auto underline cursor-pointer">
-                Retry
-              </button>
-            </div>
-          )}
-
-          {/* Table */}
-          <div className="rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
-            {loading ? (
-              <div className="flex items-center justify-center gap-3 py-20 text-muted-foreground text-sm">
-                <Loader2 className="size-5 animate-spin" />
-                Loading accounts…
-              </div>
-            ) : filtered.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-20 text-center">
-                <Users className="mb-3 size-10 text-muted-foreground/50" />
-                <p className="text-sm font-medium text-muted-foreground">
-                  {accounts.length === 0
-                    ? "No accounts yet — users appear here automatically after signing in."
-                    : "No accounts match your search."}
-                </p>
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-border bg-muted/40 text-left">
-                      <th className="py-3 pl-5 pr-3 text-xs font-semibold text-muted-foreground">User</th>
-                      <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Plan</th>
-                      <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Auth</th>
-                      <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Session</th>
-                      <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Signed in</th>
-                      <th className="py-3 pl-3 pr-5 text-xs font-semibold text-muted-foreground">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filtered.map((account) => (
-                      <UserRow
-                        key={account.id}
-                        account={account}
-                        onLogout={() => handleLogout(account.id)}
-                        onDelete={() => handleDelete(account)}
-                        onPlanChange={(plan) => handlePlanChange(account, plan)}
-                        onAdjustDays={(daysDelta) => handleAdjustDays(account, daysDelta)}
-                        onEmail={() => setEmailTarget(account)}
-                      />
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-
-          <p className="mt-4 text-xs text-muted-foreground">
-            Showing {filtered.length} of {accounts.length} accounts · Synced with ExamGlow Render PostgreSQL
+        <div>
+          <p className="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-sidebar-muted">
+            Controls
           </p>
+          <div className="space-y-0.5">
+            <button
+              type="button"
+              onClick={() => {
+                setSection("revenue");
+                if (mobile) setMobileNavOpen(false);
+              }}
+              className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium transition cursor-pointer ${
+                section === "revenue"
+                  ? "bg-sidebar-hover text-foreground font-semibold"
+                  : "text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground"
+              }`}
+            >
+              <DollarSign className="size-4" />
+              <span>Plans &amp; Revenue</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setAgentOpen(true);
+                if (mobile) setMobileNavOpen(false);
+              }}
+              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground transition cursor-pointer"
+            >
+              <Bot className="size-4 text-[#FFD634]" />
+              <span>Admin AI Agent</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                void load();
+                if (mobile) setMobileNavOpen(false);
+              }}
+              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground transition cursor-pointer"
+            >
+              <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} />
+              <span>Sync Database</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <p className="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-sidebar-muted">
+            Navigation
+          </p>
+          <div className="space-y-0.5">
+            <Link
+              to="/home"
+              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground transition"
+            >
+              <ArrowLeft className="size-4" />
+              <span>Back to ExamGlow</span>
+            </Link>
+          </div>
+        </div>
+      </nav>
+
+      <div className="border-t border-sidebar-border p-3">
+        <button
+          type="button"
+          onClick={signOutAdmin}
+          className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
+        >
+          <LogOut className="size-4" />
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+  );
+
+  return (
+    <div className="flex h-dvh overflow-hidden app-frame">
+      {emailTarget && <EmailModal account={emailTarget} onClose={() => setEmailTarget(null)} />}
+
+      {renderSidebarContent(false)}
+
+      {mobileNavOpen && (
+        <div className="fixed inset-0 z-50 flex md:hidden">
+          <div className="fixed inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
+          <div className="relative z-10">{renderSidebarContent(true)}</div>
         </div>
       )}
 
-      {/* Right Slide-Out Admin AI Agent */}
+      <main className="app-panel min-w-0 flex-1 overflow-y-auto">
+        {/* Clean Top Bar */}
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border/60 bg-background/80 px-4 backdrop-blur sm:px-6">
+          <div className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted md:hidden cursor-pointer"
+            >
+              <Menu className="size-4" />
+            </button>
+            <span>
+              {section === "all"
+                ? "All Accounts"
+                : section === "paid"
+                  ? "Paid Users"
+                  : section === "free"
+                    ? "Free Users"
+                    : "Plans & Revenue"}
+            </span>
+          </div>
+        </header>
+
+        <div className="mx-auto max-w-[1200px] px-4 pb-20 pt-5 sm:px-6 lg:px-8">
+          {section === "revenue" ? (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {PLANS.map((p) => {
+                const count = accounts.filter((a) => a.plan === p).length;
+                return (
+                  <div key={p} className="rounded-2xl border border-border bg-card p-5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold text-foreground">{PLAN_LABELS[p]}</span>
+                      <span className="text-xs font-semibold text-muted-foreground">{PLAN_PRICES[p]}</span>
+                    </div>
+                    <p className="mt-3 text-3xl font-bold text-foreground">{count}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">registered account(s)</p>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <>
+              {/* Search & Plan Filters */}
+              <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="relative flex-1 sm:max-w-xs">
+                  <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <input
+                    type="search"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search by name or email…"
+                    className="w-full rounded-full border border-border bg-card py-2 pl-10 pr-4 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-[#FFD634]"
+                  />
+                </div>
+                <div className="flex gap-2 overflow-x-auto pb-0.5">
+                  {(["all", ...PLANS] as const).map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => setPlanFilter(p)}
+                      className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                        planFilter === p
+                          ? "bg-[#FFD634] text-zinc-950"
+                          : "border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted"
+                      }`}
+                    >
+                      {p === "all" ? "All plans" : PLAN_LABELS[p]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {loadError && (
+                <div className="mb-4 flex items-center gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-500">
+                  <AlertCircle className="size-4 shrink-0" />
+                  {loadError}
+                  <button type="button" onClick={load} className="ml-auto underline cursor-pointer">
+                    Retry
+                  </button>
+                </div>
+              )}
+
+              {/* Table */}
+              <div className="rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
+                {loading ? (
+                  <div className="flex items-center justify-center gap-3 py-20 text-muted-foreground text-sm">
+                    <Loader2 className="size-5 animate-spin" />
+                    Loading accounts…
+                  </div>
+                ) : filtered.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center py-20 text-center">
+                    <Users className="mb-3 size-10 text-muted-foreground/50" />
+                    <p className="text-sm font-medium text-muted-foreground">
+                      {accounts.length === 0
+                        ? "No accounts yet — users appear here automatically after signing in."
+                        : "No accounts match your filter."}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="border-b border-border bg-muted/40 text-left">
+                          <th className="py-3 pl-5 pr-3 text-xs font-semibold text-muted-foreground">User</th>
+                          <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Plan</th>
+                          <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Auth</th>
+                          <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Session</th>
+                          <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Signed in</th>
+                          <th className="py-3 pl-3 pr-5 text-xs font-semibold text-muted-foreground">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filtered.map((account) => (
+                          <UserRow
+                            key={account.id}
+                            account={account}
+                            onLogout={() => handleLogout(account.id)}
+                            onDelete={() => handleDelete(account)}
+                            onPlanChange={(plan) => handlePlanChange(account, plan)}
+                            onAdjustDays={(daysDelta) => handleAdjustDays(account, daysDelta)}
+                            onEmail={() => setEmailTarget(account)}
+                          />
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+
+              <p className="mt-4 text-xs text-muted-foreground">
+                Showing {filtered.length} of {accounts.length} accounts · Synced with Render PostgreSQL
+              </p>
+            </>
+          )}
+        </div>
+      </main>
+
+      {/* Bottom-Right Admin Agent Trigger */}
+      <button
+        type="button"
+        onClick={() => setAgentOpen(true)}
+        aria-label="Open Admin AI Agent"
+        className="fixed bottom-5 right-5 z-40 flex size-12 items-center justify-center rounded-full bg-[#FFD634] text-zinc-950 shadow-xl hover:scale-105 hover:bg-amber-300 transition cursor-pointer"
+      >
+        <Bot className="size-5" />
+      </button>
+
+      {/* Right Slide-Out Full-Agentic Admin AI */}
       {agentOpen && (
         <div className="fixed inset-0 z-[150] flex justify-end">
           <div
             className="absolute inset-0 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150"
             onClick={() => setAgentOpen(false)}
           />
-          <aside className="relative z-10 flex h-full w-full sm:w-[400px] flex-col border-l border-border bg-card text-foreground shadow-2xl animate-in slide-in-from-right duration-200">
+          <aside className="relative z-10 flex h-full w-full sm:w-[410px] flex-col border-l border-border bg-card text-foreground shadow-2xl animate-in slide-in-from-right duration-200">
             <div className="flex items-center justify-between border-b border-border px-4 py-3.5">
               <div className="flex items-center gap-2.5">
                 <span className="flex size-8 items-center justify-center rounded-xl bg-[#FFD634] text-zinc-950">
@@ -814,7 +1012,7 @@ function AdminPage() {
                 </span>
                 <div>
                   <h3 className="text-sm font-bold text-foreground">Admin AI Agent</h3>
-                  <p className="text-[11px] text-muted-foreground">Manage users &amp; plans by chat</p>
+                  <p className="text-[11px] text-muted-foreground">Full agentic database control</p>
                 </div>
               </div>
               <button
@@ -828,12 +1026,9 @@ function AdminPage() {
 
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
               {agentMessages.map((m, idx) => (
-                <div
-                  key={idx}
-                  className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
-                >
+                <div key={idx} className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}>
                   <div
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
+                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
                       m.role === "user"
                         ? "bg-[#1d4ed8] text-white"
                         : "border border-border bg-muted/50 text-foreground"
@@ -841,12 +1036,24 @@ function AdminPage() {
                   >
                     {m.content}
                   </div>
+                  {m.actionsApplied && m.actionsApplied.length > 0 && (
+                    <div className="mt-1.5 flex flex-wrap gap-1 max-w-[88%]">
+                      {m.actionsApplied.map((a, k) => (
+                        <span
+                          key={k}
+                          className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-300"
+                        >
+                          ✓ {a}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
               {agentBusy && (
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <Loader2 className="size-3.5 animate-spin" />
-                  <span>Working…</span>
+                  <span>Executing…</span>
                 </div>
               )}
             </div>
@@ -874,7 +1081,7 @@ function AdminPage() {
                 <input
                   value={agentInput}
                   onChange={(e) => setAgentInput(e.target.value)}
-                  placeholder="Ask Admin Agent…"
+                  placeholder="Command Admin Agent…"
                   className="flex-1 bg-transparent text-xs text-foreground placeholder:text-muted-foreground outline-none"
                 />
                 <button
@@ -889,18 +1096,6 @@ function AdminPage() {
           </aside>
         </div>
       )}
-    </DashboardLayout>
-  );
-}
-
-function StatCard({ value, label, dot }: { value: number; label: string; dot: string }) {
-  return (
-    <div className="rounded-2xl border border-border bg-card p-5">
-      <div className="flex items-center gap-2.5">
-        <span className={`size-2.5 rounded-full ${dot}`} />
-        <span className="text-2xl font-bold text-foreground">{value}</span>
-      </div>
-      <p className="mt-1 text-xs text-muted-foreground">{label}</p>
     </div>
   );
 }
