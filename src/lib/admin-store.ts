@@ -1,5 +1,3 @@
-import { isSupabaseConfigured, dbSelect, dbUpsert, dbUpdate, dbDelete } from "./supabase";
-
 export type PlanLabel = "free" | "weekly" | "monthly" | "termly" | "yearly" | "exam-pass";
 
 export type AdminAccount = {
@@ -39,48 +37,12 @@ function localWrite(accounts: AdminAccount[]) {
   }
 }
 
-type DbRow = {
-  id: string;
-  name: string;
-  email: string;
-  picture: string;
-  plan: string;
-  role: string;
-  goal: string;
-  signed_in_at: string;
-  session_active: boolean;
-};
-
-function rowToAccount(r: DbRow): AdminAccount {
-  return {
-    id: r.id,
-    name: r.name,
-    email: r.email,
-    picture: r.picture ?? "",
-    plan: (r.plan as PlanLabel) || "free",
-    role: r.role ?? "",
-    goal: r.goal ?? "",
-    signedInAt: r.signed_in_at,
-    sessionActive: r.session_active,
-  };
-}
-
 export async function registerAccount(
   account: Omit<AdminAccount, "signedInAt" | "sessionActive">
 ) {
-  const row = {
-    id: account.id,
-    name: account.name,
-    email: account.email,
-    picture: account.picture,
-    plan: account.plan,
-    role: account.role,
-    goal: account.goal,
-    signed_in_at: new Date().toISOString(),
-    session_active: true,
-  };
+  const signedInAt = new Date().toISOString();
 
-  // Persist to server database (Cloudflare D1 / KV) so /admin sees all Google & email users
+  // Persist to server database (Render / Cloudflare D1 / KV) so /admin sees all Google & email users
   if (typeof window !== "undefined") {
     try {
       await fetch("/api/account-plan", {
@@ -99,22 +61,17 @@ export async function registerAccount(
     } catch {}
   }
 
-  if (isSupabaseConfigured()) {
-    await dbUpsert("examglow_accounts", row);
-  } else {
-    const accounts = localRead();
-    const idx = accounts.findIndex((a) => a.id === account.id || (account.email && a.email === account.email));
-    const entry: AdminAccount = { ...account, signedInAt: row.signed_in_at, sessionActive: true };
-    if (idx >= 0) accounts[idx] = { ...accounts[idx], ...entry };
-    else accounts.push(entry);
-    localWrite(accounts);
-  }
+  const accounts = localRead();
+  const idx = accounts.findIndex((a) => a.id === account.id || (account.email && a.email === account.email));
+  const entry: AdminAccount = { ...account, signedInAt, sessionActive: true };
+  if (idx >= 0) accounts[idx] = { ...accounts[idx], ...entry };
+  else accounts.push(entry);
+  localWrite(accounts);
 }
 
 export async function fetchAccounts(): Promise<AdminAccount[]> {
   const map = new Map<string, AdminAccount>();
 
-  // 1. Fetch from server (/api/account-plan?list=all)
   if (typeof window !== "undefined") {
     try {
       const res = await fetch(`/api/account-plan?list=all&adminKey=${encodeURIComponent(ADMIN_KEY)}`);
@@ -156,31 +113,9 @@ export async function fetchAccounts(): Promise<AdminAccount[]> {
     } catch {}
   }
 
-  // 2. Merge Supabase or localStorage
-  if (isSupabaseConfigured()) {
-    try {
-      const rows = await dbSelect<DbRow>("examglow_accounts", "signed_in_at");
-      for (const r of rows) {
-        const acc = rowToAccount(r);
-        const key = acc.email?.toLowerCase() || acc.id;
-        const existing = map.get(key);
-        if (!existing) {
-          map.set(key, acc);
-        } else {
-          map.set(key, {
-            ...acc,
-            ...existing,
-            name: existing.name || acc.name,
-            picture: existing.picture || acc.picture,
-          });
-        }
-      }
-    } catch {}
-  } else {
-    for (const acc of localRead()) {
-      const key = acc.email?.toLowerCase() || acc.id;
-      if (!map.has(key)) map.set(key, acc);
-    }
+  for (const acc of localRead()) {
+    const key = acc.email?.toLowerCase() || acc.id;
+    if (!map.has(key)) map.set(key, acc);
   }
 
   return Array.from(map.values()).sort(
@@ -189,11 +124,7 @@ export async function fetchAccounts(): Promise<AdminAccount[]> {
 }
 
 export async function logoutAccount(id: string) {
-  if (isSupabaseConfigured()) {
-    await dbUpdate("examglow_accounts", { id }, { session_active: false });
-  } else {
-    localWrite(localRead().map((a) => (a.id === id ? { ...a, sessionActive: false } : a)));
-  }
+  localWrite(localRead().map((a) => (a.id === id ? { ...a, sessionActive: false } : a)));
 }
 
 export async function updateAccountPlan(
@@ -219,15 +150,11 @@ export async function updateAccountPlan(
     } catch {}
   }
 
-  if (isSupabaseConfigured()) {
-    await dbUpdate("examglow_accounts", { id }, { plan });
-  } else {
-    localWrite(
-      localRead().map((a) =>
-        a.id === id || (email && a.email === email) ? { ...a, plan, renewalDue } : a
-      )
-    );
-  }
+  localWrite(
+    localRead().map((a) =>
+      a.id === id || (email && a.email === email) ? { ...a, plan, renewalDue } : a
+    )
+  );
 }
 
 export async function deleteAccount(id: string, email?: string) {
@@ -246,11 +173,7 @@ export async function deleteAccount(id: string, email?: string) {
     } catch {}
   }
 
-  if (isSupabaseConfigured()) {
-    await dbDelete("examglow_accounts", { id });
-  } else {
-    localWrite(localRead().filter((a) => a.id !== id && (!email || a.email !== email)));
-  }
+  localWrite(localRead().filter((a) => a.id !== id && (!email || a.email !== email)));
 }
 
 export const PLAN_LABELS: Record<PlanLabel, string> = {

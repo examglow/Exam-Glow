@@ -57,21 +57,18 @@ async function getBindings(): Promise<{
   const kv = (cfEnv["EXAMGLOW_ACCOUNTS"] as KVLike | undefined) ?? g.EXAMGLOW_ACCOUNTS;
   const db = (cfEnv["DB"] as D1Like | undefined) ?? g.DB;
 
-  const supabaseUrl = (
-    (cfEnv["SUPABASE_URL"] as string | undefined) ??
-    (cfEnv["VITE_SUPABASE_URL"] as string | undefined) ??
-    process.env["SUPABASE_URL"] ??
-    process.env["VITE_SUPABASE_URL"]
+  const renderUrl = (
+    (cfEnv["RENDER_API_URL"] as string | undefined) ??
+    process.env["RENDER_API_URL"]
+  )?.trim().replace(/\/+$/, "");
+
+  const renderKey = (
+    (cfEnv["RENDER_API_KEY"] as string | undefined) ??
+    process.env["RENDER_API_KEY"] ??
+    "examglow-render-2026"
   )?.trim();
 
-  const supabaseKey = (
-    (cfEnv["SUPABASE_SERVICE_ROLE_KEY"] as string | undefined) ??
-    (cfEnv["VITE_SUPABASE_ANON_KEY"] as string | undefined) ??
-    process.env["SUPABASE_SERVICE_ROLE_KEY"] ??
-    process.env["VITE_SUPABASE_ANON_KEY"]
-  )?.trim();
-
-  return { kv, db, supabaseUrl, supabaseKey };
+  return { kv, db, renderUrl, renderKey };
 }
 
 async function ensureD1Table(db: D1Like) {
@@ -300,8 +297,26 @@ export const Route = createFileRoute("/api/account-plan")({
             });
           }
 
-          const { kv, db } = await getBindings();
+          const { kv, db, renderUrl, renderKey } = await getBindings();
           const map = new Map<string, AccountRecord>();
+
+          if (renderUrl) {
+            try {
+              const rRes = await fetch(`${renderUrl}/accounts`, {
+                headers: renderKey ? { "x-api-key": renderKey } : {},
+                signal: AbortSignal.timeout(8000),
+              });
+              if (rRes.ok) {
+                const rData = (await rRes.json()) as { accounts?: AccountRecord[] };
+                for (const rec of rData.accounts ?? []) {
+                  const key = rec.email?.toLowerCase() || rec.sub;
+                  if (key) map.set(key, rec);
+                }
+              }
+            } catch (e) {
+              console.warn("Render accounts list failed:", e);
+            }
+          }
 
           if (db) {
             try {
@@ -386,12 +401,24 @@ export const Route = createFileRoute("/api/account-plan")({
           });
         }
 
-        const { kv, db, supabaseUrl, supabaseKey } = await getBindings();
+        const { kv, db, renderUrl, renderKey } = await getBindings();
         let record: AccountRecord | null = null;
 
-        // 1. Check Supabase
-        if (supabaseUrl && supabaseKey && !supabaseUrl.includes("YOUR_PROJECT")) {
-          record = await readFromSupabase(supabaseUrl, supabaseKey, email, sub);
+        // 1. Check Render backend
+        if (renderUrl) {
+          try {
+            const qs = new URLSearchParams();
+            if (email) qs.set("email", email);
+            if (sub) qs.set("sub", sub);
+            const rRes = await fetch(`${renderUrl}/account?${qs.toString()}`, {
+              headers: renderKey ? { "x-api-key": renderKey } : {},
+              signal: AbortSignal.timeout(6000),
+            });
+            if (rRes.ok) {
+              const rData = (await rRes.json()) as { found?: boolean; account?: AccountRecord };
+              if (rData.found && rData.account) record = rData.account;
+            }
+          } catch {}
         }
 
         // 2. Check Cloudflare D1
@@ -569,7 +596,20 @@ export const Route = createFileRoute("/api/account-plan")({
               headers: { "content-type": "application/json" },
             });
           }
-          const { kv, db } = await getBindings();
+          const { kv, db, renderUrl, renderKey } = await getBindings();
+          if (renderUrl) {
+            try {
+              await fetch(`${renderUrl}/account`, {
+                method: "DELETE",
+                headers: {
+                  "content-type": "application/json",
+                  ...(renderKey ? { "x-api-key": renderKey } : {}),
+                },
+                body: JSON.stringify({ email, sub }),
+                signal: AbortSignal.timeout(6000),
+              });
+            } catch {}
+          }
           if (email) memoryStore.delete(`account:${email}`);
           if (sub) memoryStore.delete(`account:${sub}`);
           if (kv?.delete) {
@@ -614,7 +654,7 @@ export const Route = createFileRoute("/api/account-plan")({
           });
         }
 
-        const { kv, db, supabaseUrl, supabaseKey } = await getBindings();
+        const { kv, db, renderUrl, renderKey } = await getBindings();
 
         // Preserve existing paid plan when action === "register"
         let existing: AccountRecord | null = null;
@@ -744,9 +784,21 @@ export const Route = createFileRoute("/api/account-plan")({
           }
         }
 
-        // 4. Supabase
-        if (supabaseUrl && supabaseKey && !supabaseUrl.includes("YOUR_PROJECT")) {
-          await writeToSupabase(supabaseUrl, supabaseKey, record);
+        // 4. Render backend
+        if (renderUrl) {
+          try {
+            await fetch(`${renderUrl}/account`, {
+              method: "POST",
+              headers: {
+                "content-type": "application/json",
+                ...(renderKey ? { "x-api-key": renderKey } : {}),
+              },
+              body: JSON.stringify(record),
+              signal: AbortSignal.timeout(6000),
+            });
+          } catch (e) {
+            console.warn("Render write failed:", e);
+          }
         }
 
         return new Response(

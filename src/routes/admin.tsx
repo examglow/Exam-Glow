@@ -26,7 +26,6 @@ import {
   type AdminAccount,
   type PlanLabel,
 } from "@/lib/admin-store";
-import { isSupabaseConfigured } from "@/lib/supabase";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
@@ -274,8 +273,6 @@ function AdminPage() {
   const [planFilter, setPlanFilter] = useState<PlanLabel | "all">("all");
   const [emailTarget, setEmailTarget] = useState<AdminAccount | null>(null);
 
-  const supabaseConfigured = typeof window !== "undefined" && isSupabaseConfigured();
-
   const load = useCallback(async () => {
     setLoading(true);
     setLoadError(null);
@@ -487,7 +484,7 @@ function AdminPage() {
           </div>
 
           <p className="mt-4 text-xs text-zinc-400">
-            Showing {filtered.length} of {accounts.length} accounts · Synced with ExamGlow server database{supabaseConfigured ? " + Supabase" : ""}
+            Showing {filtered.length} of {accounts.length} accounts · Synced with ExamGlow Render / Server database
           </p>
         </main>
       </div>
