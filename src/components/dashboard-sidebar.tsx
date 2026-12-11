@@ -10,6 +10,7 @@ import {
   FileText,
   ClipboardCheck,
   Home,
+  LogIn,
   LogOut,
   Menu,
   MessageCircle,
@@ -20,13 +21,14 @@ import {
   Search,
   Settings,
   Sparkles,
+  UserPlus,
   Youtube,
   X,
 } from "lucide-react";
 
 import logoMark from "@/assets/logo-mark.png";
 import { readProfile, type OnboardingProfile } from "@/lib/onboarding";
-import { markLoggedOut } from "@/lib/auth";
+import { isLoggedIn, markLoggedOut } from "@/lib/auth";
 import { useAppLayout } from "@/lib/app-layout-context";
 import { PaywallModal } from "@/components/paywall-modal";
 
@@ -292,21 +294,48 @@ export function DashboardSidebar() {
                 <span>Settings & Preferences</span>
               </Link>
 
-              {/* Sign Out Button */}
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  if (confirm("Are you sure you want to sign out?")) {
-                    markLoggedOut();
-                    window.location.href = "/";
-                  }
-                }}
-                className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
-              >
-                <LogOut className="size-4" />
-                <span>Sign Out</span>
-              </button>
+              {/* Sign In / Sign Up or Sign Out */}
+              {isLoggedIn() ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    if (confirm("Are you sure you want to sign out?")) {
+                      markLoggedOut();
+                      window.location.href = "/";
+                    }
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                >
+                  <LogOut className="size-4" />
+                  <span>Sign Out</span>
+                </button>
+              ) : (
+                <div className="space-y-1 pt-1 border-t border-border/60">
+                  <Link
+                    to="/login"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      if (mobile) setMobileOpen(false);
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium text-foreground hover:bg-secondary/70 transition-colors"
+                  >
+                    <LogIn className="size-4 text-muted-foreground" />
+                    <span>Sign In</span>
+                  </Link>
+                  <Link
+                    to="/signup"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      if (mobile) setMobileOpen(false);
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium text-primary hover:bg-primary/10 transition-colors"
+                  >
+                    <UserPlus className="size-4" />
+                    <span>Sign Up</span>
+                  </Link>
+                </div>
+              )}
             </div>
           </>
         )}
@@ -336,9 +365,13 @@ export function DashboardSidebar() {
 
           {showLabels && (
             <div className="min-w-0 flex-1 leading-tight">
-              <span className="block truncate text-[13px] font-semibold">{user.name}</span>
+              <span className="block truncate text-[13px] font-semibold">
+                {isLoggedIn() ? user.name : "Guest"}
+              </span>
               <span className="block truncate text-[11px] text-sidebar-muted">
-                {user.email || (profile.plan && profile.plan !== "free" ? "Pro Member" : "Free Plan")}
+                {isLoggedIn()
+                  ? user.email || (profile.plan && profile.plan !== "free" ? "Pro Member" : "Free Plan")
+                  : "Sign in / Sign up"}
               </span>
             </div>
           )}

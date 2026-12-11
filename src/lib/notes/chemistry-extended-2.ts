@@ -53,6 +53,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
     subheadings: [
       {
         title: "The Mole and Molar Mass",
+        figure: "![The Mole Concept & Quantitative Chemistry](/notes/chemistry/chem-ext-09-mole-triangle.jpg)",
         body:
           "**Definition:** One **mole (mol)** is the amount of substance containing $6.02 \\times 10^{23}$ particles (atoms, molecules, or ions). This number is the **Avogadro constant ($N_A$)**.\n\n" +
           "**Core Mole Equation:**\n" +
@@ -284,6 +285,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
     subheadings: [
       {
         title: "Collision Theory and Factors Affecting Rates",
+        figure: "![Collision Theory & Reaction Rates](/notes/chemistry/chem-ext-12-collision-theory-rates.jpg)",
         body:
           "**Collision Theory:**\n" +
           "For a reaction to occur between reacting particles:\n" +
@@ -357,6 +359,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
       },
       {
         title: "Industrial Conditions: Haber and Contact Processes",
+        figure: "![Haber Process & Dynamic Equilibrium](/notes/chemistry/chem-ext-13-equilibrium-haber-process.jpg)",
         body:
           "**1. The Haber Process (Manufacture of Ammonia):**\n" +
           "$$\\text{N}_2\\text{(g)} + 3\\text{H}_2\\text{(g)} \\rightleftharpoons 2\\text{NH}_3\\text{(g)} \\quad (\\Delta H = -92\\,\\text{kJ/mol})$$\n" +
@@ -434,6 +437,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
     subheadings: [
       {
         title: "Copper Refining and Industrial Chlor-Alkali",
+        figure: "![Electrolytic Refining of Copper](/notes/chemistry/chem-ext-14-redox-copper-refining.jpg)",
         body:
           "**Purification of Copper:**\n" +
           "- **Anode ($+$):** Impure blister copper.\n" +

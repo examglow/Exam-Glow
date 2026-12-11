@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Lock, ArrowRight, Sparkles } from "lucide-react";
 import { isLoggedIn } from "@/lib/auth";
 import type { TrialGateReason } from "@/lib/guest-gate";
 
@@ -25,42 +24,52 @@ export function TrialGateModal() {
 
   return (
     <div
-      className="fixed inset-0 z-[150] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[150] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-md rounded-3xl border border-border bg-card p-6 sm:p-7 text-center shadow-2xl space-y-4">
-        <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <Lock className="size-6" />
+      <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-left shadow-2xl space-y-5">
+        <div className="space-y-2">
+          <span className="inline-block rounded-full bg-muted px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            {loggedIn ? "Plan Required" : "Free Preview"}
+          </span>
+
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">
+            {loggedIn
+              ? "Upgrade to continue studying"
+              : reason === "ai_limit"
+                ? "You've reached 3 free messages"
+                : "You've viewed 2 free notes"}
+          </h2>
+
+          <p className="text-[13px] leading-relaxed text-muted-foreground">
+            {loggedIn
+              ? "Unlock unlimited Yumna AI, all 40+ Cambridge subjects, and mock exams."
+              : "Sign up or sign in and choose a plan to continue without limits."}
+          </p>
         </div>
 
-        <h2 className="text-xl font-bold tracking-tight text-foreground">
-          {loggedIn ? "Upgrade to Continue" : "Free Preview Limit Reached"}
-        </h2>
-
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {reason === "ai_limit"
-            ? "You've used your 3 free AI tutor messages."
-            : "You've viewed your 2 free syllabus study notes."}{" "}
-          {loggedIn
-            ? "Choose a plan to unlock unlimited Yumna AI, all 40+ subjects, and mock exams."
-            : "Sign in or create an account and choose a plan to continue studying without limits."}
-        </p>
-
-        <div className="pt-2 space-y-2.5">
+        <div className="space-y-2">
           {loggedIn ? (
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                void navigate({ to: "/pricing" });
-              }}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3.5 text-sm font-semibold text-ink-foreground hover:opacity-90 transition cursor-pointer"
-            >
-              <Sparkles className="size-4" />
-              <span>View Plans &amp; Upgrade</span>
-              <ArrowRight className="size-4" />
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  void navigate({ to: "/pricing" });
+                }}
+                className="w-full rounded-xl bg-foreground py-2.5 text-sm font-medium text-background hover:opacity-90 transition cursor-pointer"
+              >
+                View Plans
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="w-full rounded-xl border border-border bg-transparent py-2.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition cursor-pointer"
+              >
+                Close
+              </button>
+            </>
           ) : (
             <>
               <button
@@ -69,10 +78,9 @@ export function TrialGateModal() {
                   setOpen(false);
                   void navigate({ to: "/signup" });
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3.5 text-sm font-semibold text-ink-foreground hover:opacity-90 transition cursor-pointer"
+                className="w-full rounded-xl bg-foreground py-2.5 text-sm font-medium text-background hover:opacity-90 transition cursor-pointer"
               >
-                <span>Sign up &amp; Choose a Plan</span>
-                <ArrowRight className="size-4" />
+                Sign Up
               </button>
 
               <button
@@ -81,9 +89,9 @@ export function TrialGateModal() {
                   setOpen(false);
                   void navigate({ to: "/login" });
                 }}
-                className="w-full rounded-full border border-border bg-background py-3 text-xs font-semibold text-foreground hover:bg-muted transition cursor-pointer"
+                className="w-full rounded-xl border border-border bg-transparent py-2.5 text-xs font-medium text-foreground hover:bg-muted/50 transition cursor-pointer"
               >
-                Already have an account? Sign in
+                Sign In
               </button>
             </>
           )}

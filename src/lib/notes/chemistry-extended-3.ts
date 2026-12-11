@@ -115,6 +115,7 @@ export const CHEMISTRY_EXTENDED_PART3: Chapter[] = [
       },
       {
         title: "Advanced Salt Synthesis: Titration & Precipitation",
+        figure: "![Salt Preparation: Titration & Precipitation](/notes/chemistry/chem-ext-16-salts-titration-precipitation.jpg)",
         body:
           "**Choosing the Preparation Method:**\n" +
           "1. **Is the salt soluble or insoluble?**\n" +
