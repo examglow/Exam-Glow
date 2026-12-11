@@ -17,12 +17,18 @@ import {
   ChevronDown,
   Loader2,
   AlertCircle,
-  Sparkles,
   ArrowUp,
   Menu,
+  SquarePen,
+  Maximize2,
+  Minimize2,
+  Copy,
+  Check,
 } from "lucide-react";
 
 import logoMark from "@/assets/logo-mark.png";
+import { MessageResponse } from "@/components/ai-elements/message";
+import { cleanUnnecessaryDollars } from "@/lib/ai-router";
 import {
   fetchAccounts,
   logoutAccount,
@@ -68,47 +74,47 @@ function EmailModal({ account, onClose }: { account: AdminAccount; onClose: () =
 
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-xs" onClick={onClose} />
-      <div className="relative w-full max-w-lg rounded-2xl border border-border bg-card text-foreground shadow-2xl">
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
+      <div className="absolute inset-0 bg-black/75 backdrop-blur-xs" onClick={onClose} />
+      <div className="relative w-full max-w-lg rounded-2xl border border-zinc-800 bg-[#18181b] text-zinc-100 shadow-2xl">
+        <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
           <div>
             <p className="text-sm font-semibold">Send email to {account.name}</p>
-            <p className="text-xs text-muted-foreground">{account.email}</p>
+            <p className="text-xs text-zinc-400">{account.email}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+            className="rounded-full p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white cursor-pointer"
           >
             <X className="size-4" />
           </button>
         </div>
         <div className="space-y-3 p-5">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-muted-foreground">Subject</label>
+            <label className="mb-1.5 block text-xs font-medium text-zinc-400">Subject</label>
             <input
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="Subject line…"
-              className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none focus:border-[#FFD634]"
+              className="w-full rounded-xl border border-zinc-800 bg-[#09090b] px-4 py-2.5 text-sm text-white outline-none focus:border-pink-500"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-muted-foreground">Message</label>
+            <label className="mb-1.5 block text-xs font-medium text-zinc-400">Message</label>
             <textarea
               value={body}
               onChange={(e) => setBody(e.target.value)}
               rows={5}
               placeholder="Write your message…"
-              className="w-full resize-none rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none focus:border-[#FFD634]"
+              className="w-full resize-none rounded-xl border border-zinc-800 bg-[#09090b] px-4 py-2.5 text-sm text-white outline-none focus:border-pink-500"
             />
           </div>
         </div>
-        <div className="flex justify-end gap-3 border-t border-border px-5 py-4">
+        <div className="flex justify-end gap-3 border-t border-zinc-800 px-5 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-border px-4 py-2 text-xs font-medium text-muted-foreground hover:bg-muted cursor-pointer"
+            className="rounded-full border border-zinc-700 px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800 cursor-pointer"
           >
             Cancel
           </button>
@@ -116,7 +122,7 @@ function EmailModal({ account, onClose }: { account: AdminAccount; onClose: () =
             type="button"
             onClick={send}
             disabled={sent || !subject.trim() || !body.trim()}
-            className="flex items-center gap-2 rounded-full bg-[#FFD634] px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-amber-300 disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-2 rounded-full bg-pink-500 px-4 py-2 text-xs font-bold text-white hover:bg-pink-400 disabled:opacity-50 cursor-pointer"
           >
             <Send className="size-3.5" />
             {sent ? "Opened mail client" : "Send email"}
@@ -128,12 +134,12 @@ function EmailModal({ account, onClose }: { account: AdminAccount; onClose: () =
 }
 
 const planColor: Record<PlanLabel, string> = {
-  free: "bg-muted text-muted-foreground border border-border",
-  weekly: "bg-sky-500/15 text-sky-500 dark:text-sky-300 border border-sky-500/30",
-  monthly: "bg-violet-500/15 text-violet-500 dark:text-violet-300 border border-violet-500/30",
-  termly: "bg-amber-500/15 text-amber-600 dark:text-[#FFD634] border border-amber-500/30",
-  yearly: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30",
-  "exam-pass": "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30",
+  free: "bg-zinc-800 text-zinc-300 border border-zinc-700",
+  weekly: "bg-sky-500/15 text-sky-300 border border-sky-500/30",
+  monthly: "bg-violet-500/15 text-violet-300 border border-violet-500/30",
+  termly: "bg-pink-500/15 text-pink-300 border border-pink-500/30",
+  yearly: "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30",
+  "exam-pass": "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30",
 };
 
 function PlanSelector({
@@ -190,7 +196,7 @@ function PlanSelector({
           <div className="fixed inset-0 z-[180]" onClick={() => setOpen(false)} />
           <div
             style={{ top: pos.top, left: pos.left }}
-            className="fixed z-[190] w-48 overflow-hidden rounded-2xl border border-border bg-card p-1.5 shadow-2xl"
+            className="fixed z-[190] w-48 overflow-hidden rounded-2xl border border-zinc-700 bg-[#18181b] p-1.5 shadow-2xl"
           >
             {PLANS.map((p) => {
               const active = p === plan;
@@ -203,14 +209,14 @@ function PlanSelector({
                     setOpen(false);
                   }}
                   className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition cursor-pointer ${
-                    active ? "bg-[#FFD634] text-zinc-950 font-bold" : "text-foreground hover:bg-muted"
+                    active ? "bg-pink-500 text-white font-bold" : "text-zinc-200 hover:bg-zinc-800"
                   }`}
                 >
                   <span className="flex items-center gap-1.5">
-                    {p !== "free" && <Crown className={`size-3 ${active ? "text-zinc-950" : "text-amber-500"}`} />}
+                    {p !== "free" && <Crown className={`size-3 ${active ? "text-white" : "text-pink-400"}`} />}
                     {PLAN_LABELS[p]}
                   </span>
-                  <span className={active ? "text-zinc-900" : "text-muted-foreground"}>{PLAN_PRICES[p]}</span>
+                  <span className={active ? "text-pink-100" : "text-zinc-400"}>{PLAN_PRICES[p]}</span>
                 </button>
               );
             })}
@@ -251,7 +257,7 @@ function UserRow({
   }
 
   return (
-    <tr className="border-b border-border/70 transition-colors hover:bg-muted/35">
+    <tr className="border-b border-zinc-800/80 transition-colors hover:bg-zinc-800/40">
       <td className="py-3.5 pl-5 pr-3">
         <div className="flex items-center gap-3">
           <img
@@ -260,11 +266,11 @@ function UserRow({
             referrerPolicy="no-referrer"
             width={36}
             height={36}
-            className="size-9 shrink-0 rounded-full object-cover ring-1 ring-border"
+            className="size-9 shrink-0 rounded-full object-cover ring-1 ring-zinc-700"
           />
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-foreground">{account.name}</p>
-            <p className="truncate text-xs text-muted-foreground">{account.email || "—"}</p>
+            <p className="truncate text-sm font-semibold text-zinc-100">{account.name}</p>
+            <p className="truncate text-xs text-zinc-400">{account.email || "—"}</p>
           </div>
         </div>
       </td>
@@ -272,7 +278,7 @@ function UserRow({
       <td className="px-3 py-3.5">
         <PlanSelector plan={account.plan} onChange={onPlanChange} />
         {account.plan !== "free" && (
-          <div className="mt-1.5 flex items-center gap-1 text-[10px] text-muted-foreground">
+          <div className="mt-1.5 flex items-center gap-1 text-[10px] text-zinc-400">
             <span>
               {account.renewalDue
                 ? `Exp ${new Date(account.renewalDue).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`
@@ -281,21 +287,21 @@ function UserRow({
             <button
               type="button"
               onClick={() => onAdjustDays(7)}
-              className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
+              className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
             >
               +7d
             </button>
             <button
               type="button"
               onClick={() => onAdjustDays(30)}
-              className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
+              className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
             >
               +30d
             </button>
             <button
               type="button"
               onClick={() => onAdjustDays(-7)}
-              className="rounded-md bg-rose-500/15 px-1.5 py-0.5 font-semibold text-rose-600 dark:text-rose-300 hover:bg-rose-500/25 cursor-pointer"
+              className="rounded-md bg-rose-500/15 px-1.5 py-0.5 font-semibold text-rose-300 hover:bg-rose-500/25 cursor-pointer"
             >
               -7d
             </button>
@@ -303,29 +309,29 @@ function UserRow({
         )}
       </td>
 
-      <td className="px-3 py-3.5 text-xs text-muted-foreground">
-        <span className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-foreground">
+      <td className="px-3 py-3.5 text-xs text-zinc-300">
+        <span className="rounded-full bg-zinc-800 px-2.5 py-1 text-[11px] font-medium text-zinc-200">
           {account.role || "Google"}
         </span>
-        {account.goal && <p className="mt-1 text-[11px] text-muted-foreground">{account.goal}</p>}
+        {account.goal && <p className="mt-1 text-[11px] text-zinc-500">{account.goal}</p>}
       </td>
 
       <td className="px-3 py-3.5">
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
             account.sessionActive
-              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
-              : "bg-muted text-muted-foreground"
+              ? "bg-emerald-500/15 text-emerald-300"
+              : "bg-zinc-800 text-zinc-400"
           }`}
         >
           <span
-            className={`size-1.5 rounded-full ${account.sessionActive ? "bg-emerald-500" : "bg-muted-foreground"}`}
+            className={`size-1.5 rounded-full ${account.sessionActive ? "bg-emerald-400" : "bg-zinc-500"}`}
           />
           {account.sessionActive ? "Active" : "Signed out"}
         </span>
       </td>
 
-      <td className="px-3 py-3.5 text-xs text-muted-foreground">
+      <td className="px-3 py-3.5 text-xs text-zinc-400">
         {new Date(account.signedInAt).toLocaleDateString("en-GB", {
           day: "numeric",
           month: "short",
@@ -339,7 +345,7 @@ function UserRow({
             type="button"
             title="Send email"
             onClick={onEmail}
-            className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground cursor-pointer"
+            className="flex size-8 items-center justify-center rounded-lg text-zinc-400 transition hover:bg-zinc-800 hover:text-white cursor-pointer"
           >
             <Mail className="size-4" />
           </button>
@@ -349,7 +355,7 @@ function UserRow({
               title="Force sign out"
               onClick={handleLogout}
               disabled={busy}
-              className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-amber-500/15 hover:text-amber-500 disabled:opacity-40 cursor-pointer"
+              className="flex size-8 items-center justify-center rounded-lg text-zinc-400 transition hover:bg-pink-500/15 hover:text-pink-400 disabled:opacity-40 cursor-pointer"
             >
               {busy ? <Loader2 className="size-4 animate-spin" /> : <LogOut className="size-4" />}
             </button>
@@ -359,7 +365,7 @@ function UserRow({
             title="Delete account"
             onClick={handleDelete}
             disabled={busy}
-            className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-rose-500/15 hover:text-rose-500 disabled:opacity-40 cursor-pointer"
+            className="flex size-8 items-center justify-center rounded-lg text-zinc-400 transition hover:bg-rose-500/15 hover:text-rose-400 disabled:opacity-40 cursor-pointer"
           >
             {busy ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
           </button>
@@ -378,6 +384,7 @@ type AgentAction = {
 };
 
 type AgentMessage = {
+  id: string;
   role: "user" | "assistant";
   content: string;
   actionsApplied?: string[];
@@ -404,17 +411,26 @@ function AdminPage() {
   const [planFilter, setPlanFilter] = useState<PlanLabel | "all">("all");
   const [emailTarget, setEmailTarget] = useState<AdminAccount | null>(null);
 
-  // Full-Agentic Admin AI (Right Slide-Out)
+  // Right-Panel Full-Agentic Admin AI (matches ExamGlowAiDrawer UI)
   const [agentOpen, setAgentOpen] = useState(false);
+  const [drawerWidth, setDrawerWidth] = useState(400);
   const [agentInput, setAgentInput] = useState("");
   const [agentBusy, setAgentBusy] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [agentMessages, setAgentMessages] = useState<AgentMessage[]>([
     {
+      id: "init-1",
       role: "assistant",
       content:
-        'I am your **ExamGlow Admin Agent**. I can inspect accounts and execute real database changes.\n\nTry: `"delete all free users"`, `"upgrade user@gmail.com to yearly"`, `"give user@gmail.com +30 days"`, or `"show all paid users"`.',
+        '### Admin AI Agent\nI can inspect your live accounts and execute database actions directly.\n\n- `"show all free users"`\n- `"delete all free users"`\n- `"upgrade user@gmail.com to yearly"`\n- `"give user@gmail.com +30 days"`',
     },
   ]);
+
+  const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [agentMessages, agentBusy]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -499,11 +515,11 @@ function AdminPage() {
         if (act.plan) {
           setSection(act.plan === "free" ? "free" : "all");
           setPlanFilter(act.plan);
-          applied.push(`Filtered by ${PLAN_LABELS[act.plan]}`);
+          applied.push(`Filtered: ${PLAN_LABELS[act.plan]}`);
         }
         if (typeof act.query === "string") {
           setSearch(act.query);
-          applied.push(`Search: "${act.query}"`);
+          if (act.query) applied.push(`Search: ${act.query}`);
         }
       } else if (act.type === "set_plan" && act.plan) {
         const targets = act.email
@@ -542,7 +558,7 @@ function AdminPage() {
     const q = promptText.trim();
     if (!q || agentBusy) return;
     setAgentInput("");
-    setAgentMessages((prev) => [...prev, { role: "user", content: q }]);
+    setAgentMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: "user", content: q }]);
     setAgentBusy(true);
 
     try {
@@ -555,7 +571,7 @@ function AdminPage() {
       }));
 
       const systemAgentPrompt = `You are the ExamGlow Admin AI Agent with full authority to inspect and modify user accounts.
-You MUST respond with valid JSON only (no markdown fences) in this exact shape:
+You MUST respond with valid JSON only (no markdown code fences around the JSON) in this exact shape:
 {
   "actions": [
     { "type": "set_plan", "email": "user@example.com", "plan": "free|weekly|monthly|termly|yearly|exam-pass" },
@@ -564,12 +580,11 @@ You MUST respond with valid JSON only (no markdown fences) in this exact shape:
     { "type": "delete", "plan": "free" },
     { "type": "filter", "plan": "free", "query": "" }
   ],
-  "reply": "Clear concise summary of what you found or executed."
+  "reply": "Clean markdown summary with **bold**, bullet lists, and clear formatting."
 }
 Rules:
-- Only include actions in "actions" that the admin actually requested. If it's just a question, return "actions": [].
+- Only include actions in "actions" that the admin actually requested. For read-only questions, return "actions": [].
 - For bulk deletes like "delete all free users", emit {"type":"delete","plan":"free"}.
-- For specific user plan changes, match their exact email from the live database below.
 - Never invent accounts not present in the live database.`;
 
       const res = await fetch("/api/chat", {
@@ -599,6 +614,7 @@ Rules:
           setAgentMessages((prev) => [
             ...prev,
             {
+              id: `a-${Date.now()}`,
               role: "assistant",
               content: parsed.reply || "Done.",
               ...(applied.length > 0 ? { actionsApplied: applied } : {}),
@@ -610,16 +626,32 @@ Rules:
 
       setAgentMessages((prev) => [
         ...prev,
-        { role: "assistant", content: rawText || "Action completed." },
+        { id: `a-${Date.now()}`, role: "assistant", content: rawText || "Action completed." },
       ]);
     } catch {
       setAgentMessages((prev) => [
         ...prev,
-        { role: "assistant", content: "Could not complete that request. Please try again." },
+        { id: `a-${Date.now()}`, role: "assistant", content: "Could not complete that request. Please try again." },
       ]);
     } finally {
       setAgentBusy(false);
     }
+  }
+
+  function handleResizeMouseDown(e: React.MouseEvent) {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startW = drawerWidth;
+    const onMove = (ev: MouseEvent) => {
+      const next = Math.min(720, Math.max(320, startW + (startX - ev.clientX)));
+      setDrawerWidth(next);
+    };
+    const onUp = () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
   }
 
   const paidAccounts = accounts.filter((a) => a.plan !== "free");
@@ -637,12 +669,12 @@ Rules:
 
   if (!authed) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-background px-4">
-        <div className="w-full max-w-sm rounded-3xl border border-border bg-card p-7 shadow-xl">
+      <div className="dark flex min-h-dvh items-center justify-center bg-[#09090b] px-4 text-zinc-100">
+        <div className="w-full max-w-sm rounded-3xl border border-zinc-800 bg-[#18181b] p-7 shadow-2xl">
           <div className="mb-6 text-center">
             <img src={logoMark} alt="ExamGlow" className="mx-auto mb-3 size-12 rounded-full" />
-            <h1 className="text-xl font-bold text-foreground">ExamGlow Admin</h1>
-            <p className="mt-1 text-xs text-muted-foreground">Enter admin password to continue</p>
+            <h1 className="text-xl font-bold text-white">ExamGlow Admin</h1>
+            <p className="mt-1 text-xs text-zinc-400">Enter admin password to continue</p>
           </div>
           <form onSubmit={login} className="space-y-3.5">
             <input
@@ -651,12 +683,12 @@ Rules:
               onChange={(e) => setPasswordInput(e.target.value)}
               placeholder="Admin password"
               autoFocus
-              className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none focus:border-[#FFD634]"
+              className="w-full rounded-xl border border-zinc-800 bg-[#09090b] px-4 py-3 text-sm text-white outline-none focus:border-pink-500"
             />
-            {authError && <p className="text-xs text-rose-500">Incorrect password.</p>}
+            {authError && <p className="text-xs text-rose-400">Incorrect password.</p>}
             <button
               type="submit"
-              className="w-full rounded-full bg-[#FFD634] py-3 text-sm font-bold text-zinc-950 hover:bg-amber-300 transition cursor-pointer"
+              className="w-full rounded-full bg-pink-500 py-3 text-sm font-bold text-white hover:bg-pink-400 transition cursor-pointer"
             >
               Sign in
             </button>
@@ -670,15 +702,15 @@ Rules:
     <aside
       className={
         mobile
-          ? "flex h-full w-64 flex-col bg-sidebar text-sidebar-foreground"
-          : "app-sidebar hidden md:flex shrink-0 flex-col w-60"
+          ? "flex h-full w-64 flex-col bg-[#121214] text-zinc-100"
+          : "app-sidebar hidden md:flex shrink-0 flex-col w-60 bg-[#121214] text-zinc-100"
       }
     >
       <div className="flex h-14 items-center justify-between px-4">
         <Link to="/admin" className="flex items-center gap-2.5">
           <img src={logoMark} alt="ExamGlow" className="size-8 rounded-full" />
-          <span className="text-[15px] font-bold tracking-tight">ExamGlow</span>
-          <span className="rounded-full bg-[#FFD634]/20 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-600 dark:text-[#FFD634]">
+          <span className="text-[15px] font-bold tracking-tight text-white">ExamGlow</span>
+          <span className="rounded-full bg-pink-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-pink-400">
             Admin
           </span>
         </Link>
@@ -686,7 +718,7 @@ Rules:
           <button
             type="button"
             onClick={() => setMobileNavOpen(false)}
-            className="rounded-lg p-1 text-muted-foreground hover:bg-muted cursor-pointer"
+            className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-800 cursor-pointer"
           >
             <X className="size-4" />
           </button>
@@ -695,7 +727,7 @@ Rules:
 
       <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-5">
         <div>
-          <p className="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-sidebar-muted">
+          <p className="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
             Users
           </p>
           <div className="space-y-0.5">
@@ -708,8 +740,8 @@ Rules:
               }}
               className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-[13px] font-medium transition cursor-pointer ${
                 section === "all"
-                  ? "bg-sidebar-hover text-foreground font-semibold"
-                  : "text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground"
+                  ? "bg-zinc-800/90 text-white font-semibold"
+                  : "text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-100"
               }`}
             >
               <span className="flex items-center gap-2.5">
@@ -728,12 +760,12 @@ Rules:
               }}
               className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-[13px] font-medium transition cursor-pointer ${
                 section === "paid"
-                  ? "bg-sidebar-hover text-foreground font-semibold"
-                  : "text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground"
+                  ? "bg-zinc-800/90 text-white font-semibold"
+                  : "text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-100"
               }`}
             >
               <span className="flex items-center gap-2.5">
-                <Crown className="size-4 text-amber-500" />
+                <Crown className="size-4 text-pink-400" />
                 <span>Paid Users</span>
               </span>
               <span className="text-[11px] opacity-70">{paidAccounts.length}</span>
@@ -748,8 +780,8 @@ Rules:
               }}
               className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-[13px] font-medium transition cursor-pointer ${
                 section === "free"
-                  ? "bg-sidebar-hover text-foreground font-semibold"
-                  : "text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground"
+                  ? "bg-zinc-800/90 text-white font-semibold"
+                  : "text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-100"
               }`}
             >
               <span className="flex items-center gap-2.5">
@@ -762,7 +794,7 @@ Rules:
         </div>
 
         <div>
-          <p className="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-sidebar-muted">
+          <p className="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
             Controls
           </p>
           <div className="space-y-0.5">
@@ -774,8 +806,8 @@ Rules:
               }}
               className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium transition cursor-pointer ${
                 section === "revenue"
-                  ? "bg-sidebar-hover text-foreground font-semibold"
-                  : "text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground"
+                  ? "bg-zinc-800/90 text-white font-semibold"
+                  : "text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-100"
               }`}
             >
               <DollarSign className="size-4" />
@@ -788,9 +820,9 @@ Rules:
                 setAgentOpen(true);
                 if (mobile) setMobileNavOpen(false);
               }}
-              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground transition cursor-pointer"
+              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-100 transition cursor-pointer"
             >
-              <Bot className="size-4 text-[#FFD634]" />
+              <Bot className="size-4 text-pink-400" />
               <span>Admin AI Agent</span>
             </button>
 
@@ -800,7 +832,7 @@ Rules:
                 void load();
                 if (mobile) setMobileNavOpen(false);
               }}
-              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground transition cursor-pointer"
+              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-100 transition cursor-pointer"
             >
               <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} />
               <span>Sync Database</span>
@@ -809,13 +841,13 @@ Rules:
         </div>
 
         <div>
-          <p className="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-sidebar-muted">
+          <p className="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
             Navigation
           </p>
           <div className="space-y-0.5">
             <Link
               to="/home"
-              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-sidebar-muted hover:bg-sidebar-hover hover:text-foreground transition"
+              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-100 transition"
             >
               <ArrowLeft className="size-4" />
               <span>Back to ExamGlow</span>
@@ -824,11 +856,11 @@ Rules:
         </div>
       </nav>
 
-      <div className="border-t border-sidebar-border p-3">
+      <div className="border-t border-zinc-800 p-3">
         <button
           type="button"
           onClick={signOutAdmin}
-          className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
+          className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-rose-400 hover:bg-rose-500/10 transition cursor-pointer"
         >
           <LogOut className="size-4" />
           <span>Sign Out</span>
@@ -837,27 +869,28 @@ Rules:
     </aside>
   );
 
+  const isExpanded = drawerWidth > 500;
+
   return (
-    <div className="flex h-dvh overflow-hidden app-frame">
+    <div className="dark flex h-dvh overflow-hidden app-frame bg-[#121214] text-zinc-100">
       {emailTarget && <EmailModal account={emailTarget} onClose={() => setEmailTarget(null)} />}
 
       {renderSidebarContent(false)}
 
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 flex md:hidden">
-          <div className="fixed inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
+          <div className="fixed inset-0 bg-black/60" onClick={() => setMobileNavOpen(false)} />
           <div className="relative z-10">{renderSidebarContent(true)}</div>
         </div>
       )}
 
-      <main className="app-panel min-w-0 flex-1 overflow-y-auto">
-        {/* Clean Top Bar */}
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border/60 bg-background/80 px-4 backdrop-blur sm:px-6">
-          <div className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
+      <main className="app-panel min-w-0 flex-1 overflow-y-auto bg-[#09090b] text-zinc-100">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-zinc-800/80 bg-[#09090b]/85 px-4 backdrop-blur sm:px-6">
+          <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
-              className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted md:hidden cursor-pointer"
+              className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 md:hidden cursor-pointer"
             >
               <Menu className="size-4" />
             </button>
@@ -879,13 +912,13 @@ Rules:
               {PLANS.map((p) => {
                 const count = accounts.filter((a) => a.plan === p).length;
                 return (
-                  <div key={p} className="rounded-2xl border border-border bg-card p-5">
+                  <div key={p} className="rounded-2xl border border-zinc-800 bg-[#141416] p-5">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-bold text-foreground">{PLAN_LABELS[p]}</span>
-                      <span className="text-xs font-semibold text-muted-foreground">{PLAN_PRICES[p]}</span>
+                      <span className="text-sm font-bold text-white">{PLAN_LABELS[p]}</span>
+                      <span className="text-xs font-semibold text-zinc-400">{PLAN_PRICES[p]}</span>
                     </div>
-                    <p className="mt-3 text-3xl font-bold text-foreground">{count}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">registered account(s)</p>
+                    <p className="mt-3 text-3xl font-bold text-white">{count}</p>
+                    <p className="mt-1 text-xs text-zinc-400">registered account(s)</p>
                   </div>
                 );
               })}
@@ -895,13 +928,13 @@ Rules:
               {/* Search & Plan Filters */}
               <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <div className="relative flex-1 sm:max-w-xs">
-                  <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
                   <input
                     type="search"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by name or email…"
-                    className="w-full rounded-full border border-border bg-card py-2 pl-10 pr-4 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-[#FFD634]"
+                    className="w-full rounded-full border border-zinc-800 bg-[#141416] py-2 pl-10 pr-4 text-xs text-white placeholder:text-zinc-500 outline-none focus:border-pink-500"
                   />
                 </div>
                 <div className="flex gap-2 overflow-x-auto pb-0.5">
@@ -912,8 +945,8 @@ Rules:
                       onClick={() => setPlanFilter(p)}
                       className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                         planFilter === p
-                          ? "bg-[#FFD634] text-zinc-950"
-                          : "border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted"
+                          ? "bg-pink-500 text-white"
+                          : "border border-zinc-800 bg-[#141416] text-zinc-400 hover:text-white hover:bg-zinc-800"
                       }`}
                     >
                       {p === "all" ? "All plans" : PLAN_LABELS[p]}
@@ -923,7 +956,7 @@ Rules:
               </div>
 
               {loadError && (
-                <div className="mb-4 flex items-center gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-500">
+                <div className="mb-4 flex items-center gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-400">
                   <AlertCircle className="size-4 shrink-0" />
                   {loadError}
                   <button type="button" onClick={load} className="ml-auto underline cursor-pointer">
@@ -933,16 +966,16 @@ Rules:
               )}
 
               {/* Table */}
-              <div className="rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
+              <div className="rounded-2xl border border-zinc-800 bg-[#141416] shadow-xl overflow-hidden">
                 {loading ? (
-                  <div className="flex items-center justify-center gap-3 py-20 text-muted-foreground text-sm">
+                  <div className="flex items-center justify-center gap-3 py-20 text-zinc-400 text-sm">
                     <Loader2 className="size-5 animate-spin" />
                     Loading accounts…
                   </div>
                 ) : filtered.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-20 text-center">
-                    <Users className="mb-3 size-10 text-muted-foreground/50" />
-                    <p className="text-sm font-medium text-muted-foreground">
+                    <Users className="mb-3 size-10 text-zinc-600" />
+                    <p className="text-sm font-medium text-zinc-400">
                       {accounts.length === 0
                         ? "No accounts yet — users appear here automatically after signing in."
                         : "No accounts match your filter."}
@@ -952,13 +985,13 @@ Rules:
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-border bg-muted/40 text-left">
-                          <th className="py-3 pl-5 pr-3 text-xs font-semibold text-muted-foreground">User</th>
-                          <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Plan</th>
-                          <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Auth</th>
-                          <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Session</th>
-                          <th className="px-3 py-3 text-xs font-semibold text-muted-foreground">Signed in</th>
-                          <th className="py-3 pl-3 pr-5 text-xs font-semibold text-muted-foreground">Actions</th>
+                        <tr className="border-b border-zinc-800 bg-[#18181b] text-left">
+                          <th className="py-3 pl-5 pr-3 text-xs font-semibold text-zinc-400">User</th>
+                          <th className="px-3 py-3 text-xs font-semibold text-zinc-400">Plan</th>
+                          <th className="px-3 py-3 text-xs font-semibold text-zinc-400">Auth</th>
+                          <th className="px-3 py-3 text-xs font-semibold text-zinc-400">Session</th>
+                          <th className="px-3 py-3 text-xs font-semibold text-zinc-400">Signed in</th>
+                          <th className="py-3 pl-3 pr-5 text-xs font-semibold text-zinc-400">Actions</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -979,7 +1012,7 @@ Rules:
                 )}
               </div>
 
-              <p className="mt-4 text-xs text-muted-foreground">
+              <p className="mt-4 text-xs text-zinc-500">
                 Showing {filtered.length} of {accounts.length} accounts · Synced with Render PostgreSQL
               </p>
             </>
@@ -987,114 +1020,176 @@ Rules:
         </div>
       </main>
 
-      {/* Bottom-Right Admin Agent Trigger */}
-      <button
-        type="button"
-        onClick={() => setAgentOpen(true)}
-        aria-label="Open Admin AI Agent"
-        className="fixed bottom-5 right-5 z-40 flex size-12 items-center justify-center rounded-full bg-[#FFD634] text-zinc-950 shadow-xl hover:scale-105 hover:bg-amber-300 transition cursor-pointer"
-      >
-        <Bot className="size-5" />
-      </button>
+      {/* Bottom-Right Admin AI Trigger */}
+      {!agentOpen && (
+        <button
+          type="button"
+          onClick={() => setAgentOpen(true)}
+          aria-label="Open Admin AI Agent"
+          className="fixed bottom-5 right-5 z-40 flex size-12 items-center justify-center rounded-full bg-pink-500 text-white shadow-xl hover:scale-105 hover:bg-pink-400 transition cursor-pointer"
+        >
+          <Bot className="size-5" />
+        </button>
+      )}
 
-      {/* Right Slide-Out Full-Agentic Admin AI */}
+      {/* Docked Right-Panel Full-Agentic Admin AI (Matches Normal Right AI Panel UI) */}
       {agentOpen && (
-        <div className="fixed inset-0 z-[150] flex justify-end">
+        <aside
+          style={{ width: drawerWidth }}
+          className="relative flex h-full shrink-0 flex-col border-l border-zinc-800 bg-[#141416] text-zinc-100 max-w-full"
+        >
+          {/* Draggable left resize handle */}
           <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150"
-            onClick={() => setAgentOpen(false)}
+            onMouseDown={handleResizeMouseDown}
+            className="absolute inset-y-0 left-0 w-1 cursor-col-resize hover:bg-pink-500/60 transition-colors"
+            title="Drag to resize"
           />
-          <aside className="relative z-10 flex h-full w-full sm:w-[410px] flex-col border-l border-border bg-card text-foreground shadow-2xl animate-in slide-in-from-right duration-200">
-            <div className="flex items-center justify-between border-b border-border px-4 py-3.5">
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-8 items-center justify-center rounded-xl bg-[#FFD634] text-zinc-950">
-                  <Sparkles className="size-4" />
-                </span>
-                <div>
-                  <h3 className="text-sm font-bold text-foreground">Admin AI Agent</h3>
-                  <p className="text-[11px] text-muted-foreground">Full agentic database control</p>
-                </div>
-              </div>
+
+          {/* Top Header */}
+          <div className="flex h-14 shrink-0 items-center justify-between border-b border-zinc-800 px-4">
+            <span className="text-[13px] font-medium truncate pr-2 text-zinc-200">
+              Admin AI Agent
+            </span>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  setAgentMessages([
+                    {
+                      id: `init-${Date.now()}`,
+                      role: "assistant",
+                      content: "Started a fresh admin session. What would you like me to check or update?",
+                    },
+                  ])
+                }
+                title="New chat"
+                className="size-8 rounded-full border border-zinc-700 flex items-center justify-center text-zinc-300 hover:bg-zinc-800 transition-colors cursor-pointer"
+              >
+                <SquarePen className="size-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setDrawerWidth(isExpanded ? 400 : 620)}
+                title={isExpanded ? "Restore width" : "Expand width"}
+                className="hidden sm:flex size-8 rounded-full border border-zinc-700 items-center justify-center text-zinc-300 hover:bg-zinc-800 transition-colors cursor-pointer"
+              >
+                {isExpanded ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
+              </button>
               <button
                 type="button"
                 onClick={() => setAgentOpen(false)}
-                className="flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+                title="Close panel"
+                className="size-8 rounded-full border border-zinc-700 flex items-center justify-center text-zinc-300 hover:bg-zinc-800 transition-colors cursor-pointer"
               >
-                <X className="size-4" />
+                <X className="size-3.5" />
               </button>
             </div>
+          </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-3">
-              {agentMessages.map((m, idx) => (
-                <div key={idx} className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}>
-                  <div
-                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
-                      m.role === "user"
-                        ? "bg-[#1d4ed8] text-white"
-                        : "border border-border bg-muted/50 text-foreground"
-                    }`}
-                  >
+          {/* Clean Message Stream with full Markdown formatting */}
+          <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4">
+            {agentMessages.map((m) => (
+              <div
+                key={m.id}
+                className={`flex flex-col ${m.role === "assistant" ? "items-start" : "items-end"}`}
+              >
+                {m.role === "assistant" ? (
+                  <div className="max-w-[92%] space-y-1.5">
+                    <div className="rounded-2xl bg-zinc-800/85 px-4 py-3 text-[13.5px] leading-relaxed text-zinc-100">
+                      <div className="ai-markdown-content overflow-x-auto">
+                        <MessageResponse>{cleanUnnecessaryDollars(m.content)}</MessageResponse>
+                      </div>
+                    </div>
+
+                    {m.actionsApplied && m.actionsApplied.length > 0 && (
+                      <div className="flex flex-wrap gap-1 pl-1">
+                        {m.actionsApplied.map((a, k) => (
+                          <span
+                            key={k}
+                            className="rounded-full bg-pink-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-pink-300 border border-pink-500/30"
+                          >
+                            ✓ {a}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="flex items-center gap-2 pl-1 text-zinc-400">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void navigator.clipboard.writeText(m.content);
+                          setCopiedId(m.id);
+                          setTimeout(() => setCopiedId(null), 1800);
+                        }}
+                        title="Copy"
+                        className="p-1 rounded hover:text-zinc-200 transition-colors cursor-pointer"
+                      >
+                        {copiedId === m.id ? (
+                          <Check className="size-3.5 text-emerald-400" />
+                        ) : (
+                          <Copy className="size-3.5" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="max-w-[82%] rounded-2xl bg-pink-500 px-3.5 py-2 text-[13.5px] leading-relaxed text-white">
                     {m.content}
                   </div>
-                  {m.actionsApplied && m.actionsApplied.length > 0 && (
-                    <div className="mt-1.5 flex flex-wrap gap-1 max-w-[88%]">
-                      {m.actionsApplied.map((a, k) => (
-                        <span
-                          key={k}
-                          className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-300"
-                        >
-                          ✓ {a}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-              {agentBusy && (
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <Loader2 className="size-3.5 animate-spin" />
-                  <span>Executing…</span>
-                </div>
-              )}
-            </div>
-
-            <div className="border-t border-border p-3 space-y-2">
-              <div className="flex flex-wrap gap-1.5">
-                {["Show all free users", "Show paid users", "Delete all free users"].map((chip) => (
-                  <button
-                    key={chip}
-                    type="button"
-                    onClick={() => void runAdminAgent(chip)}
-                    className="rounded-full border border-border bg-muted/50 px-2.5 py-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
-                  >
-                    {chip}
-                  </button>
-                ))}
+                )}
               </div>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void runAdminAgent(agentInput);
+            ))}
+
+            {agentBusy && (
+              <div className="flex items-center gap-2 text-xs text-zinc-400 pl-1">
+                <Loader2 className="size-3.5 animate-spin" />
+                <span>Executing…</span>
+              </div>
+            )}
+            <div ref={endRef} />
+          </div>
+
+          {/* Bottom Composer matching normal right panel */}
+          <div className="p-3 pt-1">
+            <div className="rounded-2xl border border-zinc-700 bg-[#222225] p-3 text-zinc-100">
+              <textarea
+                value={agentInput}
+                onChange={(e) => setAgentInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    void runAdminAgent(agentInput);
+                  }
                 }}
-                className="flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5"
-              >
-                <input
-                  value={agentInput}
-                  onChange={(e) => setAgentInput(e.target.value)}
-                  placeholder="Command Admin Agent…"
-                  className="flex-1 bg-transparent text-xs text-foreground placeholder:text-muted-foreground outline-none"
-                />
+                rows={2}
+                placeholder="Work with Admin Agent"
+                className="w-full resize-none border-0 bg-transparent text-[13.5px] text-white placeholder:text-zinc-400 focus:outline-none"
+              />
+
+              <div className="mt-1.5 flex items-center justify-between">
+                <div className="flex size-7 items-center justify-center rounded-full bg-zinc-800 text-pink-400">
+                  <Bot className="size-4" />
+                </div>
+
                 <button
-                  type="submit"
+                  type="button"
+                  onClick={() => void runAdminAgent(agentInput)}
                   disabled={!agentInput.trim() || agentBusy}
-                  className="flex size-7 items-center justify-center rounded-full bg-[#FFD634] text-zinc-950 hover:bg-amber-300 disabled:opacity-40 cursor-pointer"
+                  aria-label="Send message"
+                  className={`size-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                    agentInput.trim() && !agentBusy
+                      ? "bg-pink-500 text-white hover:bg-pink-400"
+                      : "bg-zinc-700 text-zinc-400 cursor-not-allowed"
+                  }`}
                 >
                   <ArrowUp className="size-3.5" />
                 </button>
-              </form>
+              </div>
             </div>
-          </aside>
-        </div>
+          </div>
+        </aside>
       )}
     </div>
   );
