@@ -13,6 +13,12 @@ export type AdminAccount = {
   renewalDue?: number | undefined;
   authMethod?: string | undefined;
   orderId?: string | undefined;
+  userData?: {
+    chatSessions?: unknown[];
+    yumnaPersona?: string;
+    syllabusProgress?: Record<string, unknown>;
+    notes?: unknown[];
+  } | undefined;
 };
 
 const ADMIN_KEY = "examglow-admin-2026";
@@ -86,6 +92,7 @@ export async function fetchAccounts(): Promise<AdminAccount[]> {
             plan: PlanLabel;
             renewalDue?: number;
             orderId?: string;
+            userData?: AdminAccount["userData"];
             updatedAt: number;
           }>;
         };
@@ -107,6 +114,7 @@ export async function fetchAccounts(): Promise<AdminAccount[]> {
             renewalDue: r.renewalDue,
             authMethod: r.authMethod,
             orderId: r.orderId,
+            userData: r.userData,
           });
         }
       }

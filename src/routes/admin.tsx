@@ -422,7 +422,7 @@ function AdminPage() {
       id: "init-1",
       role: "assistant",
       content:
-        '### Admin AI Agent\nI can inspect your live accounts and execute database actions directly.\n\n- `"show all free users"`\n- `"delete all free users"`\n- `"upgrade user@gmail.com to yearly"`\n- `"give user@gmail.com +30 days"`',
+        'Ready to help. Ask me about any user or tell me to run actions like `"show all free users"`, `"delete all free users"`, `"upgrade user@gmail.com to yearly"`, or `"give user@gmail.com +30 days"`.',
     },
   ]);
 
@@ -563,11 +563,22 @@ function AdminPage() {
 
     try {
       const accountSnapshot = accounts.slice(0, 60).map((a) => ({
+        id: a.id,
         name: a.name,
         email: a.email,
         plan: a.plan,
+        price: PLAN_PRICES[a.plan],
         auth: a.role || "Google",
-        renewalDue: a.renewalDue ? new Date(a.renewalDue).toISOString().slice(0, 10) : null,
+        sessionActive: a.sessionActive,
+        signedInAt: a.signedInAt,
+        renewalDue: a.renewalDue ? new Date(a.renewalDue).toISOString() : null,
+        orderId: a.orderId || null,
+        chatSessionsCount: Array.isArray(a.userData?.chatSessions) ? a.userData.chatSessions.length : 0,
+        notesCount: Array.isArray(a.userData?.notes) ? a.userData.notes.length : 0,
+        customPersona: a.userData?.yumnaPersona || null,
+        syllabusChaptersMastered: a.userData?.syllabusProgress
+          ? Object.keys(a.userData.syllabusProgress).length
+          : 0,
       }));
 
       const systemAgentPrompt = `You are the ExamGlow Admin AI Agent with full authority to inspect and modify user accounts.
@@ -580,9 +591,11 @@ You MUST respond with valid JSON only (no markdown code fences around the JSON) 
     { "type": "delete", "plan": "free" },
     { "type": "filter", "plan": "free", "query": "" }
   ],
-  "reply": "Clean markdown summary with **bold**, bullet lists, and clear formatting."
+  "reply": "Direct conversational answer with full details."
 }
 Rules:
+- NEVER start your reply with a markdown heading (#, ##, ###). Just answer directly in clear prose or bullet points.
+- You have FULL account data in the JSON below (including exact signedInAt timestamp, sessionActive, plan, price, auth, renewalDue, orderId, chatSessionsCount, notesCount, customPersona, syllabusChaptersMastered). Answer questions using ALL relevant fields.
 - Only include actions in "actions" that the admin actually requested. For read-only questions, return "actions": [].
 - For bulk deletes like "delete all free users", emit {"type":"delete","plan":"free"}.
 - Never invent accounts not present in the live database.`;
@@ -1097,7 +1110,7 @@ Rules:
                 {m.role === "assistant" ? (
                   <div className="max-w-[92%] space-y-1.5">
                     <div className="rounded-2xl bg-zinc-800/85 px-4 py-3 text-[13.5px] leading-relaxed text-zinc-100">
-                      <div className="ai-markdown-content overflow-x-auto">
+                      <div className="ai-markdown-content overflow-x-auto [&_h1]:font-sans [&_h2]:font-sans [&_h3]:font-sans [&_h1]:text-sm [&_h2]:text-sm [&_h3]:text-sm [&_h1]:font-semibold [&_h2]:font-semibold [&_h3]:font-semibold [&_a]:text-pink-400 [&_[data-streamdown='table-wrapper']]:bg-zinc-900 [&_[data-streamdown='table-wrapper']]:border-zinc-700 [&_[data-streamdown='table-wrapper']]:rounded-xl [&_table]:bg-zinc-900 [&_table]:text-zinc-100 [&_thead]:bg-zinc-800 [&_th]:text-zinc-200 [&_th]:border-zinc-700 [&_td]:text-zinc-200 [&_td]:border-zinc-800 [&_tr]:bg-zinc-900 [&_tr]:border-zinc-800">
                         <MessageResponse>{cleanUnnecessaryDollars(m.content)}</MessageResponse>
                       </div>
                     </div>
