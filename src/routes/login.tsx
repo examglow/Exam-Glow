@@ -5,6 +5,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { AuthLayout } from "@/components/auth-layout";
 import { saveProfile, readProfile, syncGoogleAccountPlan } from "@/lib/onboarding";
 import { isLoggedIn, markLoggedIn } from "@/lib/auth";
+import { registerAccount } from "@/lib/admin-store";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -47,6 +48,16 @@ function LoginPage() {
       plan: existing.plan && existing.plan !== "free" ? existing.plan : "free",
     });
     await syncGoogleAccountPlan(email.trim()).catch(() => {});
+    void registerAccount({
+      id: `email:${email.trim().toLowerCase()}`,
+      name: email.split("@")[0] || "Student",
+      email: email.trim().toLowerCase(),
+      picture: "",
+      plan: existing.plan && existing.plan !== "free" ? existing.plan : "free",
+      role: "Email",
+      goal: "",
+      authMethod: "email",
+    }).catch(() => {});
     try {
       if (typeof window !== "undefined") {
         window.localStorage.setItem("examglow.auth_method", "email");

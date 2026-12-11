@@ -5,6 +5,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { AuthLayout } from "@/components/auth-layout";
 import { saveProfile } from "@/lib/onboarding";
 import { isLoggedIn, markLoggedIn } from "@/lib/auth";
+import { registerAccount } from "@/lib/admin-store";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({
@@ -50,6 +51,16 @@ function SignUpPage() {
       email: email.trim(),
       plan: "free",
     });
+    void registerAccount({
+      id: `email:${email.trim().toLowerCase()}`,
+      name: name.trim() || email.split("@")[0] || "Student",
+      email: email.trim().toLowerCase(),
+      picture: "",
+      plan: "free",
+      role: "Email",
+      goal: "",
+      authMethod: "email",
+    }).catch(() => {});
     try {
       if (typeof window !== "undefined") {
         window.localStorage.setItem("examglow.auth_method", "email");

@@ -6,7 +6,10 @@ const memoryStore = new Map<string, string>();
 interface AccountRecord {
   email?: string | undefined;
   sub?: string | undefined;
-  plan: "weekly" | "termly" | "yearly" | "free";
+  name?: string | undefined;
+  picture?: string | undefined;
+  authMethod?: string | undefined;
+  plan: "weekly" | "monthly" | "termly" | "yearly" | "exam-pass" | "free";
   renewalDue?: number | undefined;
   autoRenew?: boolean | undefined;
   orderId?: string | undefined;
@@ -16,14 +19,18 @@ interface AccountRecord {
 type KVLike = {
   get: (k: string) => Promise<string | null>;
   put: (k: string, v: string) => Promise<void>;
+  delete?: (k: string) => Promise<void>;
+  list?: (opts?: { prefix?: string }) => Promise<{ keys: Array<{ name: string }> }>;
 };
 
 type D1Like = {
   prepare: (sql: string) => {
     bind: (...args: unknown[]) => {
       first: <T = Record<string, unknown>>() => Promise<T | null>;
+      all?: <T = Record<string, unknown>>() => Promise<{ results?: T[] }>;
       run: () => Promise<unknown>;
     };
+    all?: <T = Record<string, unknown>>() => Promise<{ results?: T[] }>;
     run: () => Promise<unknown>;
   };
 };
@@ -74,6 +81,9 @@ async function ensureD1Table(db: D1Like) {
         account_key TEXT PRIMARY KEY,
         email TEXT,
         sub TEXT,
+        name TEXT,
+        picture TEXT,
+        auth_method TEXT,
         plan TEXT NOT NULL,
         renewal_due INTEGER,
         auto_renew INTEGER DEFAULT 1,
@@ -82,6 +92,11 @@ async function ensureD1Table(db: D1Like) {
       )`
     )
     .run();
+  for (const col of ["name TEXT", "picture TEXT", "auth_method TEXT"]) {
+    try {
+      await db.prepare(`ALTER TABLE paid_users ADD COLUMN ${col}`).run();
+    } catch {}
+  }
 }
 
 async function readFromSupabase(
@@ -275,6 +290,77 @@ export const Route = createFileRoute("/api/account-plan")({
     handlers: {
       GET: async ({ request }) => {
         const url = new URL(request.url);
+        if (url.searchParams.get("list") === "all") {
+          const adminKey =
+            url.searchParams.get("adminKey") ?? request.headers.get("x-admin-key") ?? "";
+          if (adminKey !== "examglow-admin-2026") {
+            return new Response(JSON.stringify({ error: "Unauthorized" }), {
+              status: 401,
+              headers: { "content-type": "application/json" },
+            });
+          }
+
+          const { kv, db } = await getBindings();
+          const map = new Map<string, AccountRecord>();
+
+          if (db) {
+            try {
+              await ensureD1Table(db);
+              const stmt = db.prepare("SELECT * FROM paid_users ORDER BY updated_at DESC");
+              const res = stmt.all ? await stmt.all<Record<string, unknown>>() : null;
+              for (const row of res?.results ?? []) {
+                const email = (row["email"] as string | undefined)?.toLowerCase();
+                const sub = row["sub"] as string | undefined;
+                const key = email || sub || (row["account_key"] as string);
+                if (!key) continue;
+                map.set(key, {
+                  email,
+                  sub,
+                  name: row["name"] as string | undefined,
+                  picture: row["picture"] as string | undefined,
+                  authMethod: row["auth_method"] as string | undefined,
+                  plan: (row["plan"] as AccountRecord["plan"]) || "free",
+                  renewalDue: row["renewal_due"] as number | undefined,
+                  autoRenew: row["auto_renew"] !== 0,
+                  orderId: row["order_id"] as string | undefined,
+                  updatedAt: Number(row["updated_at"]) || Date.now(),
+                });
+              }
+            } catch (e) {
+              console.warn("D1 list failed:", e);
+            }
+          }
+
+          if (kv?.list) {
+            try {
+              const listed = await kv.list({ prefix: "account:" });
+              for (const k of listed.keys) {
+                const raw = await kv.get(k.name);
+                if (!raw) continue;
+                try {
+                  const rec = JSON.parse(raw) as AccountRecord;
+                  const key = rec.email?.toLowerCase() || rec.sub || k.name.replace(/^account:/, "");
+                  if (!map.has(key)) map.set(key, rec);
+                } catch {}
+              }
+            } catch {}
+          }
+
+          for (const [k, raw] of memoryStore.entries()) {
+            if (!k.startsWith("account:")) continue;
+            try {
+              const rec = JSON.parse(raw) as AccountRecord;
+              const key = rec.email?.toLowerCase() || rec.sub || k.replace(/^account:/, "");
+              if (!map.has(key)) map.set(key, rec);
+            } catch {}
+          }
+
+          const accounts = Array.from(map.values()).sort((a, b) => b.updatedAt - a.updatedAt);
+          return new Response(JSON.stringify({ accounts }), {
+            headers: { "content-type": "application/json", "cache-control": "no-store" },
+          });
+        }
+
         if (url.searchParams.get("usage") === "1") {
           const ip = getClientIp(request);
           const usage = await readGuestUsage(ip);
@@ -383,11 +469,15 @@ export const Route = createFileRoute("/api/account-plan")({
 
       POST: async ({ request }) => {
         let body: {
-          action?: "track_ai" | "track_note";
+          action?: "track_ai" | "track_note" | "register" | "admin_update" | "admin_delete";
+          adminKey?: string;
           noteKey?: string;
           email?: string;
           sub?: string;
-          plan?: "weekly" | "termly" | "yearly" | "free";
+          name?: string;
+          picture?: string;
+          authMethod?: string;
+          plan?: AccountRecord["plan"];
           renewalDue?: number;
           autoRenew?: boolean;
           orderId?: string;
@@ -471,10 +561,51 @@ export const Route = createFileRoute("/api/account-plan")({
 
         const email = body.email?.trim().toLowerCase();
         const sub = body.sub?.trim();
-        const plan = body.plan ?? "free";
-        const renewalDue = body.renewalDue;
-        const autoRenew = body.autoRenew ?? true;
-        const orderId = body.orderId?.trim();
+
+        if (body.action === "admin_delete") {
+          if (body.adminKey !== "examglow-admin-2026") {
+            return new Response(JSON.stringify({ error: "Unauthorized" }), {
+              status: 401,
+              headers: { "content-type": "application/json" },
+            });
+          }
+          const { kv, db } = await getBindings();
+          if (email) memoryStore.delete(`account:${email}`);
+          if (sub) memoryStore.delete(`account:${sub}`);
+          if (kv?.delete) {
+            try {
+              if (email) await kv.delete(`account:${email}`);
+              if (sub) await kv.delete(`account:${sub}`);
+            } catch {}
+          }
+          if (db) {
+            try {
+              await ensureD1Table(db);
+              await db
+                .prepare("DELETE FROM paid_users WHERE email = ? OR sub = ? OR account_key = ?")
+                .bind(email ?? "", sub ?? "", email || sub || "")
+                .run();
+            } catch {}
+          }
+          return new Response(JSON.stringify({ success: true }), {
+            headers: { "content-type": "application/json" },
+          });
+        }
+
+        if (body.action === "admin_update" && body.adminKey !== "examglow-admin-2026") {
+          return new Response(JSON.stringify({ error: "Unauthorized" }), {
+            status: 401,
+            headers: { "content-type": "application/json" },
+          });
+        }
+
+        let plan = body.plan ?? "free";
+        let renewalDue = body.renewalDue;
+        let autoRenew = body.autoRenew ?? true;
+        let orderId = body.orderId?.trim();
+        let name = body.name?.trim();
+        let picture = body.picture?.trim();
+        let authMethod = body.authMethod?.trim();
 
         if (!email && !sub) {
           return new Response(JSON.stringify({ error: "email or sub required" }), {
@@ -485,9 +616,71 @@ export const Route = createFileRoute("/api/account-plan")({
 
         const { kv, db, supabaseUrl, supabaseKey } = await getBindings();
 
+        // Preserve existing paid plan when action === "register"
+        let existing: AccountRecord | null = null;
+        if (db) {
+          try {
+            await ensureD1Table(db);
+            const row = await db
+              .prepare("SELECT * FROM paid_users WHERE email = ? OR sub = ? LIMIT 1")
+              .bind(email ?? "", sub ?? "")
+              .first<Record<string, unknown>>();
+            if (row) {
+              existing = {
+                email: row["email"] as string | undefined,
+                sub: row["sub"] as string | undefined,
+                name: row["name"] as string | undefined,
+                picture: row["picture"] as string | undefined,
+                authMethod: row["auth_method"] as string | undefined,
+                plan: (row["plan"] as AccountRecord["plan"]) || "free",
+                renewalDue: row["renewal_due"] as number | undefined,
+                autoRenew: row["auto_renew"] !== 0,
+                orderId: row["order_id"] as string | undefined,
+                updatedAt: Number(row["updated_at"]) || Date.now(),
+              };
+            }
+          } catch {}
+        }
+        if (!existing && kv) {
+          try {
+            const raw = (email ? await kv.get(`account:${email}`) : null) ?? (sub ? await kv.get(`account:${sub}`) : null);
+            if (raw) existing = JSON.parse(raw) as AccountRecord;
+          } catch {}
+        }
+        if (!existing) {
+          const raw = (email ? memoryStore.get(`account:${email}`) : undefined) ?? (sub ? memoryStore.get(`account:${sub}`) : undefined);
+          if (raw) {
+            try { existing = JSON.parse(raw) as AccountRecord; } catch {}
+          }
+        }
+
+        if (body.action === "register" && existing && existing.plan && existing.plan !== "free") {
+          plan = existing.plan;
+          renewalDue = existing.renewalDue;
+          autoRenew = existing.autoRenew ?? true;
+          orderId = existing.orderId;
+        }
+        if (existing) {
+          if (!name) name = existing.name;
+          if (!picture) picture = existing.picture;
+          if (!authMethod) authMethod = existing.authMethod;
+        }
+
+        if (body.action === "admin_update") {
+          if (plan === "free") {
+            renewalDue = undefined;
+          } else if (!renewalDue) {
+            const days = plan === "weekly" ? 7 : plan === "monthly" ? 30 : plan === "yearly" ? 365 : 90;
+            renewalDue = Date.now() + days * 24 * 60 * 60 * 1000;
+          }
+        }
+
         const record: AccountRecord = {
           email,
           sub,
+          name,
+          picture,
+          authMethod,
           plan,
           renewalDue,
           autoRenew,
@@ -518,11 +711,14 @@ export const Route = createFileRoute("/api/account-plan")({
             const accountKey = email || sub!;
             await db
               .prepare(
-                `INSERT INTO paid_users (account_key, email, sub, plan, renewal_due, auto_renew, order_id, updated_at)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                `INSERT INTO paid_users (account_key, email, sub, name, picture, auth_method, plan, renewal_due, auto_renew, order_id, updated_at)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                  ON CONFLICT(account_key) DO UPDATE SET
                    email = COALESCE(excluded.email, paid_users.email),
                    sub = COALESCE(excluded.sub, paid_users.sub),
+                   name = COALESCE(excluded.name, paid_users.name),
+                   picture = COALESCE(excluded.picture, paid_users.picture),
+                   auth_method = COALESCE(excluded.auth_method, paid_users.auth_method),
                    plan = excluded.plan,
                    renewal_due = excluded.renewal_due,
                    auto_renew = excluded.auto_renew,
@@ -533,6 +729,9 @@ export const Route = createFileRoute("/api/account-plan")({
                 accountKey,
                 email ?? null,
                 sub ?? null,
+                name ?? null,
+                picture ?? null,
+                authMethod ?? null,
                 plan,
                 renewalDue ?? null,
                 autoRenew ? 1 : 0,

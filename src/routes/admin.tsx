@@ -122,11 +122,12 @@ function PlanBadge({ plan }: { plan: PlanLabel }) {
 
 // ─── User Row ─────────────────────────────────────────────────────────────────
 
-function UserRow({ account, onLogout, onDelete, onPlanChange, onEmail }: {
+function UserRow({ account, onLogout, onDelete, onPlanChange, onAdjustDays, onEmail }: {
   account: AdminAccount;
   onLogout: () => void;
   onDelete: () => void;
   onPlanChange: (plan: PlanLabel) => void;
+  onAdjustDays: (daysDelta: number) => void;
   onEmail: () => void;
 }) {
   const [planOpen, setPlanOpen] = useState(false);
@@ -161,10 +162,43 @@ function UserRow({ account, onLogout, onDelete, onPlanChange, onEmail }: {
       {/* Plan — dropdown to change */}
       <td className="px-3 py-3.5">
         <div className="relative inline-block">
-          <button type="button" onClick={() => setPlanOpen(v => !v)} className="flex items-center gap-1">
+          <button type="button" onClick={() => setPlanOpen(v => !v)} className="flex items-center gap-1 cursor-pointer">
             <PlanBadge plan={account.plan} />
             <ChevronDown className="size-3.5 text-zinc-400" />
           </button>
+          {account.plan !== "free" && (
+            <div className="mt-1.5 flex items-center gap-1 text-[10px] text-zinc-500">
+              <span>
+                {account.renewalDue
+                  ? `Exp ${new Date(account.renewalDue).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`
+                  : "Active"}
+              </span>
+              <button
+                type="button"
+                onClick={() => onAdjustDays(7)}
+                className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-600 hover:bg-emerald-500/25 dark:text-emerald-400 cursor-pointer"
+                title="Add 7 days"
+              >
+                +7d
+              </button>
+              <button
+                type="button"
+                onClick={() => onAdjustDays(30)}
+                className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-600 hover:bg-emerald-500/25 dark:text-emerald-400 cursor-pointer"
+                title="Add 30 days"
+              >
+                +30d
+              </button>
+              <button
+                type="button"
+                onClick={() => onAdjustDays(-7)}
+                className="rounded bg-rose-500/15 px-1.5 py-0.5 font-semibold text-rose-600 hover:bg-rose-500/25 dark:text-rose-400 cursor-pointer"
+                title="Reduce 7 days"
+              >
+                -7d
+              </button>
+            </div>
+          )}
           {planOpen && (
             <div className="absolute left-0 top-8 z-10 w-44 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
               {PLANS.map(p => (
@@ -275,15 +309,31 @@ function AdminPage() {
     setAccounts(prev => prev.map(a => a.id === id ? { ...a, sessionActive: false } : a));
   }
 
-  async function handleDelete(id: string) {
-    if (!window.confirm("Permanently delete this account?")) return;
-    await deleteAccount(id);
-    setAccounts(prev => prev.filter(a => a.id !== id));
+  async function handleDelete(account: AdminAccount) {
+    if (!window.confirm(`Permanently delete ${account.email || account.name}?`)) return;
+    await deleteAccount(account.id, account.email);
+    setAccounts(prev => prev.filter(a => a.id !== account.id));
   }
 
-  async function handlePlanChange(id: string, plan: PlanLabel) {
-    await updateAccountPlan(id, plan);
-    setAccounts(prev => prev.map(a => a.id === id ? { ...a, plan } : a));
+  async function handlePlanChange(account: AdminAccount, plan: PlanLabel) {
+    const days = plan === "weekly" ? 7 : plan === "monthly" ? 30 : plan === "yearly" ? 365 : plan === "free" ? 0 : 90;
+    const renewalDue = plan === "free" ? undefined : Date.now() + days * 24 * 60 * 60 * 1000;
+    await updateAccountPlan(account.id, plan, account.email, renewalDue);
+    setAccounts(prev => prev.map(a => a.id === account.id ? { ...a, plan, renewalDue } : a));
+  }
+
+  async function handleAdjustDays(account: AdminAccount, daysDelta: number) {
+    const base = account.renewalDue && account.renewalDue > Date.now() ? account.renewalDue : Date.now();
+    const nextRenewal = base + daysDelta * 24 * 60 * 60 * 1000;
+    const nextPlan: PlanLabel = nextRenewal <= Date.now() ? "free" : account.plan;
+    await updateAccountPlan(account.id, nextPlan, account.email, nextPlan === "free" ? undefined : nextRenewal);
+    setAccounts(prev =>
+      prev.map(a =>
+        a.id === account.id
+          ? { ...a, plan: nextPlan, renewalDue: nextPlan === "free" ? undefined : nextRenewal }
+          : a
+      )
+    );
   }
 
   const filtered = accounts.filter(a => {
@@ -348,23 +398,7 @@ function AdminPage() {
 
         <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6">
 
-          {/* Supabase setup notice */}
-          {!supabaseConfigured && (
-            <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 dark:border-amber-800 dark:bg-amber-950/30">
-              <AlertCircle className="mt-0.5 size-5 shrink-0 text-amber-600" />
-              <div className="text-sm">
-                <p className="font-semibold text-amber-800 dark:text-amber-300">Supabase not configured — accounts only visible on this device</p>
-                <p className="mt-1 text-amber-700 dark:text-amber-400">
-                  To see all users across every device: create a free project at{" "}
-                  <a href="https://supabase.com" target="_blank" rel="noopener noreferrer" className="underline">supabase.com</a>,
-                  run the SQL in <code className="rounded bg-amber-100 px-1 dark:bg-amber-900">src/lib/supabase-schema.sql</code>,
-                  then add <code className="rounded bg-amber-100 px-1 dark:bg-amber-900">VITE_SUPABASE_URL</code> and{" "}
-                  <code className="rounded bg-amber-100 px-1 dark:bg-amber-900">VITE_SUPABASE_ANON_KEY</code> to your{" "}
-                  <code className="rounded bg-amber-100 px-1 dark:bg-amber-900">.env.local</code> file (see <code>.env.example</code>).
-                </p>
-              </div>
-            </div>
-          )}
+          {/* Server synced notice removed — /api/account-plan persists all accounts */}
 
           {/* Stats */}
           <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -440,8 +474,9 @@ function AdminPage() {
                         key={account.id}
                         account={account}
                         onLogout={() => handleLogout(account.id)}
-                        onDelete={() => handleDelete(account.id)}
-                        onPlanChange={plan => handlePlanChange(account.id, plan)}
+                        onDelete={() => handleDelete(account)}
+                        onPlanChange={plan => handlePlanChange(account, plan)}
+                        onAdjustDays={daysDelta => handleAdjustDays(account, daysDelta)}
                         onEmail={() => setEmailTarget(account)}
                       />
                     ))}
@@ -452,8 +487,7 @@ function AdminPage() {
           </div>
 
           <p className="mt-4 text-xs text-zinc-400">
-            Showing {filtered.length} of {accounts.length} accounts ·{" "}
-            {supabaseConfigured ? "data from Supabase" : "data from this browser only"}
+            Showing {filtered.length} of {accounts.length} accounts · Synced with ExamGlow server database{supabaseConfigured ? " + Supabase" : ""}
           </p>
         </main>
       </div>
