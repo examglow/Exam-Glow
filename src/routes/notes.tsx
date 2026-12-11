@@ -28,6 +28,7 @@ import {
   CheckSquare,
 } from "lucide-react";
 import { DashboardLayout } from "@/components/dashboard-page";
+import { scheduleCloudSync } from "@/lib/account-sync";
 
 export const Route = createFileRoute("/notes")({
   head: () => ({
@@ -122,6 +123,7 @@ function saveNotes(notes: NoteItem[]) {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    scheduleCloudSync();
   } catch {}
 }
 

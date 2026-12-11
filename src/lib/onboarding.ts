@@ -127,16 +127,51 @@ export async function syncGoogleAccountPlan(email: string, sub?: string): Promis
 
     const res = await fetch(`/api/account-plan?${params.toString()}`);
     if (!res.ok) return null;
-    const data = (await res.json()) as { found?: boolean; plan?: string; renewalDue?: number; autoRenew?: boolean };
-    if (data.found && data.plan && data.plan !== "free") {
-      const patch: OnboardingProfile = {
-        plan: data.plan as OnboardingProfile["plan"],
-        renewalDue: data.renewalDue,
-        autoRenew: data.autoRenew ?? true,
-        subscriptionStatus: "active",
+    const data = (await res.json()) as {
+      found?: boolean;
+      plan?: string;
+      renewalDue?: number;
+      autoRenew?: boolean;
+      userData?: {
+        chatSessions?: unknown;
+        yumnaPersona?: string;
+        syllabusProgress?: Record<string, unknown>;
+        notes?: unknown;
       };
-      saveProfile(patch);
-      return readProfile();
+    };
+    if (data.found) {
+      if (data.userData && typeof window !== "undefined") {
+        try {
+          if (Array.isArray(data.userData.chatSessions)) {
+            window.localStorage.setItem("yumna_chat_sessions_v2", JSON.stringify(data.userData.chatSessions));
+          }
+          if (typeof data.userData.yumnaPersona === "string") {
+            window.localStorage.setItem("examglow.yumna_persona", data.userData.yumnaPersona);
+          }
+          if (data.userData.syllabusProgress && typeof data.userData.syllabusProgress === "object") {
+            window.localStorage.setItem("examglow.syllabus_progress_v1", JSON.stringify(data.userData.syllabusProgress));
+            for (const [k, v] of Object.entries(data.userData.syllabusProgress)) {
+              if (k.startsWith("chapter_mastery_")) {
+                window.localStorage.setItem(k, JSON.stringify(v));
+              }
+            }
+          }
+          if (Array.isArray(data.userData.notes)) {
+            window.localStorage.setItem("examglow.student_notes_v2", JSON.stringify(data.userData.notes));
+          }
+          window.dispatchEvent(new CustomEvent("examglow:account-synced"));
+        } catch {}
+      }
+      if (data.plan && data.plan !== "free") {
+        const patch: OnboardingProfile = {
+          plan: data.plan as OnboardingProfile["plan"],
+          renewalDue: data.renewalDue,
+          autoRenew: data.autoRenew ?? true,
+          subscriptionStatus: "active",
+        };
+        saveProfile(patch);
+        return readProfile();
+      }
     }
   } catch (e) {
     console.warn("Failed to sync account plan from server:", e);

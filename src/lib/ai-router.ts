@@ -155,16 +155,23 @@ export function cleanUnnecessaryDollars(text: string): string {
   return cleaned.replace(/___DISPLAY_MATH_(\d+)___/g, (_, idx) => displayBlocks[Number(idx)] || "");
 }
 
+function buildSystemPrompt(customInstruction?: string): string {
+  const custom = customInstruction?.trim();
+  if (!custom) return YUMNA_SYSTEM_PROMPT;
+  return `${YUMNA_SYSTEM_PROMPT}\n\n[USER PERSONALIZATION & TONE INSTRUCTION — FOLLOW STRICTLY]:\n${custom}`;
+}
+
 export async function callTogetherAiStream(
   messages: ChatMessage[],
   maxTokens = 2048,
   temperature = 0.7,
+  customInstruction?: string,
 ): Promise<ReadableStream<Uint8Array> | null> {
   try {
     const useVision = hasImageAttachment(messages);
     const model = useVision ? TOGETHER_VISION_MODEL : TOGETHER_MODEL;
     const formattedMessages = [
-      { role: "system", content: YUMNA_SYSTEM_PROMPT },
+      { role: "system", content: buildSystemPrompt(customInstruction) },
       ...messages
         .filter(
           (m) =>
@@ -249,12 +256,13 @@ export async function callTogetherAi(
   messages: ChatMessage[],
   maxTokens = 2048,
   temperature = 0.7,
+  customInstruction?: string,
 ): Promise<{ text: string; reasoning?: string; model: string } | null> {
   try {
     const useVision = hasImageAttachment(messages);
     const model = useVision ? TOGETHER_VISION_MODEL : TOGETHER_MODEL;
     const formattedMessages = [
-      { role: "system", content: YUMNA_SYSTEM_PROMPT },
+      { role: "system", content: buildSystemPrompt(customInstruction) },
       ...messages
         .filter(
           (m) =>
@@ -770,9 +778,9 @@ export async function callWorkersAi(
  */
 export async function routeChat(
   rawMessages: ChatMessage[],
-  opts: { maxTokens?: number; temperature?: number } = {},
+  opts: { maxTokens?: number; temperature?: number; customInstruction?: string } = {},
 ): Promise<RouterResult & { reasoning?: string | undefined }> {
-  const { maxTokens = 2048, temperature = 0.7 } = opts;
+  const { maxTokens = 2048, temperature = 0.7, customInstruction } = opts;
 
   // Enrich ALL messages with persistent ground truth if any video was linked in the conversation
   const messages = await enrichMessagesWithFullVideoContext(rawMessages);
@@ -785,8 +793,8 @@ export async function routeChat(
     }
   }
 
-  // 1. Primary Live Model: Together AI (supports both text and Llama-4 Vision for images)
-  const togetherReply = await callTogetherAi(messages, maxTokens, temperature);
+  // 1. Primary Live Model: Together AI (supports both text and Vision for images)
+  const togetherReply = await callTogetherAi(messages, maxTokens, temperature, customInstruction);
   if (togetherReply) {
     return {
       text: togetherReply.text,

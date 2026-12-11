@@ -32,6 +32,7 @@ import {
   Square,
   Clock,
   Brain,
+  SlidersHorizontal,
 } from "lucide-react";
 
 import {
@@ -43,6 +44,7 @@ import { MessageResponse } from "@/components/ai-elements/message";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { callGemini, cleanUnnecessaryDollars, type ChatMessage } from "@/lib/ai-router";
 import { incrementAiMessageCount } from "@/lib/onboarding";
+import { readYumnaPersona, saveYumnaPersona, scheduleCloudSync } from "@/lib/account-sync";
 import { checkAndTrackAiMessage } from "@/lib/guest-gate";
 import { playRealisticVoice, stopRealisticVoice } from "@/lib/gemini-tts";
 import { extractPdfText } from "@/lib/pdf-extract";
@@ -208,6 +210,21 @@ export function StudyChat({
   const [uploadOpen, setUploadOpen] = useState(false);
   const [attachment, setAttachment] = useState<UploadedAttachment | null>(null);
   const [thinkMode, setThinkMode] = useState(false);
+  const [yumnaPersona, setYumnaPersona] = useState<string>(() => readYumnaPersona());
+  const [personaOpen, setPersonaOpen] = useState(false);
+  const [personaDraft, setPersonaDraft] = useState<string>("");
+
+  useEffect(() => {
+    const onSynced = () => {
+      try {
+        const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+        if (raw) setSessions(JSON.parse(raw));
+      } catch {}
+      setYumnaPersona(readYumnaPersona());
+    };
+    window.addEventListener("examglow:account-synced", onSynced);
+    return () => window.removeEventListener("examglow:account-synced", onSynced);
+  }, []);
 
   // Mobile virtual keyboard viewport offset
   const [isInputFocused, setIsInputFocused] = useState(false);
@@ -274,6 +291,7 @@ export function StudyChat({
       try {
         localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(next));
         localStorage.setItem(ACTIVE_SESSION_KEY, currentSessionId);
+        scheduleCloudSync();
       } catch {}
 
       return next;
@@ -389,7 +407,11 @@ export function StudyChat({
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ messages: fullMessages, stream: true }),
+        body: JSON.stringify({
+          messages: fullMessages,
+          stream: true,
+          ...(yumnaPersona.trim() ? { customInstruction: yumnaPersona.trim() } : {}),
+        }),
         signal: abortController.signal,
       });
 
@@ -439,7 +461,11 @@ export function StudyChat({
           const fallbackRes = await fetch("/api/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ messages: fullMessages, stream: false }),
+            body: JSON.stringify({
+              messages: fullMessages,
+              stream: false,
+              ...(yumnaPersona.trim() ? { customInstruction: yumnaPersona.trim() } : {}),
+            }),
           });
           let fallbackText: string | undefined;
           if (fallbackRes.ok) {
@@ -702,43 +728,63 @@ export function StudyChat({
 
   const renderUploadPopover = () =>
     uploadOpen ? (
-      <div className="absolute bottom-full left-0 mb-2.5 z-50 w-64 rounded-2xl border border-border bg-card p-2 shadow-2xl text-foreground">
-        <div className="flex flex-col gap-0.5">
-          <button
-            type="button"
-            onClick={() => pdfInputRef.current?.click()}
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium hover:bg-secondary transition cursor-pointer"
-          >
-            <FileText className="size-4 shrink-0 text-rose-500" />
-            <div>
-              <span className="block font-semibold text-foreground">Upload PDF</span>
-              <span className="block text-[10px] text-muted-foreground">Past paper, notes, or mark scheme</span>
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => imgInputRef.current?.click()}
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium hover:bg-secondary transition cursor-pointer"
-          >
-            <ImageIcon className="size-4 shrink-0 text-sky-500" />
-            <div>
-              <span className="block font-semibold text-foreground">Upload Image</span>
-              <span className="block text-[10px] text-muted-foreground">Photo of problem, graph, or diagram</span>
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => docInputRef.current?.click()}
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium hover:bg-secondary transition cursor-pointer"
-          >
-            <FileUp className="size-4 shrink-0 text-emerald-500" />
-            <div>
-              <span className="block font-semibold text-foreground">Text Document</span>
-              <span className="block text-[10px] text-muted-foreground">.txt or .md notes</span>
-            </div>
-          </button>
+      <>
+        <div className="fixed inset-0 z-40" onClick={() => setUploadOpen(false)} />
+        <div className="absolute bottom-full left-0 mb-2.5 z-50 w-60 rounded-2xl border border-border/80 bg-card/95 backdrop-blur-md p-1.5 shadow-2xl text-foreground animate-in fade-in slide-in-from-bottom-2 duration-150">
+          <div className="flex flex-col gap-0.5">
+            <button
+              type="button"
+              onClick={() => imgInputRef.current?.click()}
+              className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium hover:bg-secondary/80 transition cursor-pointer"
+            >
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400">
+                <ImageIcon className="size-3.5" />
+              </span>
+              <span className="font-medium text-foreground">Upload Image</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => pdfInputRef.current?.click()}
+              className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium hover:bg-secondary/80 transition cursor-pointer"
+            >
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-rose-500/15 text-rose-400">
+                <FileText className="size-3.5" />
+              </span>
+              <span className="font-medium text-foreground">Upload PDF</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => docInputRef.current?.click()}
+              className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium hover:bg-secondary/80 transition cursor-pointer"
+            >
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                <FileUp className="size-3.5" />
+              </span>
+              <span className="font-medium text-foreground">Text Document</span>
+            </button>
+            <div className="my-1 border-t border-border/60" />
+            <button
+              type="button"
+              onClick={() => {
+                setUploadOpen(false);
+                setPersonaDraft(yumnaPersona);
+                setPersonaOpen(true);
+              }}
+              className="flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium hover:bg-secondary/80 transition cursor-pointer"
+            >
+              <span className="flex items-center gap-2.5">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-400">
+                  <SlidersHorizontal className="size-3.5" />
+                </span>
+                <span className="font-medium text-foreground">Customize Yumna</span>
+              </span>
+              {yumnaPersona.trim() && (
+                <span className="size-1.5 rounded-full bg-amber-400" title="Active" />
+              )}
+            </button>
+          </div>
         </div>
-      </div>
+      </>
     ) : null;
 
   const renderPillComposer = (centered = false) => (
@@ -1159,6 +1205,103 @@ export function StudyChat({
           </div>
         )}
       </div>
+
+      {/* Customize Yumna Slide-Out Drawer (Desktop Right / Mobile Full-Width Sheet) */}
+      {personaOpen && (
+        <div className="fixed inset-0 z-[140] flex justify-end">
+          <div
+            className="absolute inset-0 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150"
+            onClick={() => setPersonaOpen(false)}
+          />
+          <aside className="relative z-10 flex h-full w-full sm:max-w-sm flex-col border-l border-border bg-card text-foreground shadow-2xl animate-in slide-in-from-right duration-200">
+            <div className="flex items-center justify-between border-b border-border px-5 py-4">
+              <div className="flex items-center gap-2.5">
+                <span className="flex size-8 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+                  <SlidersHorizontal className="size-4" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground">Customize Yumna</h3>
+                  <p className="text-[11px] text-muted-foreground">Saved to your account</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPersonaOpen(false)}
+                className="flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition cursor-pointer"
+                aria-label="Close"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5 space-y-4">
+              <div>
+                <p className="text-xs font-medium text-foreground mb-2">Quick Tone Presets</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    "Strict Cambridge examiner: concise, mark-scheme keywords only",
+                    "Super friendly & simple: explain like I'm 12 with everyday examples",
+                    "Bullet points only: fast revision summary, no fluff",
+                    "Step-by-step maths & science: show every working line clearly",
+                  ].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setPersonaDraft(preset)}
+                      className="rounded-full border border-border bg-secondary/60 px-3 py-1.5 text-[11px] text-foreground hover:bg-secondary transition cursor-pointer text-left"
+                    >
+                      {preset.split(":")[0]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="yumna-persona-input" className="block text-xs font-medium text-foreground mb-1.5">
+                  How should Yumna talk and teach you?
+                </label>
+                <textarea
+                  id="yumna-persona-input"
+                  rows={5}
+                  value={personaDraft}
+                  onChange={(e) => setPersonaDraft(e.target.value)}
+                  placeholder="e.g. Keep answers short and direct, use bullet points, always give 1 past-paper tip at the end..."
+                  className="w-full resize-none rounded-2xl border border-border bg-background px-3.5 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none focus:border-foreground/40"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 border-t border-border p-4">
+              {personaDraft.trim() && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPersonaDraft("");
+                    setYumnaPersona("");
+                    saveYumnaPersona("");
+                    setPersonaOpen(false);
+                  }}
+                  className="rounded-xl border border-border px-3.5 py-2.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition cursor-pointer"
+                >
+                  Reset
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  const next = personaDraft.trim();
+                  setYumnaPersona(next);
+                  saveYumnaPersona(next);
+                  setPersonaOpen(false);
+                }}
+                className="flex-1 rounded-xl bg-foreground py-2.5 text-xs font-semibold text-background hover:opacity-90 transition cursor-pointer"
+              >
+                Confirm
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
     </div>
   );
 }

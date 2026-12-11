@@ -49,5 +49,10 @@ export function markLoggedOut(): void {
     localStorage.removeItem("examglow.google_picture");
     localStorage.removeItem("examglow.google_sub");
     localStorage.removeItem("examglow.profile");
+    localStorage.removeItem("examglow.subscription");
+    localStorage.removeItem("yumna_chat_sessions_v2");
+    localStorage.removeItem("examglow.yumna_persona");
+    localStorage.removeItem("examglow.syllabus_progress_v1");
+    localStorage.removeItem("examglow.student_notes_v2");
   } catch { /* storage unavailable */ }
 }

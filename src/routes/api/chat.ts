@@ -5,8 +5,13 @@ export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const body = (await request.json()) as { messages?: ChatMessage[]; stream?: boolean };
+        const body = (await request.json()) as {
+          messages?: ChatMessage[];
+          stream?: boolean;
+          customInstruction?: string;
+        };
         const userMessages = Array.isArray(body.messages) ? body.messages.slice(-25) : [];
+        const customInstruction = typeof body.customInstruction === "string" ? body.customInstruction.trim().slice(0, 1000) : "";
 
         if (userMessages.length === 0) {
           return new Response(JSON.stringify({ error: "Messages are required" }), {
@@ -24,7 +29,7 @@ export const Route = createFileRoute("/api/chat")({
           (body.stream === true || request.headers.get("accept")?.includes("text/event-stream"));
         if (wantsStream) {
           try {
-            const stream = await callTogetherAiStream(userMessages, 2048, 0.7);
+            const stream = await callTogetherAiStream(userMessages, 2048, 0.7, customInstruction);
             if (stream) {
               return new Response(stream, {
                 headers: {
@@ -40,7 +45,11 @@ export const Route = createFileRoute("/api/chat")({
         }
 
         try {
-          const result = await routeChat(userMessages, { maxTokens: 2048, temperature: 0.7 });
+          const result = await routeChat(userMessages, {
+            maxTokens: 2048,
+            temperature: 0.7,
+            ...(customInstruction ? { customInstruction } : {}),
+          });
           return new Response(
             JSON.stringify({
               text: result.text,

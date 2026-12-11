@@ -2,7 +2,7 @@ import express from "express";
 import pg from "pg";
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: "2mb" }));
 
 const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
@@ -24,9 +24,11 @@ async function ensureTable() {
       renewal_due BIGINT,
       auto_renew BOOLEAN DEFAULT TRUE,
       order_id TEXT,
+      user_data TEXT,
       updated_at BIGINT NOT NULL
     );
   `);
+  await pool.query(`ALTER TABLE paid_users ADD COLUMN IF NOT EXISTS user_data TEXT;`);
 }
 
 function authMiddleware(req, res, next) {
@@ -35,6 +37,15 @@ function authMiddleware(req, res, next) {
     return res.status(401).json({ error: "Unauthorized" });
   }
   next();
+}
+
+function parseUserData(raw) {
+  if (!raw) return undefined;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return undefined;
+  }
 }
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
@@ -53,6 +64,7 @@ app.get("/accounts", authMiddleware, async (_req, res) => {
       renewalDue: r.renewal_due ? Number(r.renewal_due) : undefined,
       autoRenew: r.auto_renew !== false,
       orderId: r.order_id || undefined,
+      userData: parseUserData(r.user_data),
       updatedAt: Number(r.updated_at) || Date.now(),
     })),
   });
@@ -82,6 +94,7 @@ app.get("/account", authMiddleware, async (req, res) => {
       renewalDue: r.renewal_due ? Number(r.renewal_due) : undefined,
       autoRenew: r.auto_renew !== false,
       orderId: r.order_id || undefined,
+      userData: parseUserData(r.user_data),
       updatedAt: Number(r.updated_at) || Date.now(),
     },
   });
@@ -95,9 +108,11 @@ app.post("/account", authMiddleware, async (req, res) => {
   const accountKey = email || sub;
   if (!accountKey) return res.status(400).json({ error: "email or sub required" });
 
+  const userDataStr = b.userData ? JSON.stringify(b.userData) : null;
+
   await pool.query(
-    `INSERT INTO paid_users (account_key, email, sub, name, picture, auth_method, plan, renewal_due, auto_renew, order_id, updated_at)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+    `INSERT INTO paid_users (account_key, email, sub, name, picture, auth_method, plan, renewal_due, auto_renew, order_id, user_data, updated_at)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
      ON CONFLICT (account_key) DO UPDATE SET
        email = COALESCE(EXCLUDED.email, paid_users.email),
        sub = COALESCE(EXCLUDED.sub, paid_users.sub),
@@ -108,6 +123,7 @@ app.post("/account", authMiddleware, async (req, res) => {
        renewal_due = EXCLUDED.renewal_due,
        auto_renew = EXCLUDED.auto_renew,
        order_id = COALESCE(EXCLUDED.order_id, paid_users.order_id),
+       user_data = COALESCE(EXCLUDED.user_data, paid_users.user_data),
        updated_at = EXCLUDED.updated_at`,
     [
       accountKey,
@@ -120,6 +136,7 @@ app.post("/account", authMiddleware, async (req, res) => {
       b.renewalDue ?? null,
       b.autoRenew !== false,
       b.orderId || null,
+      userDataStr,
       b.updatedAt || Date.now(),
     ]
   );

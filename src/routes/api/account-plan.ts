@@ -13,6 +13,7 @@ interface AccountRecord {
   renewalDue?: number | undefined;
   autoRenew?: boolean | undefined;
   orderId?: string | undefined;
+  userData?: Record<string, unknown> | undefined;
   updatedAt: number;
 }
 
@@ -86,11 +87,12 @@ async function ensureD1Table(db: D1Like) {
         renewal_due INTEGER,
         auto_renew INTEGER DEFAULT 1,
         order_id TEXT,
+        user_data TEXT,
         updated_at INTEGER NOT NULL
       )`
     )
     .run();
-  for (const col of ["name TEXT", "picture TEXT", "auth_method TEXT"]) {
+  for (const col of ["name TEXT", "picture TEXT", "auth_method TEXT", "user_data TEXT"]) {
     try {
       await db.prepare(`ALTER TABLE paid_users ADD COLUMN ${col}`).run();
     } catch {}
@@ -436,9 +438,14 @@ export const Route = createFileRoute("/api/account-plan")({
                 renewal_due?: number;
                 auto_renew?: number;
                 order_id?: string;
+                user_data?: string;
                 updated_at: number;
               }>();
             if (row) {
+              let parsedUd: Record<string, unknown> | undefined;
+              if (row.user_data) {
+                try { parsedUd = JSON.parse(row.user_data) as Record<string, unknown>; } catch {}
+              }
               record = {
                 email: row.email,
                 sub: row.sub,
@@ -446,6 +453,7 @@ export const Route = createFileRoute("/api/account-plan")({
                 renewalDue: row.renewal_due,
                 autoRenew: row.auto_renew !== 0,
                 orderId: row.order_id,
+                userData: parsedUd,
                 updatedAt: row.updated_at,
               };
             }
@@ -489,6 +497,7 @@ export const Route = createFileRoute("/api/account-plan")({
             renewalDue: record.renewalDue,
             autoRenew: record.autoRenew,
             orderId: record.orderId,
+            userData: record.userData,
             isExpired,
           }),
           { headers: { "content-type": "application/json" } }
@@ -497,7 +506,7 @@ export const Route = createFileRoute("/api/account-plan")({
 
       POST: async ({ request }) => {
         let body: {
-          action?: "track_ai" | "track_note" | "register" | "admin_update" | "admin_delete";
+          action?: "track_ai" | "track_note" | "register" | "sync_data" | "admin_update" | "admin_delete";
           adminKey?: string;
           noteKey?: string;
           email?: string;
@@ -509,6 +518,7 @@ export const Route = createFileRoute("/api/account-plan")({
           renewalDue?: number;
           autoRenew?: boolean;
           orderId?: string;
+          userData?: Record<string, unknown>;
         };
 
         try {
@@ -667,6 +677,10 @@ export const Route = createFileRoute("/api/account-plan")({
               .bind(email ?? "", sub ?? "")
               .first<Record<string, unknown>>();
             if (row) {
+              let parsedUd: Record<string, unknown> | undefined;
+              if (row["user_data"]) {
+                try { parsedUd = JSON.parse(row["user_data"] as string) as Record<string, unknown>; } catch {}
+              }
               existing = {
                 email: row["email"] as string | undefined,
                 sub: row["sub"] as string | undefined,
@@ -677,6 +691,7 @@ export const Route = createFileRoute("/api/account-plan")({
                 renewalDue: row["renewal_due"] as number | undefined,
                 autoRenew: row["auto_renew"] !== 0,
                 orderId: row["order_id"] as string | undefined,
+                userData: parsedUd,
                 updatedAt: Number(row["updated_at"]) || Date.now(),
               };
             }
@@ -695,11 +710,19 @@ export const Route = createFileRoute("/api/account-plan")({
           }
         }
 
-        if (body.action === "register" && existing && existing.plan && existing.plan !== "free") {
-          plan = existing.plan;
-          renewalDue = existing.renewalDue;
-          autoRenew = existing.autoRenew ?? true;
-          orderId = existing.orderId;
+        if ((body.action === "register" || body.action === "sync_data") && existing) {
+          if (existing.plan && existing.plan !== "free") {
+            plan = existing.plan;
+            renewalDue = existing.renewalDue;
+            autoRenew = existing.autoRenew ?? true;
+            orderId = existing.orderId;
+          } else if (body.action === "sync_data") {
+            plan = existing.plan ?? "free";
+          }
+        }
+        let userData = existing?.userData;
+        if (body.userData && typeof body.userData === "object") {
+          userData = { ...(existing?.userData ?? {}), ...body.userData };
         }
         if (existing) {
           if (!name) name = existing.name;
@@ -726,6 +749,7 @@ export const Route = createFileRoute("/api/account-plan")({
           renewalDue,
           autoRenew,
           orderId,
+          userData,
           updatedAt: Date.now(),
         };
 
@@ -752,8 +776,8 @@ export const Route = createFileRoute("/api/account-plan")({
             const accountKey = email || sub!;
             await db
               .prepare(
-                `INSERT INTO paid_users (account_key, email, sub, name, picture, auth_method, plan, renewal_due, auto_renew, order_id, updated_at)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                `INSERT INTO paid_users (account_key, email, sub, name, picture, auth_method, plan, renewal_due, auto_renew, order_id, user_data, updated_at)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                  ON CONFLICT(account_key) DO UPDATE SET
                    email = COALESCE(excluded.email, paid_users.email),
                    sub = COALESCE(excluded.sub, paid_users.sub),
@@ -764,6 +788,7 @@ export const Route = createFileRoute("/api/account-plan")({
                    renewal_due = excluded.renewal_due,
                    auto_renew = excluded.auto_renew,
                    order_id = COALESCE(excluded.order_id, paid_users.order_id),
+                   user_data = COALESCE(excluded.user_data, paid_users.user_data),
                    updated_at = excluded.updated_at`
               )
               .bind(
@@ -777,6 +802,7 @@ export const Route = createFileRoute("/api/account-plan")({
                 renewalDue ?? null,
                 autoRenew ? 1 : 0,
                 orderId ?? null,
+                userData ? JSON.stringify(userData) : null,
                 record.updatedAt
               )
               .run();

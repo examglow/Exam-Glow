@@ -63,6 +63,7 @@ import { formatMathAndMarkdown } from "@/lib/render-math";
 import { getChapterDiagramSvg } from "@/lib/diagrams";
 import { STUDY_ARTICLES, type Article } from "@/lib/articles-data";
 import { sound } from "@/components/arcade/sound-fx";
+import { scheduleCloudSync } from "@/lib/account-sync";
 
 // Which subject row is expanded and which chapter is being read live in the URL,
 // so a refresh anywhere lands back on the same screen.
@@ -757,6 +758,13 @@ function ChapterDoc({
           `chapter_mastery_${subjectId}_${chapter.number}`,
           JSON.stringify(next),
         );
+        try {
+          const allRaw = localStorage.getItem("examglow.syllabus_progress_v1");
+          const all = allRaw ? (JSON.parse(allRaw) as Record<string, unknown>) : {};
+          all[`chapter_mastery_${subjectId}_${chapter.number}`] = next;
+          localStorage.setItem("examglow.syllabus_progress_v1", JSON.stringify(all));
+          scheduleCloudSync();
+        } catch {}
       }
       return next;
     });
