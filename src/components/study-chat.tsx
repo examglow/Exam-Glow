@@ -333,15 +333,6 @@ export function StudyChat({
     if (!allowed) return;
 
     let composedContent = trimmed;
-    if (!composedContent && attachment) {
-      composedContent =
-        attachment.type === "image"
-          ? "Please look at this image and help me understand or solve it."
-          : attachment.type === "pdf"
-            ? `Please read and help me with the attached PDF (${attachment.name}).`
-            : `Please read and help me with the attached document (${attachment.name}).`;
-    }
-
     if (attachment?.content) {
       const label = attachment.type === "pdf" ? "Extracted PDF Content" : "Attached Document";
       composedContent = `${composedContent}\n\n[${label} from "${attachment.name}"]:\n${attachment.content}`;
@@ -670,34 +661,28 @@ export function StudyChat({
 
   const renderAttachmentPreview = () =>
     attachment ? (
-      <div className="mb-2.5 flex items-center justify-between gap-3 rounded-2xl border border-border bg-secondary/70 px-3.5 py-2 text-xs text-secondary-foreground">
-        <div className="flex min-w-0 items-center gap-2.5">
-          {attachment.type === "image" && attachment.data && attachment.mimeType ? (
-            <img
-              src={`data:${attachment.mimeType};base64,${attachment.data}`}
-              alt={attachment.name}
-              className="size-10 rounded-lg object-cover border border-border shrink-0"
-            />
-          ) : (
-            <div className="flex size-9 items-center justify-center rounded-lg bg-card border border-border shrink-0">
-              <FileText className="size-4 text-primary" />
-            </div>
-          )}
-          <div className="min-w-0">
-            <p className="truncate font-semibold text-foreground">{attachment.name}</p>
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-              {attachment.type === "pdf"
-                ? attachment.content
-                  ? "PDF · Text & Vision Ready"
-                  : "PDF Ready"
-                : attachment.type}
-            </p>
+      <div className="mb-2 inline-flex items-center gap-2.5 rounded-2xl border border-border bg-card/90 p-2 pr-2.5 text-xs text-foreground shadow-sm max-w-[240px]">
+        {attachment.type === "image" && attachment.data && attachment.mimeType ? (
+          <img
+            src={`data:${attachment.mimeType};base64,${attachment.data}`}
+            alt={attachment.name}
+            className="size-11 rounded-xl object-cover border border-border shrink-0"
+          />
+        ) : (
+          <div className="flex size-10 items-center justify-center rounded-xl bg-secondary border border-border shrink-0">
+            <FileText className="size-4 text-primary" />
           </div>
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-medium text-foreground text-xs">{attachment.name}</p>
+          <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+            {attachment.type}
+          </p>
         </div>
         <button
           type="button"
           onClick={() => setAttachment(null)}
-          className="shrink-0 rounded-full p-1 text-muted-foreground hover:bg-card hover:text-foreground transition cursor-pointer"
+          className="shrink-0 rounded-full p-1 text-muted-foreground hover:bg-secondary hover:text-foreground transition cursor-pointer"
           title="Remove attachment"
         >
           <X className="size-3.5" />
@@ -805,22 +790,6 @@ export function StudyChat({
         />
 
         <div className="mb-0.5 flex items-center gap-1.5 shrink-0">
-          {!centered && !isMini && (
-            <button
-              type="button"
-              onClick={() => setThinkMode((v) => !v)}
-              title={thinkMode ? "Deep thinking enabled" : "Enable deep thinking"}
-              className={`flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
-                thinkMode
-                  ? "bg-[#1d4ed8]/20 text-blue-500 dark:text-blue-400 border border-blue-500/30"
-                  : "text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 hover:text-foreground"
-              }`}
-            >
-              <Brain className="size-3.5" />
-              <span>Think</span>
-            </button>
-          )}
-
           <button
             type="button"
             onClick={toggleDictation}
@@ -1038,7 +1007,7 @@ export function StudyChat({
                             <img
                               src={`data:${m.attachment.mimeType};base64,${m.attachment.data}`}
                               alt="Uploaded attachment"
-                              className="max-h-64 rounded-2xl border border-border object-contain shadow-sm"
+                              className="size-24 rounded-xl border border-border object-cover shadow-sm"
                             />
                           )}
                           {(m.attachment?.mimeType === "application/pdf" || docLabel) && (
