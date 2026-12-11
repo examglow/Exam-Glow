@@ -25,9 +25,9 @@ function ChatPage() {
   return (
     <DashboardLayout
       crumbs={[{ label: "Chat" }]}
-      panelClassName="bg-background dark:bg-black overflow-hidden"
-      topBarClassName="border-b-0 bg-background/80 dark:bg-black/80"
-      contentClassName="h-[calc(100dvh-57px)] w-full p-0"
+      panelClassName="bg-background dark:bg-black overflow-hidden flex flex-col"
+      topBarClassName="border-b-0 bg-background/80 dark:bg-black/80 shrink-0"
+      contentClassName="flex-1 min-h-0 w-full p-0 overflow-hidden"
     >
       <StudyChat className="h-full w-full rounded-none border-0 shadow-none" />
     </DashboardLayout>

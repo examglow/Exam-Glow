@@ -96,7 +96,7 @@ export const TOGETHER_API_KEY =
 export const TOGETHER_MODEL =
   readEnv("TOGETHER_MODEL") || "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast";
 export const TOGETHER_VISION_MODEL =
-  readEnv("TOGETHER_VISION_MODEL") || "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8";
+  readEnv("TOGETHER_VISION_MODEL") || "nvidia/NVIDIA-Nemotron-3.5-Super-VL";
 
 function hasImageAttachment(messages: ChatMessage[]): boolean {
   return messages.some((m) => m.attachment?.mimeType?.startsWith("image/") && Boolean(m.attachment?.data));

@@ -303,17 +303,19 @@ export function StudyChat({
       return;
     }
 
+    const baseInput = input.trim();
     const dictation = new SpeechRecognition();
     dictation.continuous = true;
     dictation.interimResults = true;
     dictation.lang = "en-US";
 
     dictation.onresult = (event: any) => {
-      let text = "";
-      for (let i = event.resultIndex; i < event.results.length; ++i) {
-        text += event.results[i][0].transcript;
+      let transcript = "";
+      for (let i = 0; i < event.results.length; ++i) {
+        transcript += event.results[i][0].transcript;
       }
-      setInput((prev) => (prev ? `${prev} ${text}` : text));
+      const cleaned = transcript.trim();
+      setInput(baseInput ? `${baseInput} ${cleaned}`.trim() : cleaned);
     };
 
     dictation.onerror = () => setIsDictating(false);
