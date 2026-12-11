@@ -28,7 +28,7 @@ import {
   CheckSquare,
 } from "lucide-react";
 import { DashboardLayout } from "@/components/dashboard-page";
-import { scheduleCloudSync } from "@/lib/account-sync";
+import { scheduleCloudSync, scopedKey, NOTES_BASE_KEY } from "@/lib/account-sync";
 
 export const Route = createFileRoute("/notes")({
   head: () => ({
@@ -110,7 +110,7 @@ const STORAGE_KEY = "examglow.student_notes_v2";
 function loadNotes(): NoteItem[] {
   if (typeof window === "undefined") return [DEFAULT_NOTE];
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(scopedKey(NOTES_BASE_KEY));
     if (!raw) return [DEFAULT_NOTE];
     const parsed = JSON.parse(raw) as NoteItem[];
     return parsed.length > 0 ? parsed : [DEFAULT_NOTE];
@@ -122,7 +122,7 @@ function loadNotes(): NoteItem[] {
 function saveNotes(notes: NoteItem[]) {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    window.localStorage.setItem(scopedKey(NOTES_BASE_KEY), JSON.stringify(notes));
     scheduleCloudSync();
   } catch {}
 }

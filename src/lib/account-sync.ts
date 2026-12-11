@@ -8,10 +8,11 @@ export interface SyncedAccountData {
   updatedAt?: number;
 }
 
-const CHAT_KEY = "yumna_chat_sessions_v2";
-const PERSONA_KEY = "examglow.yumna_persona";
-const SYLLABUS_KEY = "examglow.syllabus_progress_v1";
-const NOTES_KEY = "examglow.student_notes_v2";
+export const CHAT_BASE_KEY = "examglow.chat_sessions";
+export const ACTIVE_CHAT_BASE_KEY = "examglow.active_chat_id";
+export const PERSONA_BASE_KEY = "examglow.yumna_persona";
+export const SYLLABUS_BASE_KEY = "examglow.syllabus_progress_v1";
+export const NOTES_BASE_KEY = "examglow.student_notes_v2";
 
 let syncTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -27,10 +28,20 @@ function getIdentity(): { email?: string; sub?: string } {
   }
 }
 
+export function getAccountScope(): string {
+  if (typeof window === "undefined" || !isLoggedIn()) return "guest";
+  const { email, sub } = getIdentity();
+  return email || sub || "guest";
+}
+
+export function scopedKey(baseKey: string): string {
+  return `${baseKey}:${getAccountScope()}`;
+}
+
 export function readYumnaPersona(): string {
   if (typeof window === "undefined") return "";
   try {
-    return localStorage.getItem(PERSONA_KEY) || "";
+    return localStorage.getItem(scopedKey(PERSONA_BASE_KEY)) || "";
   } catch {
     return "";
   }
@@ -39,7 +50,7 @@ export function readYumnaPersona(): string {
 export function saveYumnaPersona(persona: string): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(PERSONA_KEY, persona);
+    localStorage.setItem(scopedKey(PERSONA_BASE_KEY), persona);
   } catch {}
   scheduleCloudSync();
 }
@@ -52,7 +63,7 @@ export function scheduleCloudSync(): void {
   if (syncTimer) clearTimeout(syncTimer);
   syncTimer = setTimeout(() => {
     void pushAccountDataNow();
-  }, 600);
+  }, 500);
 }
 
 export async function pushAccountDataNow(): Promise<void> {
@@ -62,9 +73,8 @@ export async function pushAccountDataNow(): Promise<void> {
 
   const userData: SyncedAccountData = { updatedAt: Date.now() };
   try {
-    const chatRaw = localStorage.getItem(CHAT_KEY);
+    const chatRaw = localStorage.getItem(scopedKey(CHAT_BASE_KEY));
     if (chatRaw) {
-      // Strip heavy base64 image payloads before cloud sync to keep payload lean
       const parsed = JSON.parse(chatRaw) as Array<{
         id: string;
         title: string;
@@ -79,17 +89,17 @@ export async function pushAccountDataNow(): Promise<void> {
   } catch {}
 
   try {
-    const persona = localStorage.getItem(PERSONA_KEY);
+    const persona = localStorage.getItem(scopedKey(PERSONA_BASE_KEY));
     if (persona !== null) userData.yumnaPersona = persona;
   } catch {}
 
   try {
-    const sylRaw = localStorage.getItem(SYLLABUS_KEY);
+    const sylRaw = localStorage.getItem(scopedKey(SYLLABUS_BASE_KEY));
     if (sylRaw) userData.syllabusProgress = JSON.parse(sylRaw) as Record<string, unknown>;
   } catch {}
 
   try {
-    const notesRaw = localStorage.getItem(NOTES_KEY);
+    const notesRaw = localStorage.getItem(scopedKey(NOTES_BASE_KEY));
     if (notesRaw) userData.notes = JSON.parse(notesRaw);
   } catch {}
 
@@ -120,19 +130,27 @@ export async function pullAccountData(email?: string, sub?: string): Promise<voi
     if (!res.ok) return;
     const data = (await res.json()) as { found?: boolean; userData?: SyncedAccountData };
     const ud = data.userData;
-    if (!ud) return;
+    if (!ud) {
+      window.dispatchEvent(new CustomEvent("examglow:account-synced"));
+      return;
+    }
 
     if (Array.isArray(ud.chatSessions)) {
-      localStorage.setItem(CHAT_KEY, JSON.stringify(ud.chatSessions));
+      localStorage.setItem(scopedKey(CHAT_BASE_KEY), JSON.stringify(ud.chatSessions));
     }
     if (typeof ud.yumnaPersona === "string") {
-      localStorage.setItem(PERSONA_KEY, ud.yumnaPersona);
+      localStorage.setItem(scopedKey(PERSONA_BASE_KEY), ud.yumnaPersona);
     }
     if (ud.syllabusProgress && typeof ud.syllabusProgress === "object") {
-      localStorage.setItem(SYLLABUS_KEY, JSON.stringify(ud.syllabusProgress));
+      localStorage.setItem(scopedKey(SYLLABUS_BASE_KEY), JSON.stringify(ud.syllabusProgress));
+      for (const [k, v] of Object.entries(ud.syllabusProgress)) {
+        if (k.startsWith("chapter_mastery_")) {
+          localStorage.setItem(k, JSON.stringify(v));
+        }
+      }
     }
     if (Array.isArray(ud.notes)) {
-      localStorage.setItem(NOTES_KEY, JSON.stringify(ud.notes));
+      localStorage.setItem(scopedKey(NOTES_BASE_KEY), JSON.stringify(ud.notes));
     }
     window.dispatchEvent(new CustomEvent("examglow:account-synced"));
   } catch {}

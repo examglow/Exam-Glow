@@ -59,6 +59,10 @@ export function AuthLayout({
       } catch { /* ignore */ }
 
       markLoggedIn();
+      await Promise.race([
+        syncGoogleAccountPlan(payload.email, payload.sub).catch(() => null),
+        new Promise((resolve) => setTimeout(resolve, 2500)),
+      ]);
       let pendingPlan: string | null = null;
       try {
         window.sessionStorage.setItem("examglow.show_upgrade_on_login", "true");

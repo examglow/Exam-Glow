@@ -50,9 +50,19 @@ export function markLoggedOut(): void {
     localStorage.removeItem("examglow.google_sub");
     localStorage.removeItem("examglow.profile");
     localStorage.removeItem("examglow.subscription");
+    localStorage.removeItem("examglow.chat_sessions");
+    localStorage.removeItem("examglow.active_chat_id");
     localStorage.removeItem("yumna_chat_sessions_v2");
     localStorage.removeItem("examglow.yumna_persona");
     localStorage.removeItem("examglow.syllabus_progress_v1");
     localStorage.removeItem("examglow.student_notes_v2");
+    // Clear per-chapter mastery cache so next logged-in user only sees their own progress
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("chapter_mastery_")) {
+        localStorage.removeItem(k);
+      }
+    }
+    window.dispatchEvent(new CustomEvent("examglow:account-synced"));
   } catch { /* storage unavailable */ }
 }

@@ -44,7 +44,14 @@ import { MessageResponse } from "@/components/ai-elements/message";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { callGemini, cleanUnnecessaryDollars, type ChatMessage } from "@/lib/ai-router";
 import { incrementAiMessageCount } from "@/lib/onboarding";
-import { readYumnaPersona, saveYumnaPersona, scheduleCloudSync } from "@/lib/account-sync";
+import {
+  CHAT_BASE_KEY,
+  ACTIVE_CHAT_BASE_KEY,
+  readYumnaPersona,
+  saveYumnaPersona,
+  scheduleCloudSync,
+  scopedKey,
+} from "@/lib/account-sync";
 import { checkAndTrackAiMessage } from "@/lib/guest-gate";
 import { playRealisticVoice, stopRealisticVoice } from "@/lib/gemini-tts";
 import { extractPdfText } from "@/lib/pdf-extract";
@@ -170,7 +177,7 @@ export function StudyChat({
   const [sessions, setSessions] = useState<ChatSession[]>(() => {
     if (typeof window === "undefined") return [];
     try {
-      const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+      const raw = localStorage.getItem(scopedKey(CHAT_BASE_KEY));
       return raw ? JSON.parse(raw) : [];
     } catch {
       return [];
@@ -179,7 +186,7 @@ export function StudyChat({
 
   const [currentSessionId, setCurrentSessionId] = useState<string>(() => {
     if (typeof window === "undefined") return "initial";
-    return localStorage.getItem(ACTIVE_SESSION_KEY) || `chat-${Date.now()}`;
+    return localStorage.getItem(scopedKey(ACTIVE_CHAT_BASE_KEY)) || `chat-${Date.now()}`;
   });
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -217,9 +224,22 @@ export function StudyChat({
   useEffect(() => {
     const onSynced = () => {
       try {
-        const raw = localStorage.getItem(CHAT_STORAGE_KEY);
-        if (raw) setSessions(JSON.parse(raw));
-      } catch {}
+        const raw = localStorage.getItem(scopedKey(CHAT_BASE_KEY));
+        const loaded = raw ? (JSON.parse(raw) as ChatSession[]) : [];
+        setSessions(loaded);
+        const activeId = localStorage.getItem(scopedKey(ACTIVE_CHAT_BASE_KEY));
+        const matched = loaded.find((s) => s.id === activeId) || loaded[0];
+        if (matched) {
+          setCurrentSessionId(matched.id);
+          setMessages(matched.messages);
+        } else {
+          setCurrentSessionId(`chat-${Date.now()}`);
+          setMessages([]);
+        }
+      } catch {
+        setSessions([]);
+        setMessages([]);
+      }
       setYumnaPersona(readYumnaPersona());
     };
     window.addEventListener("examglow:account-synced", onSynced);
@@ -289,8 +309,8 @@ export function StudyChat({
       }
 
       try {
-        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(next));
-        localStorage.setItem(ACTIVE_SESSION_KEY, currentSessionId);
+        localStorage.setItem(scopedKey(CHAT_BASE_KEY), JSON.stringify(next));
+        localStorage.setItem(scopedKey(ACTIVE_CHAT_BASE_KEY), currentSessionId);
         scheduleCloudSync();
       } catch {}
 
@@ -524,7 +544,7 @@ export function StudyChat({
     setError(null);
     setShowHistory(false);
     if (typeof window !== "undefined") {
-      localStorage.setItem(ACTIVE_SESSION_KEY, newId);
+      localStorage.setItem(scopedKey(ACTIVE_CHAT_BASE_KEY), newId);
     }
   }
 
@@ -534,7 +554,7 @@ export function StudyChat({
     setMessages(s.messages);
     setShowHistory(false);
     if (typeof window !== "undefined") {
-      localStorage.setItem(ACTIVE_SESSION_KEY, s.id);
+      localStorage.setItem(scopedKey(ACTIVE_CHAT_BASE_KEY), s.id);
     }
   }
 
@@ -543,7 +563,8 @@ export function StudyChat({
     const updated = sessions.filter((s) => s.id !== id);
     setSessions(updated);
     try {
-      localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(updated));
+      localStorage.setItem(scopedKey(CHAT_BASE_KEY), JSON.stringify(updated));
+      scheduleCloudSync();
     } catch {}
     if (currentSessionId === id) {
       handleNewChat();

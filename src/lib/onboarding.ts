@@ -142,14 +142,15 @@ export async function syncGoogleAccountPlan(email: string, sub?: string): Promis
     if (data.found) {
       if (data.userData && typeof window !== "undefined") {
         try {
+          const scope = (email || sub || "guest").trim().toLowerCase();
           if (Array.isArray(data.userData.chatSessions)) {
-            window.localStorage.setItem("yumna_chat_sessions_v2", JSON.stringify(data.userData.chatSessions));
+            window.localStorage.setItem(`examglow.chat_sessions:${scope}`, JSON.stringify(data.userData.chatSessions));
           }
           if (typeof data.userData.yumnaPersona === "string") {
-            window.localStorage.setItem("examglow.yumna_persona", data.userData.yumnaPersona);
+            window.localStorage.setItem(`examglow.yumna_persona:${scope}`, data.userData.yumnaPersona);
           }
           if (data.userData.syllabusProgress && typeof data.userData.syllabusProgress === "object") {
-            window.localStorage.setItem("examglow.syllabus_progress_v1", JSON.stringify(data.userData.syllabusProgress));
+            window.localStorage.setItem(`examglow.syllabus_progress_v1:${scope}`, JSON.stringify(data.userData.syllabusProgress));
             for (const [k, v] of Object.entries(data.userData.syllabusProgress)) {
               if (k.startsWith("chapter_mastery_")) {
                 window.localStorage.setItem(k, JSON.stringify(v));
@@ -157,7 +158,7 @@ export async function syncGoogleAccountPlan(email: string, sub?: string): Promis
             }
           }
           if (Array.isArray(data.userData.notes)) {
-            window.localStorage.setItem("examglow.student_notes_v2", JSON.stringify(data.userData.notes));
+            window.localStorage.setItem(`examglow.student_notes_v2:${scope}`, JSON.stringify(data.userData.notes));
           }
           window.dispatchEvent(new CustomEvent("examglow:account-synced"));
         } catch {}
