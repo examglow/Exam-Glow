@@ -661,33 +661,43 @@ export function StudyChat({
 
   const renderAttachmentPreview = () =>
     attachment ? (
-      <div className="mb-2 inline-flex items-center gap-2.5 rounded-2xl border border-border bg-card/90 p-2 pr-2.5 text-xs text-foreground shadow-sm max-w-[240px]">
-        {attachment.type === "image" && attachment.data && attachment.mimeType ? (
+      attachment.type === "image" && attachment.data && attachment.mimeType ? (
+        <div className="mb-2 relative inline-block">
           <img
             src={`data:${attachment.mimeType};base64,${attachment.data}`}
             alt={attachment.name}
-            className="size-11 rounded-xl object-cover border border-border shrink-0"
+            className="size-16 rounded-2xl object-cover border border-border shadow-sm"
           />
-        ) : (
+          <button
+            type="button"
+            onClick={() => setAttachment(null)}
+            className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm hover:bg-secondary transition cursor-pointer"
+            title="Remove attachment"
+          >
+            <X className="size-3" />
+          </button>
+        </div>
+      ) : (
+        <div className="mb-2 inline-flex items-center gap-2.5 rounded-2xl border border-border bg-card/90 p-2 pr-2.5 text-xs text-foreground shadow-sm max-w-[240px]">
           <div className="flex size-10 items-center justify-center rounded-xl bg-secondary border border-border shrink-0">
             <FileText className="size-4 text-primary" />
           </div>
-        )}
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-medium text-foreground text-xs">{attachment.name}</p>
-          <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-            {attachment.type}
-          </p>
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-medium text-foreground text-xs">{attachment.name}</p>
+            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+              {attachment.type}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setAttachment(null)}
+            className="shrink-0 rounded-full p-1 text-muted-foreground hover:bg-secondary hover:text-foreground transition cursor-pointer"
+            title="Remove attachment"
+          >
+            <X className="size-3.5" />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setAttachment(null)}
-          className="shrink-0 rounded-full p-1 text-muted-foreground hover:bg-secondary hover:text-foreground transition cursor-pointer"
-          title="Remove attachment"
-        >
-          <X className="size-3.5" />
-        </button>
-      </div>
+      )
     ) : null;
 
   const renderUploadPopover = () =>
