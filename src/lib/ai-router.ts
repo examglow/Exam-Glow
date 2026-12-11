@@ -158,7 +158,11 @@ export function cleanUnnecessaryDollars(text: string): string {
 function buildSystemPrompt(customInstruction?: string): string {
   const custom = customInstruction?.trim();
   if (!custom) return YUMNA_SYSTEM_PROMPT;
-  return `${YUMNA_SYSTEM_PROMPT}\n\n[USER PERSONALIZATION & TONE INSTRUCTION — FOLLOW STRICTLY]:\n${custom}`;
+  // Remove default vibe/emoji instructions so user's custom tone takes 100% precedence
+  const stripped = YUMNA_SYSTEM_PROMPT
+    .replace(/^\s*- Vibe & Tone:.*$/m, "")
+    .replace(/^\s*- Emojis:.*$/m, "");
+  return `[USER CUSTOMIZATION & TONE — HIGHEST PRIORITY, FOLLOW STRICTLY IN EVERY WORD]:\n${custom}\n\n${stripped}\n\n[REMINDER — ALWAYS OBEY USER CUSTOMIZATION ABOVE]:\n${custom}`;
 }
 
 export async function callTogetherAiStream(
@@ -748,6 +752,7 @@ export async function callWorkersAi(
   messages: ChatMessage[],
   maxTokens = 1024,
   temperature = 0.7,
+  customInstruction?: string,
 ): Promise<{ text: string; model: string } | null> {
   const chatMessages = messages
     .filter((m) => (m.role === "user" || m.role === "assistant") && m.content.trim().length > 0)
@@ -759,9 +764,10 @@ export async function callWorkersAi(
   const run = binding ? await runViaBinding(binding) : await runViaRest();
   if (!run) return null;
 
+  const sysPrompt = buildSystemPrompt(customInstruction);
   for (const { id, name } of WORKERS_AI_MODELS) {
     const reply = await run(id, {
-      messages: [{ role: "system", content: YUMNA_SYSTEM_PROMPT }, ...chatMessages],
+      messages: [{ role: "system", content: sysPrompt }, ...chatMessages],
       max_tokens: maxTokens,
       temperature,
     });
@@ -805,7 +811,7 @@ export async function routeChat(
   }
 
   // 2. Secondary Live Model: Cloudflare Workers AI (free tier, bound in the worker / REST in dev)
-  const workersAiReply = await callWorkersAi(messages, maxTokens, temperature);
+  const workersAiReply = await callWorkersAi(messages, maxTokens, temperature, customInstruction);
   if (workersAiReply) {
     return { text: workersAiReply.text, provider: "Yumna-AI", model: workersAiReply.model };
   }
