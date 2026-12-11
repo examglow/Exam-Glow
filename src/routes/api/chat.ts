@@ -15,10 +15,12 @@ export const Route = createFileRoute("/api/chat")({
           });
         }
 
-        // Check if client requested streaming (skip Together stream if raw PDF needs Gemini multimodal)
+        // Check if client requested streaming (skip Together stream if PDF/image needs multimodal fallback)
         const hasPdf = userMessages.some((m) => m.attachment?.mimeType === "application/pdf");
+        const hasImage = userMessages.some((m) => Boolean(m.attachment?.mimeType?.startsWith("image/")));
         const wantsStream =
           !hasPdf &&
+          !hasImage &&
           (body.stream === true || request.headers.get("accept")?.includes("text/event-stream"));
         if (wantsStream) {
           try {

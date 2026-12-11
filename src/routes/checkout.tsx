@@ -18,6 +18,7 @@ import {
   readProfile,
   getActiveSubscription,
 } from "@/lib/onboarding";
+import { isLoggedIn } from "@/lib/auth";
 import {
   CURRENCIES,
   detectCurrency,
@@ -118,10 +119,17 @@ function CheckoutPage() {
   const paypalContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    if (!isLoggedIn()) {
+      try {
+        window.sessionStorage.setItem("examglow.pending_checkout_plan", planKey);
+      } catch {}
+      void navigate({ to: "/signup", replace: true });
+      return;
+    }
     detectCurrency().then((detected) => {
       if (detected.code !== "USD") setCurrency(detected);
     });
-  }, []);
+  }, [navigate, planKey]);
 
   const paypalCurrency = PAYPAL_SUPPORTED_CURRENCIES.has(currency.code) ? currency.code : "USD";
   const paypalAmount = PAYPAL_SUPPORTED_CURRENCIES.has(currency.code)

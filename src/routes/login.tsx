@@ -54,7 +54,18 @@ function LoginPage() {
       }
     } catch { /* ignore */ }
     markLoggedIn();
-    navigate({ to: "/home", replace: true });
+    let pendingPlan: string | null = null;
+    try {
+      pendingPlan = window.sessionStorage.getItem("examglow.pending_checkout_plan");
+      if (pendingPlan) {
+        window.sessionStorage.removeItem("examglow.pending_checkout_plan");
+      }
+    } catch {}
+    if (pendingPlan) {
+      navigate({ to: "/checkout", search: { plan: pendingPlan }, replace: true });
+    } else {
+      navigate({ to: "/home", replace: true });
+    }
   }
 
   return (

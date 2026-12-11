@@ -59,10 +59,19 @@ export function AuthLayout({
       } catch { /* ignore */ }
 
       markLoggedIn();
+      let pendingPlan: string | null = null;
       try {
         window.sessionStorage.setItem("examglow.show_upgrade_on_login", "true");
+        pendingPlan = window.sessionStorage.getItem("examglow.pending_checkout_plan");
+        if (pendingPlan) {
+          window.sessionStorage.removeItem("examglow.pending_checkout_plan");
+        }
       } catch {}
-      navigate({ to: redirectTo, replace: true });
+      if (pendingPlan) {
+        navigate({ to: "/checkout", search: { plan: pendingPlan }, replace: true });
+      } else {
+        navigate({ to: redirectTo, replace: true });
+      }
     } catch (err) {
       const message = err instanceof Error ? err.message : "Google sign-in failed.";
       if (!message.toLowerCase().includes("cancel")) {

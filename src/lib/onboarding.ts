@@ -69,8 +69,8 @@ export function saveProfile(patch: OnboardingProfile) {
   }
 }
 
-export function isPaidUser(_profile?: OnboardingProfile): boolean {
-  return true;
+export function isPaidUser(profile?: OnboardingProfile): boolean {
+  return getActiveSubscription(profile) !== null;
 }
 
 export type ActiveSubscriptionInfo = {

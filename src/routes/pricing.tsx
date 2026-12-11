@@ -7,6 +7,7 @@ import {
   getActiveSubscription,
   syncGoogleAccountPlan,
 } from "@/lib/onboarding";
+import { isLoggedIn } from "@/lib/auth";
 import { CURRENCIES, detectCurrency, formatPrice, type CurrencyInfo } from "@/lib/paypal";
 
 export const Route = createFileRoute("/pricing")({
@@ -203,6 +204,13 @@ function PricingPage() {
   }, []);
 
   const goCheckout = (planId: PlanId) => {
+    if (!isLoggedIn()) {
+      try {
+        window.sessionStorage.setItem("examglow.pending_checkout_plan", planId);
+      } catch {}
+      void navigate({ to: "/signup" });
+      return;
+    }
     void navigate({ to: "/checkout", search: { plan: planId } });
   };
 

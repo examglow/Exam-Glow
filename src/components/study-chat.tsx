@@ -443,9 +443,22 @@ export function StudyChat({
         }
 
         if (!accumulatedText) {
-          const clientRes = await callGemini(fullMessages);
-          if (clientRes?.text) {
-            setMessages([...next, { role: "assistant", content: clientRes.text }]);
+          const fallbackRes = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ messages: fullMessages, stream: false }),
+          });
+          let fallbackText: string | undefined;
+          if (fallbackRes.ok) {
+            const fallbackData = (await fallbackRes.json()) as { text?: string };
+            fallbackText = fallbackData.text;
+          }
+          if (!fallbackText) {
+            const clientRes = await callGemini(fullMessages);
+            fallbackText = clientRes?.text;
+          }
+          if (fallbackText) {
+            setMessages([...next, { role: "assistant", content: fallbackText }]);
           } else {
             setError("Yumna is taking a moment to reply. Please try again.");
           }
@@ -531,8 +544,70 @@ export function StudyChat({
       return;
     }
 
-    if (type === "image" || type === "pdf") {
-      const extractedText = type === "pdf" ? await extractPdfText(file) : undefined;
+    if (type === "image") {
+      try {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result as string);
+          reader.onerror = () => reject(new Error("Failed to read image"));
+          reader.readAsDataURL(file);
+        });
+
+        const compressed = await new Promise<{ mimeType: string; data: string }>((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1280;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const scale = maxDim / Math.max(width, height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            if (ctx) {
+              ctx.drawImage(img, 0, 0, width, height);
+              const jpegUrl = canvas.toDataURL("image/jpeg", 0.85);
+              const match = jpegUrl.match(/^data:(.*?);base64,(.*)$/);
+              if (match && match[2]) {
+                resolve({ mimeType: "image/jpeg", data: match[2] });
+                return;
+              }
+            }
+            const fallbackMatch = dataUrl.match(/^data:(.*?);base64,(.*)$/);
+            resolve({
+              mimeType: fallbackMatch?.[1] || file.type || "image/jpeg",
+              data: fallbackMatch?.[2] || "",
+            });
+          };
+          img.onerror = () => {
+            const fallbackMatch = dataUrl.match(/^data:(.*?);base64,(.*)$/);
+            resolve({
+              mimeType: fallbackMatch?.[1] || file.type || "image/jpeg",
+              data: fallbackMatch?.[2] || "",
+            });
+          };
+          img.src = dataUrl;
+        });
+
+        if (compressed.data) {
+          setAttachment({
+            name: file.name,
+            type,
+            mimeType: compressed.mimeType,
+            data: compressed.data,
+          });
+        }
+      } catch {
+        setError("Could not process image. Please try another image.");
+      }
+      return;
+    }
+
+    if (type === "pdf") {
+      const extractedText = await extractPdfText(file);
       const reader = new FileReader();
       reader.onload = () => {
         const result = reader.result as string;
@@ -541,7 +616,7 @@ export function StudyChat({
           setAttachment({
             name: file.name,
             type,
-            mimeType: match[1] || (type === "pdf" ? "application/pdf" : file.type || "image/jpeg"),
+            mimeType: match[1] || "application/pdf",
             data: match[2],
             ...(extractedText ? { content: extractedText } : {}),
           });
@@ -1098,9 +1173,6 @@ export function StudyChat({
               style={viewportBottomOffset > 0 ? { transform: `translateY(-${viewportBottomOffset}px)` } : undefined}
               className="z-30 shrink-0 px-4 pb-4 pt-1 transition-all duration-200"
             >
-              <p className="mb-2 text-center text-[11px] text-muted-foreground/75">
-                Yumna can make mistakes. Check important info.
-              </p>
               {renderPillComposer(false)}
             </div>
           </div>
