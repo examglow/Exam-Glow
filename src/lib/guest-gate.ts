@@ -1,9 +1,9 @@
 import { isLoggedIn } from "@/lib/auth";
-import { isPaidUser } from "@/lib/onboarding";
+import { isPaidUser, readProfile } from "@/lib/onboarding";
 
 const LOCAL_KEY = "examglow.guest_usage_v1";
 const AI_LIMIT = 3;
-const NOTES_LIMIT = 2;
+const NOTES_LIMIT = 5;
 
 export type TrialGateReason = "ai_limit" | "notes_limit";
 
@@ -29,6 +29,17 @@ function writeLocalUsage(data: { aiMessages: number; notesViewed: string[] }) {
   } catch {}
 }
 
+// Identity for account-scoped track actions, following lockGoogleAccountPlan in onboarding.ts
+function readAccountIdentity(): { email?: string | undefined; sub?: string | undefined } {
+  if (typeof window === "undefined") return {};
+  try {
+    const email = readProfile().email?.trim().toLowerCase() || undefined;
+    const sub = window.localStorage.getItem("examglow.google_sub")?.trim() || undefined;
+    return { email, sub };
+  } catch {}
+  return {};
+}
+
 export function triggerTrialGate(reason: TrialGateReason) {
   if (typeof window === "undefined") return;
   window.dispatchEvent(new CustomEvent("examglow:trial-gate", { detail: { reason } }));
@@ -39,15 +50,18 @@ export async function checkAndTrackAiMessage(): Promise<boolean> {
 
   // Enforce by IP on server so incognito / cleared storage cannot bypass
   try {
+    const identity = readAccountIdentity();
     const res = await fetch("/api/account-plan", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "track_ai" }),
+      body: JSON.stringify({ action: "track_ai", ...identity }),
     });
     const data = (await res.json().catch(() => ({}))) as {
       allowed?: boolean;
       aiMessages?: number;
+      plan?: string;
     };
+    if (data.plan && data.plan !== "free") return true;
     if (typeof data.aiMessages === "number") {
       const local = readLocalUsage();
       writeLocalUsage({ ...local, aiMessages: data.aiMessages });
@@ -73,15 +87,18 @@ export async function checkAndTrackNoteView(noteKey: string): Promise<boolean> {
   if (isPaidUser()) return true;
 
   try {
+    const identity = readAccountIdentity();
     const res = await fetch("/api/account-plan", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "track_note", noteKey }),
+      body: JSON.stringify({ action: "track_note", noteKey, ...identity }),
     });
     const data = (await res.json().catch(() => ({}))) as {
       allowed?: boolean;
       notesCount?: number;
+      plan?: string;
     };
+    if (data.plan && data.plan !== "free") return true;
     if (res.status === 402 || data.allowed === false) {
       triggerTrialGate("notes_limit");
       return false;

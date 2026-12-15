@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BookOpen, FileText, Loader2, Mic, Save, Square, Trash2, Volume2, VolumeX } from "lucide-react";
 import { playRealisticVoice, stopRealisticVoice } from "@/lib/gemini-tts";
+import { checkAndTrackAiMessage } from "@/lib/guest-gate";
 
 import { DashboardLayout, EmptyState, PageHeading, PrimaryButton } from "@/components/dashboard-page";
 import {
@@ -205,6 +206,8 @@ function RecordLecturePage() {
   }
 
   async function askYumna(item: Recording, kind: "summary" | "explain" | "quiz") {
+    const allowed = await checkAndTrackAiMessage();
+    if (!allowed) return;
     if (!item.transcript) {
       setAnswers((prev) => ({
         ...prev,

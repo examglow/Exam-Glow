@@ -39,7 +39,7 @@ import {
 } from "lucide-react";
 import { DashboardLayout } from "@/components/dashboard-page";
 import { TrialGateModal } from "@/components/trial-gate-modal";
-import { checkAndTrackNoteView } from "@/lib/guest-gate";
+import { checkAndTrackAiMessage, checkAndTrackNoteView } from "@/lib/guest-gate";
 import { useAppLayout } from "@/lib/app-layout-context";
 import { ThemeColorChooser } from "@/components/theme-color-chooser";
 import { MessageResponse } from "@/components/ai-elements/message";
@@ -805,6 +805,8 @@ function ChapterDoc({
   const [isAiLoading, setIsAiLoading] = useState(false);
 
   const handleSendChat = async () => {
+    const allowed = await checkAndTrackAiMessage();
+    if (!allowed) return;
     if (!chatInput.trim() || isAiLoading) return;
     const userText = chatInput.trim();
     const userMsg = { id: Date.now().toString(), role: "user" as const, text: userText };
@@ -1601,7 +1603,7 @@ export function SyllabusNotesPage() {
 
   const view = rawView || (activeChapter ? "reader" : activeArticle ? "article" : subjectId ? "hub" : "directory");
 
-  // Enforce 2-note guest trial limit (tracked by IP)
+  // Enforce 5-chapter free/guest limit (tracked by IP or account)
   useEffect(() => {
     if (!activeChapter || !selectedSubject) return;
     const noteKey = `${selectedSubject.id}:${activeChapter.number}`;
@@ -1612,6 +1614,7 @@ export function SyllabusNotesPage() {
         window.dispatchEvent(
           new CustomEvent("examglow:trial-gate", { detail: { reason: "notes_limit" } })
         );
+        void navigate({ to: "/pricing" });
       }
     });
     return () => {

@@ -39,7 +39,7 @@ export function TrialGateModal() {
               ? "Upgrade to continue studying"
               : reason === "ai_limit"
                 ? "You've reached 3 free messages"
-                : "You've viewed 2 free notes"}
+                : "You've reached 5 free chapters"}
           </h2>
 
           <p className="text-[13px] leading-relaxed text-muted-foreground">
@@ -76,11 +76,11 @@ export function TrialGateModal() {
                 type="button"
                 onClick={() => {
                   setOpen(false);
-                  void navigate({ to: "/signup" });
+                  void navigate({ to: "/pricing" });
                 }}
                 className="w-full rounded-xl bg-foreground py-2.5 text-sm font-medium text-background hover:opacity-90 transition cursor-pointer"
               >
-                Sign Up
+                View Plans
               </button>
 
               <button
