@@ -70,6 +70,7 @@ function RecordLecturePage() {
   const startedAtRef = useRef(0);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const transcriptRef = useRef("");
+  const urlsRef = useRef<Record<string, string>>({});
 
   const refresh = useCallback(async () => {
     const items = await listRecordings();
@@ -77,7 +78,9 @@ function RecordLecturePage() {
     setUrls((prev) => {
       const next = { ...prev };
       for (const item of items) {
-        if (!next[item.id]) next[item.id] = URL.createObjectURL(item.blob);
+        if (!next[item.id]) {
+          next[item.id] = URL.createObjectURL(new Blob([item.blob], { type: item.mimeType || "audio/webm" }));
+        }
       }
       return next;
     });
@@ -86,6 +89,16 @@ function RecordLecturePage() {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  useEffect(() => {
+    urlsRef.current = urls;
+  }, [urls]);
+
+  useEffect(() => {
+    return () => {
+      for (const url of Object.values(urlsRef.current)) URL.revokeObjectURL(url);
+    };
+  }, []);
 
   useEffect(() => {
     if (!recording) return;
@@ -130,15 +143,21 @@ function RecordLecturePage() {
       };
       recorder.onstop = async () => {
         stream.getTracks().forEach((track) => track.stop());
-        const mime = recorder.mimeType || "audio/webm";
+        const mime = (recorder.mimeType || "audio/webm").split(";")[0] || "audio/webm";
         const blob = new Blob(chunksRef.current, { type: mime });
+        if (blob.size === 0) {
+          setError("No audio was captured — check your microphone and try again.");
+          setTitle("");
+          setElapsed(0);
+          return;
+        }
         const durationMs = Date.now() - startedAtRef.current;
         const item: Recording = {
           id: crypto.randomUUID(),
           title: title.trim() || `Lecture ${new Date().toLocaleString()}`,
           createdAt: Date.now(),
           durationMs,
-          mimeType: blob.type,
+          mimeType: mime,
           transcript: transcriptRef.current.trim(),
           blob,
         };
@@ -231,6 +250,14 @@ function RecordLecturePage() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ messages: [{ role: "user", content: prompt }] }),
       });
+      if (!res.ok) {
+        console.warn("Record lecture AI failed", res.status);
+        setAnswers((prev) => ({
+          ...prev,
+          [item.id]: `Yumna couldn't answer (${res.status}). Please try again.`,
+        }));
+        return;
+      }
       const data = (await res.json()) as { text?: string; error?: string };
       setAnswers((prev) => ({
         ...prev,
@@ -321,7 +348,21 @@ function RecordLecturePage() {
                 </button>
               </div>
 
-              {urls[item.id] && <audio controls src={urls[item.id]} className="mt-4 w-full" />}
+              {urls[item.id] && (
+                <audio
+                  key={item.id}
+                  controls
+                  preload="metadata"
+                  src={urls[item.id]}
+                  onError={() =>
+                    setAnswers((prev) => ({
+                      ...prev,
+                      [item.id]: "Playback failed for this recording — try re-recording it.",
+                    }))
+                  }
+                  className="mt-4 w-full"
+                />
+              )}
 
               <div className="mt-4 flex flex-wrap gap-2">
                 <button

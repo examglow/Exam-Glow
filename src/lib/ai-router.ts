@@ -94,9 +94,9 @@ const readEnv = (name: string): string | undefined => {
 export const TOGETHER_API_KEY =
   readEnv("TOGETHER_API_KEY") || "tgp_v1_1aQf9DSPUrcmb2D9uMjOEeSbu7LTBpV0luQWfs-Gi40";
 export const TOGETHER_MODEL =
-  readEnv("TOGETHER_MODEL") || "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast";
+  readEnv("TOGETHER_MODEL") || "meta-llama/Llama-3.3-70B-Instruct-Turbo";
 export const TOGETHER_VISION_MODEL =
-  readEnv("TOGETHER_VISION_MODEL") || "nvidia/NVIDIA-Nemotron-3.5-Super-VL";
+  readEnv("TOGETHER_VISION_MODEL") || "meta-llama/Llama-3.2-11B-Vision-Instruct-Turbo";
 
 function hasImageAttachment(messages: ChatMessage[]): boolean {
   return messages.some((m) => m.attachment?.mimeType?.startsWith("image/") && Boolean(m.attachment?.data));
@@ -805,7 +805,7 @@ export async function routeChat(
     return {
       text: togetherReply.text,
       reasoning: togetherReply.reasoning,
-      provider: "Together AI (Bonsai-27B)",
+      provider: "Together AI",
       model: togetherReply.model,
     };
   }
