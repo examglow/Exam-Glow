@@ -45,7 +45,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
 
-const ADMIN_PASSWORD = "examglow-admin-2026";
+const ADMIN_PASSWORD = "Yumna";
 const ADMIN_AUTH_KEY = "examglow.admin_authed";
 const PLANS = Object.keys(PLAN_LABELS) as PlanLabel[];
 

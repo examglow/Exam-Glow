@@ -293,7 +293,7 @@ export const Route = createFileRoute("/api/account-plan")({
         if (url.searchParams.get("list") === "all") {
           const adminKey =
             url.searchParams.get("adminKey") ?? request.headers.get("x-admin-key") ?? "";
-          if (adminKey !== "examglow-admin-2026") {
+          if (adminKey !== "Yumna") {
             return new Response(JSON.stringify({ error: "Unauthorized" }), {
               status: 401,
               headers: { "content-type": "application/json" },
@@ -601,7 +601,7 @@ export const Route = createFileRoute("/api/account-plan")({
         const sub = body.sub?.trim();
 
         if (body.action === "admin_delete") {
-          if (body.adminKey !== "examglow-admin-2026") {
+          if (body.adminKey !== "Yumna") {
             return new Response(JSON.stringify({ error: "Unauthorized" }), {
               status: 401,
               headers: { "content-type": "application/json" },
@@ -643,7 +643,7 @@ export const Route = createFileRoute("/api/account-plan")({
           });
         }
 
-        if (body.action === "admin_update" && body.adminKey !== "examglow-admin-2026") {
+        if (body.action === "admin_update" && body.adminKey !== "Yumna") {
           return new Response(JSON.stringify({ error: "Unauthorized" }), {
             status: 401,
             headers: { "content-type": "application/json" },

@@ -21,7 +21,7 @@ export type AdminAccount = {
   } | undefined;
 };
 
-const ADMIN_KEY = "examglow-admin-2026";
+const ADMIN_KEY = "Yumna";
 const LOCAL_KEY = "examglow.accounts";
 
 function localRead(): AdminAccount[] {
