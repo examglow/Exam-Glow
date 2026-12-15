@@ -38,6 +38,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { DashboardLayout } from "@/components/dashboard-page";
+import { TrialGateModal } from "@/components/trial-gate-modal";
 import { checkAndTrackNoteView } from "@/lib/guest-gate";
 import { useAppLayout } from "@/lib/app-layout-context";
 import { ThemeColorChooser } from "@/components/theme-color-chooser";
@@ -1607,7 +1608,10 @@ export function SyllabusNotesPage() {
     let cancelled = false;
     checkAndTrackNoteView(noteKey).then((allowed) => {
       if (!cancelled && !allowed) {
-        goTo(selectedSubject.id, undefined, "topics", board, undefined, biologyLevel);
+        // Show the paywall modal instead of silently redirecting
+        window.dispatchEvent(
+          new CustomEvent("examglow:trial-gate", { detail: { reason: "notes_limit" } })
+        );
       }
     });
     return () => {
@@ -2412,6 +2416,7 @@ export function SyllabusNotesPage() {
           </ul>
         )}
       </div>
+      <TrialGateModal />
     </DashboardLayout>
   );
 }
