@@ -156,10 +156,9 @@ app.delete("/account", authMiddleware, async (req, res) => {
   res.json({ success: true });
 });
 
-app.post("/send-digest", authMiddleware, async (_req, res) => {
-  // To automate, set up a Render Cron Job that POSTs to /send-digest with the x-api-key header
-  // every 24 hours. The endpoint itself gates sends to once per 4 days per user.
-
+// Runs automatically every 24 hours on server start. No cron job needed.
+// Gates sends to once per 4 days per user based on last_emailed_at.
+async function runDigest() {
   await ensureTable();
 
   const { rows } = await pool.query(
@@ -173,8 +172,8 @@ app.post("/send-digest", authMiddleware, async (_req, res) => {
   );
 
   if (!process.env.RESEND_API_KEY) {
-    console.warn("[send-digest] RESEND_API_KEY is not set — skipping all sends.");
-    return res.json({ sent: 0, skipped: rows.length, warning: "RESEND_API_KEY not configured" });
+    console.warn("[digest] RESEND_API_KEY is not set — skipping all sends.");
+    return;
   }
 
   const studyTips = [
@@ -302,7 +301,7 @@ app.post("/send-digest", authMiddleware, async (_req, res) => {
       });
       if (!response.ok) {
         const errText = await response.text();
-        console.error(`[send-digest] Failed to send to ${user.email}: ${response.status} ${errText}`);
+        console.error(`[digest] Failed to send to ${user.email}: ${response.status} ${errText}`);
         skipped++;
         continue;
       }
@@ -312,13 +311,20 @@ app.post("/send-digest", authMiddleware, async (_req, res) => {
       );
       sent++;
     } catch (err) {
-      console.error(`[send-digest] Error sending to ${user.email}:`, err);
+      console.error(`[digest] Error sending to ${user.email}:`, err);
       skipped++;
     }
   }
 
-  res.json({ sent, skipped });
-});
+  console.log(`[digest] Done — sent: ${sent}, skipped: ${skipped}`);
+}
 
 const port = process.env.PORT || 3001;
-app.listen(port, () => console.log(`ExamGlow Render accounts API running on :${port}`));
+app.listen(port, () => {
+  console.log(`ExamGlow Render accounts API running on :${port}`);
+  // Run once on startup, then every 24 hours
+  runDigest().catch((err) => console.error("[digest] Error on startup run:", err));
+  setInterval(() => {
+    runDigest().catch((err) => console.error("[digest] Error on interval run:", err));
+  }, 24 * 60 * 60 * 1000);
+});
