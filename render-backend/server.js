@@ -14,85 +14,109 @@ const API_KEY = process.env.RENDER_API_KEY || "examglow-render-2026";
 async function sendWelcomeEmail(email, name) {
   if (!process.env.RESEND_API_KEY) return;
   const firstName = name ? String(name).trim().split(" ")[0] : null;
+  const LOGO_URL = "https://examglow.com/logo-mark.png";
   const htmlBody = `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Welcome to ExamGlow</title>
 </head>
-<body style="margin:0;padding:0;background:#0f0f0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+<body style="margin:0;padding:0;background:#1c1c1e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#1c1c1e;padding:48px 20px;">
     <tr><td align="center">
-      <table width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;">
+      <table width="540" cellpadding="0" cellspacing="0" style="max-width:540px;width:100%;">
 
-        <!-- Logo -->
-        <tr><td align="center" style="padding-bottom:36px;">
-          <span style="font-size:20px;font-weight:700;letter-spacing:-0.5px;color:#ffffff;">Exam<span style="color:#a78bfa;">Glow</span></span>
+        <!-- Logo header -->
+        <tr><td align="center" style="padding-bottom:28px;">
+          <table cellpadding="0" cellspacing="0"><tr>
+            <td style="vertical-align:middle;padding-right:10px;">
+              <img src="${LOGO_URL}" alt="ExamGlow" width="32" height="32" style="display:block;border-radius:8px;" />
+            </td>
+            <td style="vertical-align:middle;">
+              <span style="font-size:17px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;">Exam<span style="color:#60a5fa;">Glow</span></span>
+            </td>
+          </tr></table>
         </td></tr>
 
         <!-- Card -->
         <tr><td style="background:#2c2c2e;border-radius:14px;overflow:hidden;">
 
-          <!-- Headline -->
-          <p style="margin:0 0 8px 0;font-size:28px;font-weight:700;color:#ffffff;line-height:1.2;">
-            ${firstName ? `Welcome, ${firstName} 👋` : "Welcome aboard 👋"}
-          </p>
-          <p style="margin:0 0 28px 0;font-size:15px;color:#aeaeb2;line-height:1.5;">
-            Your account is ready. Let's get you studying.
-          </p>
+          <!-- Blue accent bar -->
+          <table width="100%" cellpadding="0" cellspacing="0"><tr>
+            <td style="height:3px;background:#3b82f6;font-size:0;line-height:0;">&nbsp;</td>
+          </tr></table>
 
-          <!-- Divider -->
-          <div style="border-top:1px solid #3a3a3c;margin-bottom:28px;"></div>
+          <!-- Card content -->
+          <table width="100%" cellpadding="0" cellspacing="0"><tr>
+            <td style="padding:36px 40px 40px 40px;">
 
-          <!-- Body -->
-          <p style="margin:0 0 20px 0;font-size:15px;color:#d1d1d6;line-height:1.75;">
-            ExamGlow turns your notes and syllabus into a personalised study plan — quizzes, flashcards, and an AI tutor that knows your subject.
-          </p>
+              <!-- Tag + Headline -->
+              <p style="margin:0 0 16px 0;font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:#60a5fa;">Welcome to ExamGlow</p>
+              <p style="margin:0 0 24px 0;font-size:24px;font-weight:700;color:#f5f5f7;line-height:1.3;">
+                ${firstName ? `Good to have you, ${firstName}.` : "Good to have you."}
+              </p>
 
-          <!-- Steps -->
-          <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:32px;">
-            <tr>
-              <td style="padding:10px 0;border-bottom:1px solid #3a3a3c;">
-                <span style="font-size:13px;color:#60a5fa;font-weight:700;">01</span>
-                <span style="font-size:14px;color:#d1d1d6;margin-left:12px;">Upload your syllabus or notes</span>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:10px 0;border-bottom:1px solid #3a3a3c;">
-                <span style="font-size:13px;color:#60a5fa;font-weight:700;">02</span>
-                <span style="font-size:14px;color:#d1d1d6;margin-left:12px;">Get your personalised study plan</span>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:10px 0;border-bottom:1px solid #3a3a3c;">
-                <span style="font-size:13px;color:#60a5fa;font-weight:700;">03</span>
-                <span style="font-size:14px;color:#d1d1d6;margin-left:12px;">Practice with quizzes and flashcards</span>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:10px 0;">
-                <span style="font-size:13px;color:#60a5fa;font-weight:700;">04</span>
-                <span style="font-size:14px;color:#d1d1d6;margin-left:12px;">Ask your AI tutor anything</span>
-              </td>
-            </tr>
-          </table>
+              <!-- Divider -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+                <tr><td style="border-top:1px solid #3a3a3c;font-size:0;line-height:0;">&nbsp;</td></tr>
+              </table>
 
-          <!-- CTA -->
-          <table cellpadding="0" cellspacing="0" width="100%">
-            <tr><td align="center">
-              <a href="https://examglow.com" style="display:inline-block;padding:13px 28px;background:#3b82f6;color:#ffffff;border-radius:9px;text-decoration:none;font-weight:600;font-size:14px;">
-                Start studying →
-              </a>
+              <!-- Greeting + body -->
+              <p style="margin:0 0 8px 0;font-size:15px;font-weight:500;color:#aeaeb2;">${firstName ? `Hi ${firstName},` : "Hi there,"}</p>
+              <p style="margin:0 0 28px 0;font-size:15px;color:#d1d1d6;line-height:1.75;">Your ExamGlow account is ready. We turn your notes and syllabus into a personalised study plan — flashcards, practice questions, and an AI tutor that knows your subject inside out.</p>
+
+              <!-- Steps -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:32px;">
+                <tr><td style="padding:12px 0;border-bottom:1px solid #3a3a3c;">
+                  <table cellpadding="0" cellspacing="0"><tr>
+                    <td style="width:32px;font-size:12px;font-weight:700;color:#60a5fa;vertical-align:top;">01</td>
+                    <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Upload your syllabus or class notes</td>
+                  </tr></table>
+                </td></tr>
+                <tr><td style="padding:12px 0;border-bottom:1px solid #3a3a3c;">
+                  <table cellpadding="0" cellspacing="0"><tr>
+                    <td style="width:32px;font-size:12px;font-weight:700;color:#60a5fa;vertical-align:top;">02</td>
+                    <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Get your personalised study plan</td>
+                  </tr></table>
+                </td></tr>
+                <tr><td style="padding:12px 0;border-bottom:1px solid #3a3a3c;">
+                  <table cellpadding="0" cellspacing="0"><tr>
+                    <td style="width:32px;font-size:12px;font-weight:700;color:#60a5fa;vertical-align:top;">03</td>
+                    <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Practice with flashcards and quizzes</td>
+                  </tr></table>
+                </td></tr>
+                <tr><td style="padding:12px 0;">
+                  <table cellpadding="0" cellspacing="0"><tr>
+                    <td style="width:32px;font-size:12px;font-weight:700;color:#60a5fa;vertical-align:top;">04</td>
+                    <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Ask your AI tutor anything, any time</td>
+                  </tr></table>
+                </td></tr>
+              </table>
+
+              <!-- CTA -->
+              <table cellpadding="0" cellspacing="0">
+                <tr><td style="border-radius:9px;background:#3b82f6;">
+                  <a href="https://examglow.com" style="display:inline-block;padding:13px 28px;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.1px;">
+                    Start Studying &rarr;
+                  </a>
+                </td></tr>
+              </table>
+
+              <p style="margin:28px 0 0 0;font-size:14px;color:#636366;line-height:1.6;">Questions? Just reply to this email — we read every one.</p>
+
             </td></tr>
           </table>
-
         </td></tr>
 
         <!-- Footer -->
-        <tr><td align="center" style="padding-top:28px;">
-          <p style="margin:0;font-size:12px;color:#636366;line-height:1.6;">
-            You're receiving this because you created an ExamGlow account.<br>
-            Questions? Reply to this email — we read every one.
-          </p>
+        <tr><td style="padding:24px 8px 0 8px;">
+          <table width="100%" cellpadding="0" cellspacing="0"><tr>
+            <td style="border-top:1px solid #2c2c2e;padding-top:20px;">
+              <p style="margin:0;font-size:12px;color:#636366;line-height:1.7;text-align:center;">
+                You're receiving this because you just created an ExamGlow account.<br>
+                To stop receiving emails, reply with "unsubscribe".
+              </p>
+            </td></tr>
+          </table>
         </td></tr>
 
       </table>
