@@ -20,7 +20,7 @@ async function sendWelcomeEmail(email, name) {
 <title>Welcome to ExamGlow</title>
 </head>
 <body style="margin:0;padding:0;background:#0f0f0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#0f0f0f;padding:48px 16px;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#1c1c1e;padding:48px 20px;">
     <tr><td align="center">
       <table width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;">
 
@@ -30,48 +30,48 @@ async function sendWelcomeEmail(email, name) {
         </td></tr>
 
         <!-- Card -->
-        <tr><td style="background:#1a1a1a;border-radius:16px;padding:44px 40px;">
+        <tr><td style="background:#2c2c2e;border-radius:14px;overflow:hidden;">
 
           <!-- Headline -->
           <p style="margin:0 0 8px 0;font-size:28px;font-weight:700;color:#ffffff;line-height:1.2;">
             ${firstName ? `Welcome, ${firstName} 👋` : "Welcome aboard 👋"}
           </p>
-          <p style="margin:0 0 28px 0;font-size:15px;color:#a1a1aa;line-height:1.5;">
+          <p style="margin:0 0 28px 0;font-size:15px;color:#aeaeb2;line-height:1.5;">
             Your account is ready. Let's get you studying.
           </p>
 
           <!-- Divider -->
-          <div style="border-top:1px solid #2a2a2a;margin-bottom:28px;"></div>
+          <div style="border-top:1px solid #3a3a3c;margin-bottom:28px;"></div>
 
           <!-- Body -->
-          <p style="margin:0 0 20px 0;font-size:15px;color:#d4d4d8;line-height:1.7;">
+          <p style="margin:0 0 20px 0;font-size:15px;color:#d1d1d6;line-height:1.75;">
             ExamGlow turns your notes and syllabus into a personalised study plan — quizzes, flashcards, and an AI tutor that knows your subject.
           </p>
 
           <!-- Steps -->
           <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:32px;">
             <tr>
-              <td style="padding:10px 0;border-bottom:1px solid #2a2a2a;">
-                <span style="font-size:13px;color:#a78bfa;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">01</span>
-                <span style="font-size:14px;color:#e4e4e7;margin-left:12px;">Upload your syllabus or notes</span>
+              <td style="padding:10px 0;border-bottom:1px solid #3a3a3c;">
+                <span style="font-size:13px;color:#60a5fa;font-weight:700;">01</span>
+                <span style="font-size:14px;color:#d1d1d6;margin-left:12px;">Upload your syllabus or notes</span>
               </td>
             </tr>
             <tr>
-              <td style="padding:10px 0;border-bottom:1px solid #2a2a2a;">
-                <span style="font-size:13px;color:#a78bfa;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">02</span>
-                <span style="font-size:14px;color:#e4e4e7;margin-left:12px;">Get your personalised study plan</span>
+              <td style="padding:10px 0;border-bottom:1px solid #3a3a3c;">
+                <span style="font-size:13px;color:#60a5fa;font-weight:700;">02</span>
+                <span style="font-size:14px;color:#d1d1d6;margin-left:12px;">Get your personalised study plan</span>
               </td>
             </tr>
             <tr>
-              <td style="padding:10px 0;border-bottom:1px solid #2a2a2a;">
-                <span style="font-size:13px;color:#a78bfa;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">03</span>
-                <span style="font-size:14px;color:#e4e4e7;margin-left:12px;">Practice with quizzes and flashcards</span>
+              <td style="padding:10px 0;border-bottom:1px solid #3a3a3c;">
+                <span style="font-size:13px;color:#60a5fa;font-weight:700;">03</span>
+                <span style="font-size:14px;color:#d1d1d6;margin-left:12px;">Practice with quizzes and flashcards</span>
               </td>
             </tr>
             <tr>
               <td style="padding:10px 0;">
-                <span style="font-size:13px;color:#a78bfa;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">04</span>
-                <span style="font-size:14px;color:#e4e4e7;margin-left:12px;">Ask your AI tutor anything</span>
+                <span style="font-size:13px;color:#60a5fa;font-weight:700;">04</span>
+                <span style="font-size:14px;color:#d1d1d6;margin-left:12px;">Ask your AI tutor anything</span>
               </td>
             </tr>
           </table>
@@ -79,7 +79,7 @@ async function sendWelcomeEmail(email, name) {
           <!-- CTA -->
           <table cellpadding="0" cellspacing="0" width="100%">
             <tr><td align="center">
-              <a href="https://examglow.com" style="display:inline-block;padding:14px 36px;background:#a78bfa;color:#0f0f0f;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-0.2px;">
+              <a href="https://examglow.com" style="display:inline-block;padding:13px 28px;background:#3b82f6;color:#ffffff;border-radius:9px;text-decoration:none;font-weight:600;font-size:14px;">
                 Start studying →
               </a>
             </td></tr>
@@ -89,7 +89,7 @@ async function sendWelcomeEmail(email, name) {
 
         <!-- Footer -->
         <tr><td align="center" style="padding-top:28px;">
-          <p style="margin:0;font-size:12px;color:#52525b;line-height:1.6;">
+          <p style="margin:0;font-size:12px;color:#636366;line-height:1.6;">
             You're receiving this because you created an ExamGlow account.<br>
             Questions? Reply to this email — we read every one.
           </p>
@@ -304,126 +304,138 @@ async function runDigest({ forceAll = false } = {}) {
   const LOGO_URL = "https://examglow.com/logo-mark.png";
 
   const nudges = [
-    // 1 — you left off
+    // 1 — you left off (personalised with time + topic)
     {
-      subject: (n) => n ? `Ready to pick back up, ${n}?` : "Ready to pick back up?",
-      tag: "Study Reminder",
-      headline: "You left off here.",
+      subject: (n) => n ? `${n}, your study plan is waiting` : "Your study plan is waiting",
+      tag: "Pick Up Where You Left Off",
+      headline: (user) => {
+        const daysAgo = user.updated_at ? Math.round((now - Number(user.updated_at)) / 86400000) : null;
+        if (daysAgo === null) return "It's been a while.";
+        if (daysAgo === 0) return "You were just here.";
+        if (daysAgo === 1) return "You studied yesterday.";
+        if (daysAgo <= 3) return `${daysAgo} days since your last session.`;
+        if (daysAgo <= 7) return `A week without studying.`;
+        return `${daysAgo} days since your last session.`;
+      },
       body: (user) => {
         const daysAgo = user.updated_at ? Math.round((now - Number(user.updated_at)) / 86400000) : null;
         let userData = null;
         try { userData = user.user_data ? JSON.parse(user.user_data) : null; } catch {}
         const topic = userData?.topic || userData?.subject || userData?.currentTopic || null;
-        const when = daysAgo === null ? "It's been a while since you last studied."
-          : daysAgo === 0 ? "You were studying earlier today."
-          : daysAgo === 1 ? "You were studying yesterday."
-          : `You were last here ${daysAgo} days ago.`;
-        return topic
-          ? `${when} You left off on <strong style="color:#a78bfa;">${topic}</strong>. Pick up where you left off and keep the momentum going.`
-          : `${when} Your study plan is waiting — even 15 minutes today makes a difference.`;
+        const timeMsg = daysAgo === null ? "It's been a while since your last session."
+          : daysAgo === 0 ? "You were active earlier today — great work."
+          : daysAgo === 1 ? "You had a session yesterday."
+          : `Your last session was ${daysAgo} days ago.`;
+        const topicMsg = topic
+          ? `You were working on <strong>${topic}</strong>. Your notes and flashcards for that topic are ready to go.`
+          : `Your notes, flashcards, and practice questions are all saved and ready.`;
+        return `${timeMsg} ${topicMsg} Picking up for even 15 minutes today will make a real difference.`;
       },
-      cta: "Continue studying →",
+      cta: "Continue Studying",
     },
     // 2 — streak
     {
-      subject: (n) => n ? `${n}, your streak is waiting 🔥` : "Your streak is waiting 🔥",
-      tag: "Study Reminder",
-      headline: "Consistency wins.",
-      body: () => `The students who score highest aren't the ones who cram — they're the ones who show up every few days. Your study plan is still here, right where you left it.`,
-      cta: "Keep your streak →",
+      subject: (n) => n ? `Don't break your streak, ${n}` : "Don't break your streak",
+      tag: "Study Consistency",
+      headline: () => "Consistency is everything.",
+      body: () => `The students who perform best aren't the ones who cram the night before — they're the ones who study a little, often. Your ExamGlow study plan is built around that exact approach. Showing up today, even for a short session, keeps everything fresh and builds the kind of confidence that holds up under exam pressure.`,
+      cta: "Open My Study Plan",
     },
-    // 3 — one small thing
+    // 3 — checking in
     {
-      subject: (n) => n ? `One small thing, ${n} 📚` : "One small thing 📚",
-      tag: "Quick Action",
-      headline: "Just one thing.",
-      body: () => [
-        "Review 5 flashcards. It takes less than 3 minutes and your memory will thank you.",
-        "Read one page of your notes and write a single sentence summary.",
-        "Write down the 3 most important things you remember from your last session.",
-        "Set a 10-minute timer and tackle the topic you've been avoiding.",
-        "Make one new flashcard for something you learned this week.",
-      ][Math.floor(Math.random() * 5)],
-      cta: "Open ExamGlow →",
-    },
-    // 4 — don't lose it
-    {
-      subject: (n) => n ? `Don't lose it, ${n}` : "Don't lose what you've built",
-      tag: "Study Reminder",
-      headline: "You've put in the work.",
-      body: () => `Memory fades fast without review — but you don't need hours. A short session today is enough to lock in everything you've already studied. Don't let it slip.`,
-      cta: "Review now →",
-    },
-    // 5 — checking in
-    {
-      subject: (n) => n ? `Checking in, ${n} 👋` : "Just checking in 👋",
-      tag: "From ExamGlow",
-      headline: "How's the studying going?",
+      subject: (n) => n ? `Checking in on you, ${n}` : "Just checking in",
+      tag: "From the ExamGlow Team",
+      headline: () => "How's the studying going?",
       body: (user) => {
         let userData = null;
         try { userData = user.user_data ? JSON.parse(user.user_data) : null; } catch {}
         const topic = userData?.topic || userData?.subject || null;
         return topic
-          ? `We noticed you've been working on <strong style="color:#a78bfa;">${topic}</strong>. Just wanted to check in — your notes and flashcards are ready whenever you are.`
-          : `We just wanted to check in. Your notes, flashcards, and AI tutor are all ready whenever you are. No pressure — just here when you need us.`;
+          ? `We noticed you've been working through <strong>${topic}</strong> — that's a solid topic to have under your belt. We just wanted to check in and remind you that your notes, flashcards, and AI tutor are ready whenever you are. No pressure, just here when you need us.`
+          : `We just wanted to check in. Life gets busy — we get it. But your notes, flashcards, and AI tutor are all sitting here ready for you. Even a short session keeps the momentum going.`;
       },
-      cta: "Open ExamGlow →",
+      cta: "Open ExamGlow",
     },
-    // 6 — exam season
+    // 4 — memory fades
     {
-      subject: (n) => n ? `${n}, exams don't wait ⏰` : "Exams don't wait ⏰",
+      subject: (n) => n ? `${n}, memory fades faster than you think` : "Memory fades faster than you think",
+      tag: "Study Science",
+      headline: () => "Review before you forget.",
+      body: () => `Without review, most people forget up to 70% of new information within 24 hours. The good news? A short review session resets the clock entirely. ExamGlow's flashcards and practice questions are designed around spaced repetition — the most effective review method proven by research. Jump in for 10 minutes and lock in what you've already worked for.`,
+      cta: "Review Now",
+    },
+    // 5 — exam pressure
+    {
+      subject: (n) => n ? `${n}, exams don't move — but you can` : "Exams don't move — but you can",
       tag: "Heads Up",
-      headline: "Time moves fast.",
-      body: () => `Every day you study now is one less day of panic later. ExamGlow has your notes, your flashcards, and your practice questions — everything you need to walk into that exam ready.`,
-      cta: "Start a session →",
+      headline: () => "Every day counts.",
+      body: () => `Exams have a fixed date. The gap between where you are now and where you need to be closes a little every time you study — and widens every time you don't. ExamGlow has your practice questions, your notes, and your study plan all in one place. Use it today and walk into that exam with confidence, not panic.`,
+      cta: "Start a Session",
     },
-    // 7 — you've got this
+    // 6 — you've got this
     {
-      subject: (n) => n ? `You've got this, ${n} 💪` : "You've got this 💪",
-      tag: "Motivation",
-      headline: "A quick reminder.",
-      body: () => `Studying is hard. Showing up consistently is even harder. But you're here, and that already puts you ahead of most. ExamGlow is ready when you are.`,
-      cta: "Let's go →",
+      subject: (n) => n ? `You've got this, ${n}` : "You've got this",
+      tag: "A Note from ExamGlow",
+      headline: () => "A quick word of encouragement.",
+      body: () => `Studying is genuinely hard. Staying consistent is even harder. But the fact that you signed up and started already puts you ahead of most students. ExamGlow is here to make the process easier — not to add pressure. Come back when you're ready. Everything is exactly where you left it.`,
+      cta: "Open ExamGlow",
     },
-    // 8 — your notes are ready
+    // 7 — 15 minutes
     {
-      subject: (n) => n ? `${n}, your notes are ready 📝` : "Your notes are ready 📝",
-      tag: "Study Reminder",
-      headline: "Everything's waiting for you.",
-      body: () => `Your notes, flashcards, and study plan are sitting there, fully organised and ready to go. All you need to do is show up for 15 minutes.`,
-      cta: "Pick up where you left off →",
+      subject: (n) => n ? `${n}, 15 minutes is all it takes` : "15 minutes is all it takes",
+      tag: "Quick Session",
+      headline: () => "Short sessions work.",
+      body: () => `You don't need a free afternoon to make progress. Research consistently shows that short, focused study sessions are more effective than long, exhausting ones. Set a 15-minute timer, open ExamGlow, and work through a handful of flashcards or a practice question. That's it. Small sessions add up faster than you'd expect.`,
+      cta: "Start a 15-Minute Session",
     },
-    // 9 — small sessions
+    // 8 — AI tutor
     {
-      subject: (n) => n ? `${n}, 15 minutes is enough` : "15 minutes is enough",
-      tag: "Study Tip",
-      headline: "Short sessions work.",
-      body: () => `Research shows that short, frequent study sessions beat long cramming sessions every time. You don't need a free afternoon — you just need 15 minutes and ExamGlow will handle the rest.`,
-      cta: "Start a 15-min session →",
+      subject: (n) => n ? `${n}, your AI tutor is ready` : "Your AI tutor is ready",
+      tag: "ExamGlow AI",
+      headline: () => "Ask anything, any time.",
+      body: () => `Stuck on a concept? Can't figure out how to approach a question? Not sure if your answer is right? Your ExamGlow AI tutor knows your subject material and is available 24/7. It won't judge you for asking the same question twice. Just ask — it's one of the most useful tools you have right now.`,
+      cta: "Ask My Tutor",
     },
-    // 10 — your AI tutor
-    {
-      subject: (n) => n ? `${n}, your AI tutor is waiting 🤖` : "Your AI tutor is waiting 🤖",
-      tag: "From ExamGlow",
-      headline: "Ask anything.",
-      body: () => `Stuck on a concept? Not sure how to approach a question? Your ExamGlow AI tutor knows your subject inside out. Just ask — it's available 24/7, no judgment.`,
-      cta: "Ask your tutor →",
-    },
-    // 11 — weekend nudge
-    {
-      subject: (n) => n ? `Weekend study? Even 10 mins, ${n}` : "Even 10 minutes this weekend",
-      tag: "Quick Nudge",
-      headline: "Make the most of it.",
-      body: () => `Even a quick 10-minute review over the weekend keeps everything fresh. It's the difference between walking into your exam confident and walking in hoping for the best.`,
-      cta: "Quick review →",
-    },
-    // 12 — progress check
+    // 9 — progress
     {
       subject: (n) => n ? `${n}, look how far you've come` : "Look how far you've come",
-      tag: "Progress",
-      headline: "You're further than you think.",
-      body: () => `Every session adds up — even the short ones. The fact that you signed up and started means you're already ahead. Keep building on what you've done. Your future self will thank you.`,
-      cta: "Keep going →",
+      tag: "Your Progress",
+      headline: () => "You're further than you think.",
+      body: () => `Every session you've put in has added up — even the short ones, even the ones where you felt like you weren't retaining anything. Progress in studying is rarely linear, but it's always there. Keep building on what you've already done. Your future self, sitting in that exam room, will be grateful you did.`,
+      cta: "Keep Going",
+    },
+    // 10 — weekend
+    {
+      subject: (n) => n ? `Use the weekend wisely, ${n}` : "Use the weekend wisely",
+      tag: "Weekend Reminder",
+      headline: () => "Make the most of your time.",
+      body: () => `Weekends are where good students pull ahead. Even a single focused session over the weekend keeps everything fresh and means you start the week in a stronger position. It doesn't have to be long — an hour with ExamGlow covers more ground than you'd think.`,
+      cta: "Open ExamGlow",
+    },
+    // 11 — don't lose it
+    {
+      subject: (n) => n ? `Don't lose what you've built, ${n}` : "Don't lose what you've built",
+      tag: "Study Reminder",
+      headline: () => "Keep your momentum.",
+      body: () => `You've put real effort into your studying. The notes are saved. The flashcards are ready. The practice questions are there. All of that work is waiting for you — but only review keeps it locked in. Come back today and make sure everything you've worked for sticks.`,
+      cta: "Review My Material",
+    },
+    // 12 — one small thing
+    {
+      subject: (n) => n ? `One small thing today, ${n}` : "One small thing today",
+      tag: "Quick Action",
+      headline: () => "Start small. It adds up.",
+      body: () => {
+        const actions = [
+          "Go through 5 flashcards — it takes under 3 minutes and keeps your recall sharp.",
+          "Read through one page of your notes and write a one-sentence summary of it.",
+          "Write down the 3 most important things you can remember from your last study session.",
+          "Spend 10 minutes on the topic you've been putting off — just 10 minutes.",
+          "Create one new flashcard for something you studied this week.",
+        ];
+        return `Here's a small thing you can do right now: ${actions[Math.floor(Math.random() * actions.length)]} Small actions done consistently are what good exam results are made of.`;
+      },
+      cta: "Open ExamGlow",
     },
   ];
 
@@ -431,56 +443,88 @@ async function runDigest({ forceAll = false } = {}) {
     const name = user.name ? String(user.name).trim().split(" ")[0] : null;
     const nudge = nudges[Math.floor(Math.random() * nudges.length)];
     const subjectLine = nudge.subject(name);
+    const headlineText = typeof nudge.headline === "function" ? nudge.headline(user) : nudge.headline;
     const bodyText = nudge.body(user);
     const greeting = name ? `Hi ${name},` : "Hi there,";
 
     const htmlBody = `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>${subjectLine}</title>
 </head>
-<body style="margin:0;padding:0;background:#0f0f0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#0f0f0f;padding:48px 16px;">
+<body style="margin:0;padding:0;background:#1c1c1e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#1c1c1e;padding:48px 20px;">
     <tr><td align="center">
-      <table width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;">
+      <table width="540" cellpadding="0" cellspacing="0" style="max-width:540px;width:100%;">
 
-        <!-- Logo -->
-        <tr><td align="center" style="padding-bottom:32px;">
-          <img src="${LOGO_URL}" alt="ExamGlow" width="40" height="40" style="display:block;margin:0 auto 10px auto;border-radius:10px;" />
-          <span style="font-size:18px;font-weight:700;letter-spacing:-0.5px;color:#ffffff;">Exam<span style="color:#a78bfa;">Glow</span></span>
+        <!-- Logo header -->
+        <tr><td align="center" style="padding-bottom:28px;">
+          <table cellpadding="0" cellspacing="0">
+            <tr>
+              <td style="vertical-align:middle;padding-right:10px;">
+                <img src="${LOGO_URL}" alt="ExamGlow" width="32" height="32" style="display:block;border-radius:8px;" />
+              </td>
+              <td style="vertical-align:middle;">
+                <span style="font-size:17px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;">Exam<span style="color:#60a5fa;">Glow</span></span>
+              </td>
+            </tr>
+          </table>
         </td></tr>
 
-        <!-- Card -->
-        <tr><td style="background:#1a1a1a;border-radius:16px;padding:40px 36px;">
+        <!-- Main card -->
+        <tr><td style="background:#2c2c2e;border-radius:14px;overflow:hidden;">
 
-          <!-- Tag + Headline -->
-          <p style="margin:0 0 8px 0;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#a78bfa;">${nudge.tag}</p>
-          <p style="margin:0 0 20px 0;font-size:26px;font-weight:700;color:#ffffff;line-height:1.25;">${nudge.headline}</p>
+          <!-- Top accent bar -->
+          <div style="height:3px;background:linear-gradient(90deg,#3b82f6,#60a5fa);"></div>
 
-          <!-- Divider -->
-          <div style="border-top:1px solid #262626;margin-bottom:24px;"></div>
+          <table width="100%" cellpadding="0" cellspacing="0">
+            <tr><td style="padding:36px 40px 40px 40px;">
 
-          <!-- Body -->
-          <p style="margin:0 0 8px 0;font-size:15px;color:#a1a1aa;line-height:1.7;">${greeting}</p>
-          <p style="margin:0 0 32px 0;font-size:15px;color:#d4d4d8;line-height:1.8;">${bodyText}</p>
+              <!-- Tag -->
+              <p style="margin:0 0 16px 0;font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:#60a5fa;">${nudge.tag}</p>
 
-          <!-- CTA -->
-          <table cellpadding="0" cellspacing="0" width="100%">
-            <tr><td align="center">
-              <a href="https://examglow.com" style="display:inline-block;padding:14px 36px;background:#a78bfa;color:#0f0f0f;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-0.2px;">
-                ${nudge.cta}
-              </a>
+              <!-- Headline -->
+              <p style="margin:0 0 24px 0;font-size:24px;font-weight:700;color:#f5f5f7;line-height:1.3;">${headlineText}</p>
+
+              <!-- Divider -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+                <tr><td style="border-top:1px solid #3a3a3c;font-size:0;line-height:0;">&nbsp;</td></tr>
+              </table>
+
+              <!-- Greeting -->
+              <p style="margin:0 0 14px 0;font-size:15px;font-weight:500;color:#aeaeb2;">${greeting}</p>
+
+              <!-- Body -->
+              <p style="margin:0 0 32px 0;font-size:15px;color:#d1d1d6;line-height:1.75;">${bodyText}</p>
+
+              <!-- CTA button -->
+              <table cellpadding="0" cellspacing="0">
+                <tr><td style="border-radius:9px;background:#3b82f6;">
+                  <a href="https://examglow.com" style="display:inline-block;padding:13px 28px;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.1px;">
+                    ${nudge.cta} &rarr;
+                  </a>
+                </td></tr>
+              </table>
+
             </td></tr>
           </table>
 
         </td></tr>
 
         <!-- Footer -->
-        <tr><td align="center" style="padding-top:24px;">
-          <p style="margin:0;font-size:12px;color:#3f3f46;line-height:1.6;">
-            You're receiving this because you have an ExamGlow account.<br>
-            To unsubscribe, reply to this email.
-          </p>
+        <tr><td style="padding:24px 8px 0 8px;">
+          <table width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td style="border-top:1px solid #2c2c2e;padding-top:20px;">
+                <p style="margin:0;font-size:12px;color:#636366;line-height:1.7;text-align:center;">
+                  You're receiving this because you have an ExamGlow account.<br>
+                  To stop receiving these emails, reply with "unsubscribe".
+                </p>
+              </td>
+            </tr>
+          </table>
         </td></tr>
 
       </table>
