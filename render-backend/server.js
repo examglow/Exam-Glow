@@ -300,108 +300,118 @@ async function runDigest() {
     return;
   }
 
-  const studyTips = [
-    "Try spaced repetition: review material 1 day, 3 days, 7 days, then 21 days after first seeing it.",
-    "Use the Pomodoro Technique: 25 minutes of focused study, then a 5-minute break.",
-    "Active recall beats re-reading. Close your notes and try to write down what you remember.",
-    "Teach it back. Explain a concept out loud as if teaching someone else — gaps become obvious fast.",
-    "Interleave subjects. Switching between topics in one session improves long-term retention.",
-    "Test yourself before you feel ready. Retrieval practice is more effective than studying.",
-    "Use the Feynman Technique: simplify any concept until you can explain it to a 10-year-old.",
-    "Write summaries by hand — the slower pace helps encode information more deeply.",
-    "Break big topics into chunks of 3–5 key ideas before diving into detail.",
-    "Sleep matters. Memory consolidation happens during sleep, so study before bed.",
-    "Eliminate distractions before you start. Even background music with lyrics can hurt recall.",
-    "Review your mistakes more than your successes — errors are where the real learning is.",
+  const nudges = [
+    {
+      subject: (name) => name ? `Ready to pick back up, ${name}?` : "Ready to pick back up?",
+      headline: "You left off here.",
+      body: (user) => {
+        const updatedAt = user.updated_at ? Number(user.updated_at) : null;
+        const daysAgo = updatedAt ? Math.round((now - updatedAt) / (24 * 60 * 60 * 1000)) : null;
+        let userData = null;
+        try { userData = user.user_data ? JSON.parse(user.user_data) : null; } catch {}
+        const topic = userData?.topic || userData?.subject || userData?.currentTopic || null;
+        const when = daysAgo !== null && daysAgo >= 0
+          ? daysAgo === 0 ? "You were studying earlier today."
+          : daysAgo === 1 ? "You were studying yesterday."
+          : `You were last here ${daysAgo} days ago.`
+          : "It's been a while since you last studied.";
+        return topic
+          ? `${when} You left off on <strong style="color:#a78bfa;">${topic}</strong>. Pick up where you left off and keep the momentum going.`
+          : `${when} Your study plan is waiting — even 15 minutes today makes a difference.`;
+      },
+      cta: "Continue studying →",
+    },
+    {
+      subject: (name) => name ? `${name}, your streak is waiting 🔥` : "Your streak is waiting 🔥",
+      headline: "Consistency wins.",
+      body: () => `The students who score highest aren't the ones who cram — they're the ones who show up every few days. Your study plan is still here, right where you left it.`,
+      cta: "Keep your streak →",
+    },
+    {
+      subject: (name) => name ? `One small thing, ${name} 📚` : "One small thing 📚",
+      headline: "Just one thing.",
+      body: () => {
+        const actions = [
+          "Review 5 flashcards. It takes less than 3 minutes and your memory will thank you.",
+          "Read one page of your notes and write a single sentence summary.",
+          "Write down the 3 most important things you remember from your last session.",
+          "Set a 10-minute timer and tackle the topic you've been avoiding.",
+          "Make one new flashcard for something you learned this week.",
+        ];
+        return actions[Math.floor(Math.random() * actions.length)];
+      },
+      cta: "Open ExamGlow →",
+    },
+    {
+      subject: (name) => name ? `Don't lose it, ${name}` : "Don't lose what you've built",
+      headline: "You've put in the work.",
+      body: () => `Memory fades fast without review — but you don't need hours. A short session today is enough to lock in everything you've already studied. Don't let it slip.`,
+      cta: "Review now →",
+    },
   ];
-
-  const didYouKnowFacts = [
-    "Students who explain material to others retain up to 90% more than passive readers.",
-    "Taking a test on material you haven't studied yet actually improves later learning.",
-    "The average human attention span during lectures drops sharply after 10–15 minutes.",
-    "Handwriting notes activates different (and deeper) cognitive processing than typing.",
-    "Exercise before studying can improve memory retention by up to 20%.",
-    "Colour-coding notes engages visual memory and can improve recall during exams.",
-  ];
-
-  const oneThings = [
-    "Review 5 flashcards right now — it takes less than 3 minutes.",
-    "Read one page of your notes and summarise it in a single sentence.",
-    "Write down the 3 most important things you remember from your last study session.",
-    "Set a 10-minute timer and tackle the topic you've been avoiding.",
-    "Make one new flashcard for something you learned this week.",
-  ];
-
-  function pickRandom(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
-  }
 
   function buildEmail(user) {
-    const name = user.name ? String(user.name).trim() : null;
+    const name = user.name ? String(user.name).trim().split(" ")[0] : null;
+    const nudge = nudges[Math.floor(Math.random() * nudges.length)];
+    const subjectLine = nudge.subject(name);
+    const bodyText = nudge.body(user);
     const greeting = name ? `Hi ${name},` : "Hi there,";
-    const angleIndex = Math.floor(Math.random() * 5); // 0–4
-
-    let subjectLine = "";
-    let mainContent = "";
-
-    if (angleIndex === 0) {
-      // "You left off..."
-      const updatedAt = user.updated_at ? Number(user.updated_at) : null;
-      const daysAgo = updatedAt ? Math.round((now - updatedAt) / (24 * 60 * 60 * 1000)) : null;
-      let userData = null;
-      try { userData = user.user_data ? JSON.parse(user.user_data) : null; } catch { userData = null; }
-      const topicMention = userData?.topic || userData?.subject || userData?.currentTopic || null;
-      const daysText = daysAgo !== null && daysAgo >= 0
-        ? `You were studying ${daysAgo === 0 ? "today" : daysAgo === 1 ? "yesterday" : `${daysAgo} days ago`} — ready to pick back up?`
-        : "It's been a while — ready to pick back up?";
-      const topicText = topicMention ? ` You left off on <strong>${topicMention}</strong>.` : "";
-      subjectLine = name ? `Ready to pick back up, ${name}?` : "Ready to pick back up?";
-      mainContent = `<p style="font-size:16px;line-height:1.6;color:#374151;">${daysText}${topicText}</p>`;
-    } else if (angleIndex === 1) {
-      // "Quick tip"
-      const tip = pickRandom(studyTips);
-      subjectLine = "A study tip for you ✏️";
-      mainContent = `<p style="font-size:16px;line-height:1.6;color:#374151;"><strong>Quick study tip:</strong></p><p style="font-size:16px;line-height:1.6;color:#374151;background:#f3f4f6;padding:12px 16px;border-left:4px solid #6366f1;border-radius:4px;">${tip}</p>`;
-    } else if (angleIndex === 2) {
-      // "Did you know?"
-      const fact = pickRandom(didYouKnowFacts);
-      subjectLine = "Did you know this about studying? 🧠";
-      mainContent = `<p style="font-size:16px;line-height:1.6;color:#374151;"><strong>Did you know?</strong></p><p style="font-size:16px;line-height:1.6;color:#374151;background:#f3f4f6;padding:12px 16px;border-left:4px solid #6366f1;border-radius:4px;">${fact}</p>`;
-    } else if (angleIndex === 3) {
-      // "Your streak is waiting"
-      subjectLine = "Your streak is waiting for you 🔥";
-      mainContent = `<p style="font-size:16px;line-height:1.6;color:#374151;">Consistency is the secret weapon of top students. Even 15 minutes today keeps your momentum alive.</p>`;
-    } else {
-      // "One thing"
-      const action = pickRandom(oneThings);
-      subjectLine = "One small thing you can do right now 📚";
-      mainContent = `<p style="font-size:16px;line-height:1.6;color:#374151;"><strong>One small thing:</strong></p><p style="font-size:16px;line-height:1.6;color:#374151;background:#f3f4f6;padding:12px 16px;border-left:4px solid #6366f1;border-radius:4px;">${action}</p>`;
-    }
 
     const htmlBody = `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
-<body style="margin:0;padding:0;background:#f9fafb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9fafb;padding:40px 0;">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${subjectLine}</title>
+</head>
+<body style="margin:0;padding:0;background:#0f0f0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#0f0f0f;padding:48px 16px;">
     <tr><td align="center">
-      <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;padding:40px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <tr><td>
-          <p style="font-size:24px;font-weight:700;color:#111827;margin:0 0 24px 0;">ExamGlow</p>
-          <p style="font-size:16px;line-height:1.6;color:#374151;">${greeting}</p>
-          ${mainContent}
-          <p style="margin:32px 0;">
-            <a href="https://examglow.com" style="display:inline-block;padding:12px 24px;background:#6366f1;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;">Open ExamGlow →</a>
-          </p>
-          <hr style="border:none;border-top:1px solid #e5e7eb;margin:32px 0;">
-          <p style="font-size:13px;color:#9ca3af;">You're receiving this because you have an ExamGlow account. To unsubscribe, reply to this email.</p>
+      <table width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;">
+
+        <!-- Logo -->
+        <tr><td align="center" style="padding-bottom:36px;">
+          <span style="font-size:20px;font-weight:700;letter-spacing:-0.5px;color:#ffffff;">Exam<span style="color:#a78bfa;">Glow</span></span>
         </td></tr>
+
+        <!-- Card -->
+        <tr><td style="background:#1a1a1a;border-radius:16px;padding:44px 40px;">
+
+          <!-- Headline -->
+          <p style="margin:0 0 6px 0;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#a78bfa;">Study Reminder</p>
+          <p style="margin:0 0 20px 0;font-size:26px;font-weight:700;color:#ffffff;line-height:1.25;">${nudge.headline}</p>
+
+          <!-- Divider -->
+          <div style="border-top:1px solid #2a2a2a;margin-bottom:24px;"></div>
+
+          <!-- Greeting + body -->
+          <p style="margin:0 0 12px 0;font-size:15px;color:#d4d4d8;line-height:1.7;">${greeting}</p>
+          <p style="margin:0 0 32px 0;font-size:15px;color:#d4d4d8;line-height:1.7;">${bodyText}</p>
+
+          <!-- CTA -->
+          <table cellpadding="0" cellspacing="0" width="100%">
+            <tr><td align="center">
+              <a href="https://examglow.com" style="display:inline-block;padding:14px 36px;background:#a78bfa;color:#0f0f0f;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-0.2px;">
+                ${nudge.cta}
+              </a>
+            </td></tr>
+          </table>
+
+        </td></tr>
+
+        <!-- Footer -->
+        <tr><td align="center" style="padding-top:28px;">
+          <p style="margin:0;font-size:12px;color:#52525b;line-height:1.6;">
+            You're receiving this because you have an ExamGlow account.<br>
+            To unsubscribe, reply to this email.
+          </p>
+        </td></tr>
+
       </table>
     </td></tr>
   </table>
 </body>
 </html>`;
 
-    return { subjectLine, htmlBody, angleIndex };
+    return { subjectLine, htmlBody };
   }
 
   let sent = 0;
@@ -409,13 +419,7 @@ async function runDigest() {
 
   for (const user of eligible) {
     try {
-      const { subjectLine, htmlBody, angleIndex } = buildEmail(user);
-      const fromAddress =
-        angleIndex === 0 ? "ExamGlow <reminder@examglow.com>"   // you left off
-      : angleIndex === 1 ? "ExamGlow <tips@examglow.com>"       // quick tip
-      : angleIndex === 2 ? "ExamGlow <tips@examglow.com>"       // did you know
-      : angleIndex === 3 ? "ExamGlow <reminder@examglow.com>"   // streak waiting
-      :                    "ExamGlow <reminder@examglow.com>";  // one thing
+      const { subjectLine, htmlBody } = buildEmail(user);
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -423,7 +427,7 @@ async function runDigest() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: fromAddress,
+          from: "ExamGlow <reminder@examglow.com>",
           to: [user.email],
           subject: subjectLine,
           html: htmlBody,
