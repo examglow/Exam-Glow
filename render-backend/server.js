@@ -32,7 +32,7 @@ async function sendWelcomeEmail(email, name) {
               <img src="${LOGO_URL}" alt="ExamGlow" width="32" height="32" style="display:block;border-radius:8px;" />
             </td>
             <td style="vertical-align:middle;">
-              <span style="font-size:17px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;">Exam<span style="color:#60a5fa;">Glow</span></span>
+              <span style="font-size:17px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;">Exam<span style="color:#ec4899;">Glow</span></span>
             </td>
           </tr></table>
         </td></tr>
@@ -40,9 +40,9 @@ async function sendWelcomeEmail(email, name) {
         <!-- Card -->
         <tr><td style="background:#2c2c2e;border-radius:14px;overflow:hidden;">
 
-          <!-- Blue accent bar -->
+          <!-- Pink accent bar -->
           <table width="100%" cellpadding="0" cellspacing="0"><tr>
-            <td style="height:3px;background:#3b82f6;font-size:0;line-height:0;">&nbsp;</td>
+            <td style="height:3px;background:#ec4899;font-size:0;line-height:0;">&nbsp;</td>
           </tr></table>
 
           <!-- Card content -->
@@ -50,7 +50,7 @@ async function sendWelcomeEmail(email, name) {
             <td style="padding:36px 40px 40px 40px;">
 
               <!-- Tag + Headline -->
-              <p style="margin:0 0 16px 0;font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:#60a5fa;">Welcome to ExamGlow</p>
+              <p style="margin:0 0 16px 0;font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:#ec4899;">Welcome to ExamGlow</p>
               <p style="margin:0 0 24px 0;font-size:24px;font-weight:700;color:#f5f5f7;line-height:1.3;">
                 ${firstName ? `Good to have you, ${firstName}.` : "Good to have you."}
               </p>
@@ -68,25 +68,25 @@ async function sendWelcomeEmail(email, name) {
               <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:32px;">
                 <tr><td style="padding:12px 0;border-bottom:1px solid #3a3a3c;">
                   <table cellpadding="0" cellspacing="0"><tr>
-                    <td style="width:32px;font-size:12px;font-weight:700;color:#60a5fa;vertical-align:top;">01</td>
+                    <td style="width:32px;font-size:12px;font-weight:700;color:#ec4899;vertical-align:top;">01</td>
                     <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Upload your syllabus or class notes</td>
                   </tr></table>
                 </td></tr>
                 <tr><td style="padding:12px 0;border-bottom:1px solid #3a3a3c;">
                   <table cellpadding="0" cellspacing="0"><tr>
-                    <td style="width:32px;font-size:12px;font-weight:700;color:#60a5fa;vertical-align:top;">02</td>
+                    <td style="width:32px;font-size:12px;font-weight:700;color:#ec4899;vertical-align:top;">02</td>
                     <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Get your personalised study plan</td>
                   </tr></table>
                 </td></tr>
                 <tr><td style="padding:12px 0;border-bottom:1px solid #3a3a3c;">
                   <table cellpadding="0" cellspacing="0"><tr>
-                    <td style="width:32px;font-size:12px;font-weight:700;color:#60a5fa;vertical-align:top;">03</td>
+                    <td style="width:32px;font-size:12px;font-weight:700;color:#ec4899;vertical-align:top;">03</td>
                     <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Practice with flashcards and quizzes</td>
                   </tr></table>
                 </td></tr>
                 <tr><td style="padding:12px 0;">
                   <table cellpadding="0" cellspacing="0"><tr>
-                    <td style="width:32px;font-size:12px;font-weight:700;color:#60a5fa;vertical-align:top;">04</td>
+                    <td style="width:32px;font-size:12px;font-weight:700;color:#ec4899;vertical-align:top;">04</td>
                     <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Ask your AI tutor anything, any time</td>
                   </tr></table>
                 </td></tr>
@@ -94,7 +94,7 @@ async function sendWelcomeEmail(email, name) {
 
               <!-- CTA -->
               <table cellpadding="0" cellspacing="0">
-                <tr><td style="border-radius:9px;background:#3b82f6;">
+                <tr><td style="border-radius:9px;background:#ec4899;">
                   <a href="https://examglow.com" style="display:inline-block;padding:13px 28px;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.1px;">
                     Start Studying &rarr;
                   </a>
