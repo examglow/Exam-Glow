@@ -185,7 +185,7 @@ async function writeToSupabase(url: string, key: string, record: AccountRecord) 
 }
 
 export const GUEST_AI_LIMIT = 3;
-export const GUEST_NOTES_LIMIT = 2;
+export const GUEST_NOTES_LIMIT = 5;
 
 export interface GuestUsageRecord {
   aiMessages: number;
@@ -282,6 +282,198 @@ export async function writeGuestUsage(ip: string, record: GuestUsageRecord): Pro
         .bind(ip, record.aiMessages, JSON.stringify(record.notesViewed), record.updatedAt)
         .run();
     } catch {}
+  }
+}
+
+type AccountUsage = {
+  aiMessages: number;
+  notesViewed: string[];
+};
+
+function readAccountUsage(record: AccountRecord | null | undefined): AccountUsage {
+  const raw = record?.userData?.["usage"];
+  if (raw && typeof raw === "object") {
+    const usage = raw as { aiMessages?: unknown; notesViewed?: unknown };
+    return {
+      aiMessages: Number(usage.aiMessages) || 0,
+      notesViewed: Array.isArray(usage.notesViewed)
+        ? usage.notesViewed.filter((note): note is string => typeof note === "string")
+        : [],
+    };
+  }
+  return { aiMessages: 0, notesViewed: [] };
+}
+
+async function readAccountRecord(
+  email?: string,
+  sub?: string
+): Promise<AccountRecord | null> {
+  if (!email && !sub) return null;
+
+  const { kv, db, renderUrl, renderKey } = await getBindings();
+  let record: AccountRecord | null = null;
+
+  // 1. Check Render backend
+  if (renderUrl) {
+    try {
+      const qs = new URLSearchParams();
+      if (email) qs.set("email", email);
+      if (sub) qs.set("sub", sub);
+      const rRes = await fetch(`${renderUrl}/account?${qs.toString()}`, {
+        headers: renderKey ? { "x-api-key": renderKey } : {},
+        signal: AbortSignal.timeout(6000),
+      });
+      if (rRes.ok) {
+        const rData = (await rRes.json()) as { found?: boolean; account?: AccountRecord };
+        if (rData.found && rData.account) record = rData.account;
+      }
+    } catch {}
+  }
+
+  // 2. Check Cloudflare D1
+  if (!record && db) {
+    try {
+      await ensureD1Table(db);
+      const row = await db
+        .prepare("SELECT * FROM paid_users WHERE email = ? OR sub = ? LIMIT 1")
+        .bind(email ?? "", sub ?? "")
+        .first<{
+          email?: string;
+          sub?: string;
+          name?: string;
+          picture?: string;
+          auth_method?: string;
+          plan: AccountRecord["plan"];
+          renewal_due?: number;
+          auto_renew?: number;
+          order_id?: string;
+          user_data?: string;
+          updated_at: number;
+        }>();
+      if (row) {
+        let parsedUd: Record<string, unknown> | undefined;
+        if (row.user_data) {
+          try { parsedUd = JSON.parse(row.user_data) as Record<string, unknown>; } catch {}
+        }
+        record = {
+          email: row.email,
+          sub: row.sub,
+          name: row.name,
+          picture: row.picture,
+          authMethod: row.auth_method,
+          plan: row.plan || "free",
+          renewalDue: row.renewal_due,
+          autoRenew: row.auto_renew !== 0,
+          orderId: row.order_id,
+          userData: parsedUd,
+          updatedAt: Number(row.updated_at) || Date.now(),
+        };
+      }
+    } catch (e) {
+      console.warn("D1 read failed:", e);
+    }
+  }
+
+  // 3. Check Cloudflare KV
+  let recordRaw: string | null = null;
+  if (!record && kv) {
+    if (email) recordRaw = await kv.get(`account:${email}`);
+    if (!recordRaw && sub) recordRaw = await kv.get(`account:${sub}`);
+  }
+
+  // 4. Fallback to memoryStore
+  if (!record && !recordRaw) {
+    if (email) recordRaw = memoryStore.get(`account:${email}`) ?? null;
+    if (!recordRaw && sub) recordRaw = memoryStore.get(`account:${sub}`) ?? null;
+  }
+
+  if (!record && recordRaw) {
+    try {
+      record = JSON.parse(recordRaw) as AccountRecord;
+    } catch {}
+  }
+
+  return record;
+}
+
+async function writeAccountRecord(record: AccountRecord): Promise<void> {
+  const { kv, db, renderUrl, renderKey } = await getBindings();
+  const { email, sub } = record;
+  const jsonStr = JSON.stringify(record);
+
+  // 1. Memory
+  if (email) memoryStore.set(`account:${email}`, jsonStr);
+  if (sub) memoryStore.set(`account:${sub}`, jsonStr);
+
+  // 2. Cloudflare KV
+  if (kv) {
+    try {
+      if (email) await kv.put(`account:${email}`, jsonStr);
+      if (sub) await kv.put(`account:${sub}`, jsonStr);
+    } catch (e) {
+      console.error("KV put failed:", e);
+    }
+  }
+
+  // 3. Cloudflare D1
+  if (db) {
+    try {
+      await ensureD1Table(db);
+      const accountKey = email || sub;
+      if (accountKey) {
+        await db
+          .prepare(
+            `INSERT INTO paid_users (account_key, email, sub, name, picture, auth_method, plan, renewal_due, auto_renew, order_id, user_data, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(account_key) DO UPDATE SET
+               email = COALESCE(excluded.email, paid_users.email),
+               sub = COALESCE(excluded.sub, paid_users.sub),
+               name = COALESCE(excluded.name, paid_users.name),
+               picture = COALESCE(excluded.picture, paid_users.picture),
+               auth_method = COALESCE(excluded.auth_method, paid_users.auth_method),
+               plan = excluded.plan,
+               renewal_due = excluded.renewal_due,
+               auto_renew = excluded.auto_renew,
+               order_id = COALESCE(excluded.order_id, paid_users.order_id),
+               user_data = COALESCE(excluded.user_data, paid_users.user_data),
+               updated_at = excluded.updated_at`
+          )
+          .bind(
+            accountKey,
+            email ?? null,
+            sub ?? null,
+            record.name ?? null,
+            record.picture ?? null,
+            record.authMethod ?? null,
+            record.plan,
+            record.renewalDue ?? null,
+            record.autoRenew ? 1 : 0,
+            record.orderId ?? null,
+            record.userData ? JSON.stringify(record.userData) : null,
+            record.updatedAt
+          )
+          .run();
+      }
+    } catch (e) {
+      console.error("D1 write failed:", e);
+    }
+  }
+
+  // 4. Render backend
+  if (renderUrl) {
+    try {
+      await fetch(`${renderUrl}/account`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          ...(renderKey ? { "x-api-key": renderKey } : {}),
+        },
+        body: jsonStr,
+        signal: AbortSignal.timeout(6000),
+      });
+    } catch (e) {
+      console.warn("Render write failed:", e);
+    }
   }
 }
 
@@ -404,82 +596,7 @@ export const Route = createFileRoute("/api/account-plan")({
           });
         }
 
-        const { kv, db, renderUrl, renderKey } = await getBindings();
-        let record: AccountRecord | null = null;
-
-        // 1. Check Render backend
-        if (renderUrl) {
-          try {
-            const qs = new URLSearchParams();
-            if (email) qs.set("email", email);
-            if (sub) qs.set("sub", sub);
-            const rRes = await fetch(`${renderUrl}/account?${qs.toString()}`, {
-              headers: renderKey ? { "x-api-key": renderKey } : {},
-              signal: AbortSignal.timeout(6000),
-            });
-            if (rRes.ok) {
-              const rData = (await rRes.json()) as { found?: boolean; account?: AccountRecord };
-              if (rData.found && rData.account) record = rData.account;
-            }
-          } catch {}
-        }
-
-        // 2. Check Cloudflare D1
-        if (!record && db) {
-          try {
-            await ensureD1Table(db);
-            const row = await db
-              .prepare("SELECT * FROM paid_users WHERE email = ? OR sub = ? LIMIT 1")
-              .bind(email ?? "", sub ?? "")
-              .first<{
-                email?: string;
-                sub?: string;
-                plan: AccountRecord["plan"];
-                renewal_due?: number;
-                auto_renew?: number;
-                order_id?: string;
-                user_data?: string;
-                updated_at: number;
-              }>();
-            if (row) {
-              let parsedUd: Record<string, unknown> | undefined;
-              if (row.user_data) {
-                try { parsedUd = JSON.parse(row.user_data) as Record<string, unknown>; } catch {}
-              }
-              record = {
-                email: row.email,
-                sub: row.sub,
-                plan: row.plan,
-                renewalDue: row.renewal_due,
-                autoRenew: row.auto_renew !== 0,
-                orderId: row.order_id,
-                userData: parsedUd,
-                updatedAt: row.updated_at,
-              };
-            }
-          } catch (e) {
-            console.warn("D1 read failed:", e);
-          }
-        }
-
-        // 3. Check Cloudflare KV
-        let recordRaw: string | null = null;
-        if (!record && kv) {
-          if (email) recordRaw = await kv.get(`account:${email}`);
-          if (!recordRaw && sub) recordRaw = await kv.get(`account:${sub}`);
-        }
-
-        // 4. Fallback to memoryStore
-        if (!record && !recordRaw) {
-          if (email) recordRaw = memoryStore.get(`account:${email}`) ?? null;
-          if (!recordRaw && sub) recordRaw = memoryStore.get(`account:${sub}`) ?? null;
-        }
-
-        if (!record && recordRaw) {
-          try {
-            record = JSON.parse(recordRaw) as AccountRecord;
-          } catch {}
-        }
+        const record = await readAccountRecord(email, sub);
 
         if (!record) {
           return new Response(JSON.stringify({ found: false, plan: "free" }), {
@@ -531,6 +648,102 @@ export const Route = createFileRoute("/api/account-plan")({
         }
 
         if (body.action === "track_ai" || body.action === "track_note") {
+          const email = body.email?.trim().toLowerCase();
+          const sub = body.sub?.trim();
+
+          if (email || sub) {
+            const account = await readAccountRecord(email, sub);
+            const isExpired = Boolean(
+              account?.renewalDue && Date.now() > account.renewalDue && account.autoRenew === false
+            );
+
+            if (account && account.plan !== "free" && !isExpired) {
+              return new Response(
+                JSON.stringify({
+                  allowed: true,
+                  unlimited: true,
+                  plan: account.plan,
+                  aiLimit: GUEST_AI_LIMIT,
+                  notesLimit: GUEST_NOTES_LIMIT,
+                }),
+                { headers: { "content-type": "application/json" } }
+              );
+            }
+
+            const usage = readAccountUsage(account);
+            const base: AccountRecord = account ?? {
+              email,
+              sub,
+              plan: "free",
+              updatedAt: Date.now(),
+            };
+            const persistUsage = async (nextUsage: typeof usage) => {
+              await writeAccountRecord({
+                ...base,
+                userData: { ...(account?.userData ?? {}), usage: nextUsage },
+                updatedAt: Date.now(),
+              });
+            };
+
+            if (body.action === "track_ai") {
+              if (usage.aiMessages >= GUEST_AI_LIMIT) {
+                return new Response(
+                  JSON.stringify({
+                    allowed: false,
+                    reason: "ai_limit",
+                    aiMessages: usage.aiMessages,
+                    notesCount: usage.notesViewed.length,
+                    aiLimit: GUEST_AI_LIMIT,
+                    notesLimit: GUEST_NOTES_LIMIT,
+                  }),
+                  { status: 402, headers: { "content-type": "application/json" } }
+                );
+              }
+              usage.aiMessages += 1;
+              await persistUsage(usage);
+              return new Response(
+                JSON.stringify({
+                  allowed: true,
+                  aiMessages: usage.aiMessages,
+                  notesCount: usage.notesViewed.length,
+                  aiLimit: GUEST_AI_LIMIT,
+                  notesLimit: GUEST_NOTES_LIMIT,
+                }),
+                { headers: { "content-type": "application/json" } }
+              );
+            }
+
+            const noteKey = (body.noteKey ?? "").trim();
+            const alreadyViewed = noteKey ? usage.notesViewed.includes(noteKey) : false;
+            if (!alreadyViewed && usage.notesViewed.length >= GUEST_NOTES_LIMIT) {
+              return new Response(
+                JSON.stringify({
+                  allowed: false,
+                  reason: "notes_limit",
+                  aiMessages: usage.aiMessages,
+                  notesCount: usage.notesViewed.length,
+                  aiLimit: GUEST_AI_LIMIT,
+                  notesLimit: GUEST_NOTES_LIMIT,
+                }),
+                { status: 402, headers: { "content-type": "application/json" } }
+              );
+            }
+            if (noteKey && !alreadyViewed) {
+              usage.notesViewed.push(noteKey);
+              await persistUsage(usage);
+            }
+            return new Response(
+              JSON.stringify({
+                allowed: true,
+                aiMessages: usage.aiMessages,
+                notesCount: usage.notesViewed.length,
+                aiLimit: GUEST_AI_LIMIT,
+                notesLimit: GUEST_NOTES_LIMIT,
+              }),
+              { headers: { "content-type": "application/json" } }
+            );
+          }
+
           const ip = getClientIp(request);
           const usage = await readGuestUsage(ip);
 
@@ -665,50 +878,8 @@ export const Route = createFileRoute("/api/account-plan")({
           });
         }
 
-        const { kv, db, renderUrl, renderKey } = await getBindings();
-
         // Preserve existing paid plan when action === "register"
-        let existing: AccountRecord | null = null;
-        if (db) {
-          try {
-            await ensureD1Table(db);
-            const row = await db
-              .prepare("SELECT * FROM paid_users WHERE email = ? OR sub = ? LIMIT 1")
-              .bind(email ?? "", sub ?? "")
-              .first<Record<string, unknown>>();
-            if (row) {
-              let parsedUd: Record<string, unknown> | undefined;
-              if (row["user_data"]) {
-                try { parsedUd = JSON.parse(row["user_data"] as string) as Record<string, unknown>; } catch {}
-              }
-              existing = {
-                email: row["email"] as string | undefined,
-                sub: row["sub"] as string | undefined,
-                name: row["name"] as string | undefined,
-                picture: row["picture"] as string | undefined,
-                authMethod: row["auth_method"] as string | undefined,
-                plan: (row["plan"] as AccountRecord["plan"]) || "free",
-                renewalDue: row["renewal_due"] as number | undefined,
-                autoRenew: row["auto_renew"] !== 0,
-                orderId: row["order_id"] as string | undefined,
-                userData: parsedUd,
-                updatedAt: Number(row["updated_at"]) || Date.now(),
-              };
-            }
-          } catch {}
-        }
-        if (!existing && kv) {
-          try {
-            const raw = (email ? await kv.get(`account:${email}`) : null) ?? (sub ? await kv.get(`account:${sub}`) : null);
-            if (raw) existing = JSON.parse(raw) as AccountRecord;
-          } catch {}
-        }
-        if (!existing) {
-          const raw = (email ? memoryStore.get(`account:${email}`) : undefined) ?? (sub ? memoryStore.get(`account:${sub}`) : undefined);
-          if (raw) {
-            try { existing = JSON.parse(raw) as AccountRecord; } catch {}
-          }
-        }
+        const existing = await readAccountRecord(email, sub);
 
         if ((body.action === "register" || body.action === "sync_data") && existing) {
           if (existing.plan && existing.plan !== "free") {
@@ -753,80 +924,7 @@ export const Route = createFileRoute("/api/account-plan")({
           updatedAt: Date.now(),
         };
 
-        const jsonStr = JSON.stringify(record);
-
-        // 1. Memory
-        if (email) memoryStore.set(`account:${email}`, jsonStr);
-        if (sub) memoryStore.set(`account:${sub}`, jsonStr);
-
-        // 2. Cloudflare KV
-        if (kv) {
-          try {
-            if (email) await kv.put(`account:${email}`, jsonStr);
-            if (sub) await kv.put(`account:${sub}`, jsonStr);
-          } catch (e) {
-            console.error("KV put failed:", e);
-          }
-        }
-
-        // 3. Cloudflare D1
-        if (db) {
-          try {
-            await ensureD1Table(db);
-            const accountKey = email || sub!;
-            await db
-              .prepare(
-                `INSERT INTO paid_users (account_key, email, sub, name, picture, auth_method, plan, renewal_due, auto_renew, order_id, user_data, updated_at)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                 ON CONFLICT(account_key) DO UPDATE SET
-                   email = COALESCE(excluded.email, paid_users.email),
-                   sub = COALESCE(excluded.sub, paid_users.sub),
-                   name = COALESCE(excluded.name, paid_users.name),
-                   picture = COALESCE(excluded.picture, paid_users.picture),
-                   auth_method = COALESCE(excluded.auth_method, paid_users.auth_method),
-                   plan = excluded.plan,
-                   renewal_due = excluded.renewal_due,
-                   auto_renew = excluded.auto_renew,
-                   order_id = COALESCE(excluded.order_id, paid_users.order_id),
-                   user_data = COALESCE(excluded.user_data, paid_users.user_data),
-                   updated_at = excluded.updated_at`
-              )
-              .bind(
-                accountKey,
-                email ?? null,
-                sub ?? null,
-                name ?? null,
-                picture ?? null,
-                authMethod ?? null,
-                plan,
-                renewalDue ?? null,
-                autoRenew ? 1 : 0,
-                orderId ?? null,
-                userData ? JSON.stringify(userData) : null,
-                record.updatedAt
-              )
-              .run();
-          } catch (e) {
-            console.error("D1 write failed:", e);
-          }
-        }
-
-        // 4. Render backend
-        if (renderUrl) {
-          try {
-            await fetch(`${renderUrl}/account`, {
-              method: "POST",
-              headers: {
-                "content-type": "application/json",
-                ...(renderKey ? { "x-api-key": renderKey } : {}),
-              },
-              body: JSON.stringify(record),
-              signal: AbortSignal.timeout(6000),
-            });
-          } catch (e) {
-            console.warn("Render write failed:", e);
-          }
-        }
+        await writeAccountRecord(record);
 
         return new Response(
           JSON.stringify({ success: true, plan, renewalDue, autoRenew, orderId }),
