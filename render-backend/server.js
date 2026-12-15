@@ -401,7 +401,7 @@ async function runDigest() {
 </body>
 </html>`;
 
-    return { subjectLine, htmlBody };
+    return { subjectLine, htmlBody, angleIndex };
   }
 
   let sent = 0;
@@ -409,7 +409,13 @@ async function runDigest() {
 
   for (const user of eligible) {
     try {
-      const { subjectLine, htmlBody } = buildEmail(user);
+      const { subjectLine, htmlBody, angleIndex } = buildEmail(user);
+      const fromAddress =
+        angleIndex === 0 ? "ExamGlow <reminder@examglow.com>"   // you left off
+      : angleIndex === 1 ? "ExamGlow <tips@examglow.com>"       // quick tip
+      : angleIndex === 2 ? "ExamGlow <tips@examglow.com>"       // did you know
+      : angleIndex === 3 ? "ExamGlow <reminder@examglow.com>"   // streak waiting
+      :                    "ExamGlow <reminder@examglow.com>";  // one thing
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -417,7 +423,7 @@ async function runDigest() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "ExamGlow <onboarding@resend.dev>",
+          from: fromAddress,
           to: [user.email],
           subject: subjectLine,
           html: htmlBody,
