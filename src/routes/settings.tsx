@@ -39,7 +39,7 @@ function SettingsPage() {
   const navigate = useNavigate();
   const [profile, setProfile] = useState(readProfile());
   const [name, setName] = useState(profile.name || "Alex Morgan");
-  const [email, setEmail] = useState("student@examglow.com");
+  const [email, setEmail] = useState(profile.email || "");
   const [targetExam, setTargetExam] = useState(profile.curriculum || "IGCSE");
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [autoRenew, setAutoRenew] = useState(profile.autoRenew ?? true);
