@@ -29,6 +29,7 @@ async function ensureTable() {
     );
   `);
   await pool.query(`ALTER TABLE paid_users ADD COLUMN IF NOT EXISTS user_data TEXT;`);
+  await pool.query(`ALTER TABLE paid_users ADD COLUMN IF NOT EXISTS last_emailed_at BIGINT;`);
 }
 
 function authMiddleware(req, res, next) {
@@ -153,6 +154,170 @@ app.delete("/account", authMiddleware, async (req, res) => {
     email || sub || "",
   ]);
   res.json({ success: true });
+});
+
+app.post("/send-digest", authMiddleware, async (_req, res) => {
+  // To automate, set up a Render Cron Job that POSTs to /send-digest with the x-api-key header
+  // every 24 hours. The endpoint itself gates sends to once per 4 days per user.
+
+  await ensureTable();
+
+  const { rows } = await pool.query(
+    `SELECT * FROM paid_users WHERE email IS NOT NULL AND email != ''`
+  );
+
+  const fourDaysMs = 4 * 24 * 60 * 60 * 1000;
+  const now = Date.now();
+  const eligible = rows.filter(
+    (u) => u.last_emailed_at === null || Number(u.last_emailed_at) < now - fourDaysMs
+  );
+
+  if (!process.env.RESEND_API_KEY) {
+    console.warn("[send-digest] RESEND_API_KEY is not set — skipping all sends.");
+    return res.json({ sent: 0, skipped: rows.length, warning: "RESEND_API_KEY not configured" });
+  }
+
+  const studyTips = [
+    "Try spaced repetition: review material 1 day, 3 days, 7 days, then 21 days after first seeing it.",
+    "Use the Pomodoro Technique: 25 minutes of focused study, then a 5-minute break.",
+    "Active recall beats re-reading. Close your notes and try to write down what you remember.",
+    "Teach it back. Explain a concept out loud as if teaching someone else — gaps become obvious fast.",
+    "Interleave subjects. Switching between topics in one session improves long-term retention.",
+    "Test yourself before you feel ready. Retrieval practice is more effective than studying.",
+    "Use the Feynman Technique: simplify any concept until you can explain it to a 10-year-old.",
+    "Write summaries by hand — the slower pace helps encode information more deeply.",
+    "Break big topics into chunks of 3–5 key ideas before diving into detail.",
+    "Sleep matters. Memory consolidation happens during sleep, so study before bed.",
+    "Eliminate distractions before you start. Even background music with lyrics can hurt recall.",
+    "Review your mistakes more than your successes — errors are where the real learning is.",
+  ];
+
+  const didYouKnowFacts = [
+    "Students who explain material to others retain up to 90% more than passive readers.",
+    "Taking a test on material you haven't studied yet actually improves later learning.",
+    "The average human attention span during lectures drops sharply after 10–15 minutes.",
+    "Handwriting notes activates different (and deeper) cognitive processing than typing.",
+    "Exercise before studying can improve memory retention by up to 20%.",
+    "Colour-coding notes engages visual memory and can improve recall during exams.",
+  ];
+
+  const oneThings = [
+    "Review 5 flashcards right now — it takes less than 3 minutes.",
+    "Read one page of your notes and summarise it in a single sentence.",
+    "Write down the 3 most important things you remember from your last study session.",
+    "Set a 10-minute timer and tackle the topic you've been avoiding.",
+    "Make one new flashcard for something you learned this week.",
+  ];
+
+  function pickRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function buildEmail(user) {
+    const name = user.name ? String(user.name).trim() : null;
+    const greeting = name ? `Hi ${name},` : "Hi there,";
+    const angleIndex = Math.floor(Math.random() * 5); // 0–4
+
+    let subjectLine = "";
+    let mainContent = "";
+
+    if (angleIndex === 0) {
+      // "You left off..."
+      const updatedAt = user.updated_at ? Number(user.updated_at) : null;
+      const daysAgo = updatedAt ? Math.round((now - updatedAt) / (24 * 60 * 60 * 1000)) : null;
+      let userData = null;
+      try { userData = user.user_data ? JSON.parse(user.user_data) : null; } catch { userData = null; }
+      const topicMention = userData?.topic || userData?.subject || userData?.currentTopic || null;
+      const daysText = daysAgo !== null && daysAgo >= 0
+        ? `You were studying ${daysAgo === 0 ? "today" : daysAgo === 1 ? "yesterday" : `${daysAgo} days ago`} — ready to pick back up?`
+        : "It's been a while — ready to pick back up?";
+      const topicText = topicMention ? ` You left off on <strong>${topicMention}</strong>.` : "";
+      subjectLine = name ? `Ready to pick back up, ${name}?` : "Ready to pick back up?";
+      mainContent = `<p style="font-size:16px;line-height:1.6;color:#374151;">${daysText}${topicText}</p>`;
+    } else if (angleIndex === 1) {
+      // "Quick tip"
+      const tip = pickRandom(studyTips);
+      subjectLine = "A study tip for you ✏️";
+      mainContent = `<p style="font-size:16px;line-height:1.6;color:#374151;"><strong>Quick study tip:</strong></p><p style="font-size:16px;line-height:1.6;color:#374151;background:#f3f4f6;padding:12px 16px;border-left:4px solid #6366f1;border-radius:4px;">${tip}</p>`;
+    } else if (angleIndex === 2) {
+      // "Did you know?"
+      const fact = pickRandom(didYouKnowFacts);
+      subjectLine = "Did you know this about studying? 🧠";
+      mainContent = `<p style="font-size:16px;line-height:1.6;color:#374151;"><strong>Did you know?</strong></p><p style="font-size:16px;line-height:1.6;color:#374151;background:#f3f4f6;padding:12px 16px;border-left:4px solid #6366f1;border-radius:4px;">${fact}</p>`;
+    } else if (angleIndex === 3) {
+      // "Your streak is waiting"
+      subjectLine = "Your streak is waiting for you 🔥";
+      mainContent = `<p style="font-size:16px;line-height:1.6;color:#374151;">Consistency is the secret weapon of top students. Even 15 minutes today keeps your momentum alive.</p>`;
+    } else {
+      // "One thing"
+      const action = pickRandom(oneThings);
+      subjectLine = "One small thing you can do right now 📚";
+      mainContent = `<p style="font-size:16px;line-height:1.6;color:#374151;"><strong>One small thing:</strong></p><p style="font-size:16px;line-height:1.6;color:#374151;background:#f3f4f6;padding:12px 16px;border-left:4px solid #6366f1;border-radius:4px;">${action}</p>`;
+    }
+
+    const htmlBody = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background:#f9fafb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9fafb;padding:40px 0;">
+    <tr><td align="center">
+      <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;padding:40px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+        <tr><td>
+          <p style="font-size:24px;font-weight:700;color:#111827;margin:0 0 24px 0;">ExamGlow</p>
+          <p style="font-size:16px;line-height:1.6;color:#374151;">${greeting}</p>
+          ${mainContent}
+          <p style="margin:32px 0;">
+            <a href="https://examglow.com" style="display:inline-block;padding:12px 24px;background:#6366f1;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;">Open ExamGlow →</a>
+          </p>
+          <hr style="border:none;border-top:1px solid #e5e7eb;margin:32px 0;">
+          <p style="font-size:13px;color:#9ca3af;">You're receiving this because you have an ExamGlow account. To unsubscribe, reply to this email.</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+
+    return { subjectLine, htmlBody };
+  }
+
+  let sent = 0;
+  let skipped = rows.length - eligible.length;
+
+  for (const user of eligible) {
+    try {
+      const { subjectLine, htmlBody } = buildEmail(user);
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: "ExamGlow <onboarding@resend.dev>",
+          to: [user.email],
+          subject: subjectLine,
+          html: htmlBody,
+        }),
+      });
+      if (!response.ok) {
+        const errText = await response.text();
+        console.error(`[send-digest] Failed to send to ${user.email}: ${response.status} ${errText}`);
+        skipped++;
+        continue;
+      }
+      await pool.query(
+        `UPDATE paid_users SET last_emailed_at = $1 WHERE account_key = $2`,
+        [now, user.account_key]
+      );
+      sent++;
+    } catch (err) {
+      console.error(`[send-digest] Error sending to ${user.email}:`, err);
+      skipped++;
+    }
+  }
+
+  res.json({ sent, skipped });
 });
 
 const port = process.env.PORT || 3001;
