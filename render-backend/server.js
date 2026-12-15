@@ -282,7 +282,8 @@ app.delete("/account", authMiddleware, async (req, res) => {
 
 // Runs automatically every 24 hours on server start. No cron job needed.
 // Gates sends to once per 4 days per user based on last_emailed_at.
-async function runDigest() {
+// Pass forceAll=true to bypass the gate (for testing).
+async function runDigest({ forceAll = false } = {}) {
   await ensureTable();
 
   const { rows } = await pool.query(
@@ -291,62 +292,138 @@ async function runDigest() {
 
   const fourDaysMs = 4 * 24 * 60 * 60 * 1000;
   const now = Date.now();
-  const eligible = rows.filter(
-    (u) => u.last_emailed_at === null || Number(u.last_emailed_at) < now - fourDaysMs
-  );
+  const eligible = forceAll
+    ? rows
+    : rows.filter((u) => u.last_emailed_at === null || Number(u.last_emailed_at) < now - fourDaysMs);
 
   if (!process.env.RESEND_API_KEY) {
     console.warn("[digest] RESEND_API_KEY is not set — skipping all sends.");
-    return;
+    return { sent: 0, skipped: rows.length };
   }
 
+  const LOGO_URL = "https://examglow.com/logo-mark.png";
+
   const nudges = [
+    // 1 — you left off
     {
-      subject: (name) => name ? `Ready to pick back up, ${name}?` : "Ready to pick back up?",
+      subject: (n) => n ? `Ready to pick back up, ${n}?` : "Ready to pick back up?",
+      tag: "Study Reminder",
       headline: "You left off here.",
       body: (user) => {
-        const updatedAt = user.updated_at ? Number(user.updated_at) : null;
-        const daysAgo = updatedAt ? Math.round((now - updatedAt) / (24 * 60 * 60 * 1000)) : null;
+        const daysAgo = user.updated_at ? Math.round((now - Number(user.updated_at)) / 86400000) : null;
         let userData = null;
         try { userData = user.user_data ? JSON.parse(user.user_data) : null; } catch {}
         const topic = userData?.topic || userData?.subject || userData?.currentTopic || null;
-        const when = daysAgo !== null && daysAgo >= 0
-          ? daysAgo === 0 ? "You were studying earlier today."
+        const when = daysAgo === null ? "It's been a while since you last studied."
+          : daysAgo === 0 ? "You were studying earlier today."
           : daysAgo === 1 ? "You were studying yesterday."
-          : `You were last here ${daysAgo} days ago.`
-          : "It's been a while since you last studied.";
+          : `You were last here ${daysAgo} days ago.`;
         return topic
           ? `${when} You left off on <strong style="color:#a78bfa;">${topic}</strong>. Pick up where you left off and keep the momentum going.`
           : `${when} Your study plan is waiting — even 15 minutes today makes a difference.`;
       },
       cta: "Continue studying →",
     },
+    // 2 — streak
     {
-      subject: (name) => name ? `${name}, your streak is waiting 🔥` : "Your streak is waiting 🔥",
+      subject: (n) => n ? `${n}, your streak is waiting 🔥` : "Your streak is waiting 🔥",
+      tag: "Study Reminder",
       headline: "Consistency wins.",
       body: () => `The students who score highest aren't the ones who cram — they're the ones who show up every few days. Your study plan is still here, right where you left it.`,
       cta: "Keep your streak →",
     },
+    // 3 — one small thing
     {
-      subject: (name) => name ? `One small thing, ${name} 📚` : "One small thing 📚",
+      subject: (n) => n ? `One small thing, ${n} 📚` : "One small thing 📚",
+      tag: "Quick Action",
       headline: "Just one thing.",
-      body: () => {
-        const actions = [
-          "Review 5 flashcards. It takes less than 3 minutes and your memory will thank you.",
-          "Read one page of your notes and write a single sentence summary.",
-          "Write down the 3 most important things you remember from your last session.",
-          "Set a 10-minute timer and tackle the topic you've been avoiding.",
-          "Make one new flashcard for something you learned this week.",
-        ];
-        return actions[Math.floor(Math.random() * actions.length)];
-      },
+      body: () => [
+        "Review 5 flashcards. It takes less than 3 minutes and your memory will thank you.",
+        "Read one page of your notes and write a single sentence summary.",
+        "Write down the 3 most important things you remember from your last session.",
+        "Set a 10-minute timer and tackle the topic you've been avoiding.",
+        "Make one new flashcard for something you learned this week.",
+      ][Math.floor(Math.random() * 5)],
       cta: "Open ExamGlow →",
     },
+    // 4 — don't lose it
     {
-      subject: (name) => name ? `Don't lose it, ${name}` : "Don't lose what you've built",
+      subject: (n) => n ? `Don't lose it, ${n}` : "Don't lose what you've built",
+      tag: "Study Reminder",
       headline: "You've put in the work.",
       body: () => `Memory fades fast without review — but you don't need hours. A short session today is enough to lock in everything you've already studied. Don't let it slip.`,
       cta: "Review now →",
+    },
+    // 5 — checking in
+    {
+      subject: (n) => n ? `Checking in, ${n} 👋` : "Just checking in 👋",
+      tag: "From ExamGlow",
+      headline: "How's the studying going?",
+      body: (user) => {
+        let userData = null;
+        try { userData = user.user_data ? JSON.parse(user.user_data) : null; } catch {}
+        const topic = userData?.topic || userData?.subject || null;
+        return topic
+          ? `We noticed you've been working on <strong style="color:#a78bfa;">${topic}</strong>. Just wanted to check in — your notes and flashcards are ready whenever you are.`
+          : `We just wanted to check in. Your notes, flashcards, and AI tutor are all ready whenever you are. No pressure — just here when you need us.`;
+      },
+      cta: "Open ExamGlow →",
+    },
+    // 6 — exam season
+    {
+      subject: (n) => n ? `${n}, exams don't wait ⏰` : "Exams don't wait ⏰",
+      tag: "Heads Up",
+      headline: "Time moves fast.",
+      body: () => `Every day you study now is one less day of panic later. ExamGlow has your notes, your flashcards, and your practice questions — everything you need to walk into that exam ready.`,
+      cta: "Start a session →",
+    },
+    // 7 — you've got this
+    {
+      subject: (n) => n ? `You've got this, ${n} 💪` : "You've got this 💪",
+      tag: "Motivation",
+      headline: "A quick reminder.",
+      body: () => `Studying is hard. Showing up consistently is even harder. But you're here, and that already puts you ahead of most. ExamGlow is ready when you are.`,
+      cta: "Let's go →",
+    },
+    // 8 — your notes are ready
+    {
+      subject: (n) => n ? `${n}, your notes are ready 📝` : "Your notes are ready 📝",
+      tag: "Study Reminder",
+      headline: "Everything's waiting for you.",
+      body: () => `Your notes, flashcards, and study plan are sitting there, fully organised and ready to go. All you need to do is show up for 15 minutes.`,
+      cta: "Pick up where you left off →",
+    },
+    // 9 — small sessions
+    {
+      subject: (n) => n ? `${n}, 15 minutes is enough` : "15 minutes is enough",
+      tag: "Study Tip",
+      headline: "Short sessions work.",
+      body: () => `Research shows that short, frequent study sessions beat long cramming sessions every time. You don't need a free afternoon — you just need 15 minutes and ExamGlow will handle the rest.`,
+      cta: "Start a 15-min session →",
+    },
+    // 10 — your AI tutor
+    {
+      subject: (n) => n ? `${n}, your AI tutor is waiting 🤖` : "Your AI tutor is waiting 🤖",
+      tag: "From ExamGlow",
+      headline: "Ask anything.",
+      body: () => `Stuck on a concept? Not sure how to approach a question? Your ExamGlow AI tutor knows your subject inside out. Just ask — it's available 24/7, no judgment.`,
+      cta: "Ask your tutor →",
+    },
+    // 11 — weekend nudge
+    {
+      subject: (n) => n ? `Weekend study? Even 10 mins, ${n}` : "Even 10 minutes this weekend",
+      tag: "Quick Nudge",
+      headline: "Make the most of it.",
+      body: () => `Even a quick 10-minute review over the weekend keeps everything fresh. It's the difference between walking into your exam confident and walking in hoping for the best.`,
+      cta: "Quick review →",
+    },
+    // 12 — progress check
+    {
+      subject: (n) => n ? `${n}, look how far you've come` : "Look how far you've come",
+      tag: "Progress",
+      headline: "You're further than you think.",
+      body: () => `Every session adds up — even the short ones. The fact that you signed up and started means you're already ahead. Keep building on what you've done. Your future self will thank you.`,
+      cta: "Keep going →",
     },
   ];
 
@@ -368,23 +445,24 @@ async function runDigest() {
       <table width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;">
 
         <!-- Logo -->
-        <tr><td align="center" style="padding-bottom:36px;">
-          <span style="font-size:20px;font-weight:700;letter-spacing:-0.5px;color:#ffffff;">Exam<span style="color:#a78bfa;">Glow</span></span>
+        <tr><td align="center" style="padding-bottom:32px;">
+          <img src="${LOGO_URL}" alt="ExamGlow" width="40" height="40" style="display:block;margin:0 auto 10px auto;border-radius:10px;" />
+          <span style="font-size:18px;font-weight:700;letter-spacing:-0.5px;color:#ffffff;">Exam<span style="color:#a78bfa;">Glow</span></span>
         </td></tr>
 
         <!-- Card -->
-        <tr><td style="background:#1a1a1a;border-radius:16px;padding:44px 40px;">
+        <tr><td style="background:#1a1a1a;border-radius:16px;padding:40px 36px;">
 
-          <!-- Headline -->
-          <p style="margin:0 0 6px 0;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#a78bfa;">Study Reminder</p>
+          <!-- Tag + Headline -->
+          <p style="margin:0 0 8px 0;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#a78bfa;">${nudge.tag}</p>
           <p style="margin:0 0 20px 0;font-size:26px;font-weight:700;color:#ffffff;line-height:1.25;">${nudge.headline}</p>
 
           <!-- Divider -->
-          <div style="border-top:1px solid #2a2a2a;margin-bottom:24px;"></div>
+          <div style="border-top:1px solid #262626;margin-bottom:24px;"></div>
 
-          <!-- Greeting + body -->
-          <p style="margin:0 0 12px 0;font-size:15px;color:#d4d4d8;line-height:1.7;">${greeting}</p>
-          <p style="margin:0 0 32px 0;font-size:15px;color:#d4d4d8;line-height:1.7;">${bodyText}</p>
+          <!-- Body -->
+          <p style="margin:0 0 8px 0;font-size:15px;color:#a1a1aa;line-height:1.7;">${greeting}</p>
+          <p style="margin:0 0 32px 0;font-size:15px;color:#d4d4d8;line-height:1.8;">${bodyText}</p>
 
           <!-- CTA -->
           <table cellpadding="0" cellspacing="0" width="100%">
@@ -398,8 +476,8 @@ async function runDigest() {
         </td></tr>
 
         <!-- Footer -->
-        <tr><td align="center" style="padding-top:28px;">
-          <p style="margin:0;font-size:12px;color:#52525b;line-height:1.6;">
+        <tr><td align="center" style="padding-top:24px;">
+          <p style="margin:0;font-size:12px;color:#3f3f46;line-height:1.6;">
             You're receiving this because you have an ExamGlow account.<br>
             To unsubscribe, reply to this email.
           </p>
@@ -451,7 +529,17 @@ async function runDigest() {
   }
 
   console.log(`[digest] Done — sent: ${sent}, skipped: ${skipped}`);
+  return { sent, skipped };
 }
+
+// One-shot blast to ALL users regardless of last_emailed_at — for testing
+app.post("/send-blast", authMiddleware, async (_req, res) => {
+  const result = await runDigest({ forceAll: true }).catch((err) => {
+    console.error("[blast] Error:", err);
+    return { sent: 0, skipped: 0, error: String(err) };
+  });
+  res.json(result);
+});
 
 const port = process.env.PORT || 3001;
 app.listen(port, () => {
