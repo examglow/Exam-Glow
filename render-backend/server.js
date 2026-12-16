@@ -74,7 +74,9 @@
 </td></tr>
 </table>
 </body>
-</html>`  const htmlBody = `<!DOCTYPE html>
+</html>`;
+
+    const htmlBody = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -150,7 +152,9 @@
 </td></tr>
 </table>
 </body>
-</html>`; const htmlBody = `<!DOCTYPE html>
+</html>`;
+
+    const htmlBody = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -226,7 +230,9 @@
 </td></tr>
 </table>
 </body>
-</html>`    const htmlBody = `<!DOCTYPE html>
+</html>`;
+
+    const htmlBody = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -293,7 +299,9 @@
 </td></tr>
 </table>
 </body>
-</html>`; const htmlBody = `<!DOCTYPE html>
+</html>`;
+
+    const htmlBody = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -369,7 +377,9 @@
 </td></tr>
 </table>
 </body>
-</html>`  const htmlBody = `<!DOCTYPE html>
+</html>`;
+
+    const htmlBody = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -445,7 +455,9 @@
 </td></tr>
 </table>
 </body>
-</html>`; const htmlBody = `<!DOCTYPE html>
+</html>`;
+
+    const htmlBody = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
