@@ -20,103 +20,87 @@ async function sendWelcomeEmail(email, name) {
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Welcome to ExamGlow</title>
 </head>
-<body style="margin:0;padding:0;background:#1c1c1e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#1c1c1e;padding:48px 20px;">
+<body style="margin:0;padding:0;background:#f4f4f4;font-family:Georgia,'Times New Roman',serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:32px 16px;">
     <tr><td align="center">
-      <table width="540" cellpadding="0" cellspacing="0" style="max-width:540px;width:100%;">
+      <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;">
 
-        <!-- Logo header -->
-        <tr><td align="center" style="padding-bottom:28px;">
-          <table cellpadding="0" cellspacing="0"><tr>
-            <td style="vertical-align:middle;padding-right:10px;">
-              <img src="${LOGO_URL}" alt="ExamGlow" width="32" height="32" style="display:block;border-radius:8px;" />
-            </td>
-            <td style="vertical-align:middle;">
-              <span style="font-size:17px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;">Exam<span style="color:#ec4899;">Glow</span></span>
-            </td>
-          </tr></table>
+        <!-- Header: logo only -->
+        <tr><td style="padding:28px 36px 24px 36px;border-bottom:1px solid #e8e8e8;">
+          <img src="${LOGO_URL}" alt="ExamGlow" width="40" height="40" style="display:block;border-radius:10px;" />
         </td></tr>
 
-        <!-- Card -->
-        <tr><td style="background:#2c2c2e;border-radius:14px;overflow:hidden;">
+        <!-- Hero image band -->
+        <tr><td style="background:#0f0f0f;padding:36px 36px 32px 36px;">
+          <p style="margin:0 0 6px 0;font-size:13px;color:#9ca3af;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">ExamGlow</p>
+          <p style="margin:0;font-size:28px;font-weight:800;line-height:1.2;color:#ffffff;font-family:Georgia,'Times New Roman',serif;">${firstName ? `Welcome, ${firstName}.` : "Welcome."}<br>Your study plan is ready.</p>
+        </td></tr>
 
-          <!-- Pink accent bar -->
-          <table width="100%" cellpadding="0" cellspacing="0"><tr>
-            <td style="height:3px;background:#ec4899;font-size:0;line-height:0;">&nbsp;</td>
-          </tr></table>
+        <!-- Body -->
+        <tr><td style="padding:36px 36px 0 36px;">
+          <p style="margin:0 0 6px 0;font-size:13px;color:#6b7280;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Hi ${firstName || "there"},</p>
+          <p style="margin:0 0 20px 0;font-size:26px;font-weight:800;line-height:1.2;color:#111827;font-family:Georgia,'Times New Roman',serif;">Your ExamGlow account is live.</p>
+          <p style="margin:0 0 20px 0;font-size:16px;line-height:1.75;color:#374151;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">ExamGlow turns your notes and syllabus into a personalised study plan — flashcards, practice questions, and an AI tutor that knows your subject inside out.</p>
 
-          <!-- Card content -->
-          <table width="100%" cellpadding="0" cellspacing="0"><tr>
-            <td style="padding:36px 40px 40px 40px;">
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
+            <tr><td style="border-top:1px solid #e5e7eb;font-size:0;line-height:0;">&nbsp;</td></tr>
+          </table>
 
-              <!-- Tag + Headline -->
-              <p style="margin:0 0 16px 0;font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:#ec4899;">Welcome to ExamGlow</p>
-              <p style="margin:0 0 24px 0;font-size:24px;font-weight:700;color:#f5f5f7;line-height:1.3;">
-                ${firstName ? `Good to have you, ${firstName}.` : "Good to have you."}
-              </p>
+          <p style="margin:0 0 16px 0;font-size:16px;line-height:1.75;color:#374151;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Here's how to get started:</p>
 
-              <!-- Divider -->
-              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
-                <tr><td style="border-top:1px solid #3a3a3c;font-size:0;line-height:0;">&nbsp;</td></tr>
-              </table>
-
-              <!-- Greeting + body -->
-              <p style="margin:0 0 8px 0;font-size:15px;font-weight:500;color:#aeaeb2;">${firstName ? `Hi ${firstName},` : "Hi there,"}</p>
-              <p style="margin:0 0 28px 0;font-size:15px;color:#d1d1d6;line-height:1.75;">Your ExamGlow account is ready. We turn your notes and syllabus into a personalised study plan — flashcards, practice questions, and an AI tutor that knows your subject inside out.</p>
-
-              <!-- Steps -->
-              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:32px;">
-                <tr><td style="padding:12px 0;border-bottom:1px solid #3a3a3c;">
-                  <table cellpadding="0" cellspacing="0"><tr>
-                    <td style="width:32px;font-size:12px;font-weight:700;color:#ec4899;vertical-align:top;">01</td>
-                    <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Upload your syllabus or class notes</td>
-                  </tr></table>
-                </td></tr>
-                <tr><td style="padding:12px 0;border-bottom:1px solid #3a3a3c;">
-                  <table cellpadding="0" cellspacing="0"><tr>
-                    <td style="width:32px;font-size:12px;font-weight:700;color:#ec4899;vertical-align:top;">02</td>
-                    <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Get your personalised study plan</td>
-                  </tr></table>
-                </td></tr>
-                <tr><td style="padding:12px 0;border-bottom:1px solid #3a3a3c;">
-                  <table cellpadding="0" cellspacing="0"><tr>
-                    <td style="width:32px;font-size:12px;font-weight:700;color:#ec4899;vertical-align:top;">03</td>
-                    <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Practice with flashcards and quizzes</td>
-                  </tr></table>
-                </td></tr>
-                <tr><td style="padding:12px 0;">
-                  <table cellpadding="0" cellspacing="0"><tr>
-                    <td style="width:32px;font-size:12px;font-weight:700;color:#ec4899;vertical-align:top;">04</td>
-                    <td style="font-size:14px;color:#d1d1d6;line-height:1.5;">Ask your AI tutor anything, any time</td>
-                  </tr></table>
-                </td></tr>
-              </table>
-
-              <!-- CTA -->
-              <table cellpadding="0" cellspacing="0">
-                <tr><td style="border-radius:9px;background:#ec4899;">
-                  <a href="https://examglow.com" style="display:inline-block;padding:13px 28px;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.1px;">
-                    Start Studying &rarr;
-                  </a>
-                </td></tr>
-              </table>
-
-              <p style="margin:28px 0 0 0;font-size:14px;color:#636366;line-height:1.6;">Questions? Just reply to this email — we read every one.</p>
-
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+            <tr><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;">
+              <table cellpadding="0" cellspacing="0"><tr>
+                <td style="width:28px;font-size:13px;font-weight:700;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;vertical-align:top;">01</td>
+                <td style="font-size:15px;color:#374151;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Upload your syllabus or class notes</td>
+              </tr></table>
+            </td></tr>
+            <tr><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;">
+              <table cellpadding="0" cellspacing="0"><tr>
+                <td style="width:28px;font-size:13px;font-weight:700;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;vertical-align:top;">02</td>
+                <td style="font-size:15px;color:#374151;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Get your personalised study plan</td>
+              </tr></table>
+            </td></tr>
+            <tr><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;">
+              <table cellpadding="0" cellspacing="0"><tr>
+                <td style="width:28px;font-size:13px;font-weight:700;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;vertical-align:top;">03</td>
+                <td style="font-size:15px;color:#374151;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Practice with flashcards and quizzes</td>
+              </tr></table>
+            </td></tr>
+            <tr><td style="padding:10px 0;">
+              <table cellpadding="0" cellspacing="0"><tr>
+                <td style="width:28px;font-size:13px;font-weight:700;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;vertical-align:top;">04</td>
+                <td style="font-size:15px;color:#374151;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Ask your AI tutor anything, any time</td>
+              </tr></table>
             </td></tr>
           </table>
+
+          <p style="margin:0 0 28px 0;">
+            <a href="https://examglow.com" style="display:inline-block;padding:14px 28px;background:#111827;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Start studying &rarr;</a>
+          </p>
+
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+            <tr><td style="border-top:1px solid #e5e7eb;font-size:0;line-height:0;">&nbsp;</td></tr>
+          </table>
+
+          <!-- Feature card -->
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:36px;background:#fafafa;border:1px solid #e5e7eb;">
+            <tr><td style="padding:24px;">
+              <img src="${LOGO_URL}" alt="ExamGlow" width="40" height="40" style="display:block;border-radius:10px;margin-bottom:14px;" />
+              <p style="margin:0 0 6px 0;font-size:18px;font-weight:800;color:#111827;font-family:Georgia,'Times New Roman',serif;">ExamGlow Pro</p>
+              <p style="margin:0 0 14px 0;font-size:14px;color:#6b7280;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Unlimited chapters, unlimited AI messages, full study plan.</p>
+              <p style="margin:0;font-size:13px;color:#9ca3af;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Free: 5 chapters &bull; 3 AI messages &nbsp;&nbsp; Pro: Unlimited everything</p>
+            </td></tr>
+          </table>
+
         </td></tr>
 
         <!-- Footer -->
-        <tr><td style="padding:24px 8px 0 8px;">
-          <table width="100%" cellpadding="0" cellspacing="0"><tr>
-            <td style="border-top:1px solid #2c2c2e;padding-top:20px;">
-              <p style="margin:0;font-size:12px;color:#636366;line-height:1.7;text-align:center;">
-                You're receiving this because you just created an ExamGlow account.<br>
-                To stop receiving emails, reply with "unsubscribe".
-              </p>
-            </td></tr>
-          </table>
+        <tr><td style="padding:20px 36px 28px 36px;border-top:1px solid #e5e7eb;">
+          <p style="margin:0;font-size:12px;color:#9ca3af;line-height:1.7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+            You're receiving this because you just created an ExamGlow account. Questions? Reply to this email.<br>
+            To unsubscribe, reply with "unsubscribe".
+          </p>
         </td></tr>
 
       </table>
@@ -135,7 +119,7 @@ async function sendWelcomeEmail(email, name) {
       body: JSON.stringify({
         from: "ExamGlow <welcome@examglow.com>",
         to: [email],
-        subject: firstName ? `Welcome to ExamGlow, ${firstName} 👋` : "Welcome to ExamGlow 👋",
+        subject: firstName ? `Welcome to ExamGlow, ${firstName}` : "Welcome to ExamGlow",
         html: htmlBody,
       }),
     });
@@ -147,6 +131,118 @@ async function sendWelcomeEmail(email, name) {
     }
   } catch (err) {
     console.error(`[welcome] Error sending to ${email}:`, err);
+  }
+}
+
+async function sendUpgradeEmail(email, name, plan) {
+  if (!process.env.RESEND_API_KEY) return;
+  const firstName = name ? String(name).trim().split(" ")[0] : null;
+  const LOGO_URL = "https://examglow.com/logo-mark.png";
+  const planLabel = plan === "weekly" ? "Weekly" : plan === "monthly" ? "Monthly" : plan === "termly" ? "Term Pass" : plan === "yearly" ? "Complete" : plan === "exam-pass" ? "Exam Pass" : "Pro";
+  const htmlBody = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>You're now on ExamGlow ${planLabel}</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f4f4;font-family:Georgia,'Times New Roman',serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:32px 16px;">
+    <tr><td align="center">
+      <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;">
+
+        <!-- Header: logo only -->
+        <tr><td style="padding:28px 36px 24px 36px;border-bottom:1px solid #e8e8e8;">
+          <img src="${LOGO_URL}" alt="ExamGlow" width="40" height="40" style="display:block;border-radius:10px;" />
+        </td></tr>
+
+        <!-- Hero band -->
+        <tr><td style="background:#0f0f0f;padding:36px 36px 32px 36px;">
+          <p style="margin:0 0 6px 0;font-size:13px;color:#9ca3af;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">ExamGlow ${planLabel}</p>
+          <p style="margin:0;font-size:28px;font-weight:800;line-height:1.2;color:#ffffff;font-family:Georgia,'Times New Roman',serif;">You're in.<br>Full access unlocked.</p>
+        </td></tr>
+
+        <!-- Body -->
+        <tr><td style="padding:36px 36px 0 36px;">
+          <p style="margin:0 0 6px 0;font-size:13px;color:#6b7280;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Hi ${firstName || "there"},</p>
+          <p style="margin:0 0 20px 0;font-size:26px;font-weight:800;line-height:1.2;color:#111827;font-family:Georgia,'Times New Roman',serif;">Your ${planLabel} plan is now active.</p>
+          <p style="margin:0 0 20px 0;font-size:16px;line-height:1.75;color:#374151;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Thank you for upgrading. You now have full access to everything ExamGlow has to offer — no limits, no paywalls.</p>
+
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
+            <tr><td style="border-top:1px solid #e5e7eb;font-size:0;line-height:0;">&nbsp;</td></tr>
+          </table>
+
+          <p style="margin:0 0 6px 0;font-size:16px;font-weight:700;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">What's now unlocked:</p>
+
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+            <tr><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;">
+              <p style="margin:0;font-size:15px;color:#374151;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;"><strong>Unlimited chapters</strong> — access every topic across all subjects</p>
+            </td></tr>
+            <tr><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;">
+              <p style="margin:0;font-size:15px;color:#374151;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;"><strong>Unlimited AI messages</strong> — ask your tutor as much as you need</p>
+            </td></tr>
+            <tr><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;">
+              <p style="margin:0;font-size:15px;color:#374151;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;"><strong>Full study plan</strong> — personalised to your syllabus and exam date</p>
+            </td></tr>
+            <tr><td style="padding:10px 0;">
+              <p style="margin:0;font-size:15px;color:#374151;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;"><strong>All flashcards and quizzes</strong> — across every chapter</p>
+            </td></tr>
+          </table>
+
+          <p style="margin:0 0 28px 0;">
+            <a href="https://examglow.com" style="display:inline-block;padding:14px 28px;background:#111827;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Open ExamGlow &rarr;</a>
+          </p>
+
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+            <tr><td style="border-top:1px solid #e5e7eb;font-size:0;line-height:0;">&nbsp;</td></tr>
+          </table>
+
+          <!-- Plan card -->
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:36px;background:#fafafa;border:1px solid #e5e7eb;">
+            <tr><td style="padding:24px;">
+              <img src="${LOGO_URL}" alt="ExamGlow" width="40" height="40" style="display:block;border-radius:10px;margin-bottom:14px;" />
+              <p style="margin:0 0 6px 0;font-size:18px;font-weight:800;color:#111827;font-family:Georgia,'Times New Roman',serif;">ExamGlow ${planLabel}</p>
+              <p style="margin:0 0 14px 0;font-size:14px;color:#6b7280;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Active subscription &bull; Full access enabled</p>
+              <p style="margin:0;font-size:13px;color:#9ca3af;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Questions about your plan? Reply to this email.</p>
+            </td></tr>
+          </table>
+
+        </td></tr>
+
+        <!-- Footer -->
+        <tr><td style="padding:20px 36px 28px 36px;border-top:1px solid #e5e7eb;">
+          <p style="margin:0;font-size:12px;color:#9ca3af;line-height:1.7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+            You're receiving this because you upgraded your ExamGlow account.<br>
+            To unsubscribe from non-billing emails, reply with "unsubscribe".
+          </p>
+        </td></tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "ExamGlow <upgrade@examglow.com>",
+        to: [email],
+        subject: `You're now on ExamGlow ${planLabel} 🎉`,
+        html: htmlBody,
+      }),
+    });
+    if (!res.ok) {
+      const err = await res.text();
+      console.error(`[upgrade] Failed to send to ${email}: ${res.status} ${err}`);
+    } else {
+      console.log(`[upgrade] Sent to ${email}`);
+    }
+  } catch (err) {
+    console.error(`[upgrade] Error sending to ${email}:`, err);
   }
 }
 
@@ -288,6 +384,16 @@ app.post("/account", authMiddleware, async (req, res) => {
   );
   if (isNewUser && email) {
     sendWelcomeEmail(email, b.name || null).catch(() => {});
+  } else if (!isNewUser && email && b.plan && b.plan !== "free") {
+    // Check if they just upgraded from free
+    const { rows: prevRows } = await pool.query(
+      "SELECT plan FROM paid_users WHERE account_key = $1 LIMIT 1",
+      [accountKey]
+    );
+    const prevPlan = prevRows[0]?.plan || "free";
+    if (prevPlan === "free") {
+      sendUpgradeEmail(email, b.name || null, b.plan).catch(() => {});
+    }
   }
   res.json({ success: true });
 });
@@ -478,85 +584,48 @@ async function runDigest({ forceAll = false } = {}) {
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>${subjectLine}</title>
 </head>
-<body style="margin:0;padding:0;background:#1c1c1e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#1c1c1e;padding:48px 20px;">
+<body style="margin:0;padding:0;background:#f4f4f4;font-family:Georgia,'Times New Roman',serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:32px 16px;">
     <tr><td align="center">
-      <table width="540" cellpadding="0" cellspacing="0" style="max-width:540px;width:100%;">
-
-        <!-- Logo header -->
-        <tr><td align="center" style="padding-bottom:28px;">
-          <table cellpadding="0" cellspacing="0">
-            <tr>
-              <td style="vertical-align:middle;padding-right:10px;">
-                <img src="${LOGO_URL}" alt="ExamGlow" width="32" height="32" style="display:block;border-radius:8px;" />
-              </td>
-              <td style="vertical-align:middle;">
-                <span style="font-size:17px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;">Exam<span style="color:#60a5fa;">Glow</span></span>
-              </td>
-            </tr>
-          </table>
+      <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;">
+        <tr><td style="padding:28px 36px 24px 36px;border-bottom:1px solid #e8e8e8;">
+          <img src="${LOGO_URL}" alt="ExamGlow" width="40" height="40" style="display:block;border-radius:10px;" />
         </td></tr>
-
-        <!-- Main card -->
-        <tr><td style="background:#2c2c2e;border-radius:14px;overflow:hidden;">
-
-          <!-- Top accent bar -->
-          <div style="height:3px;background:linear-gradient(90deg,#3b82f6,#60a5fa);"></div>
-
-          <table width="100%" cellpadding="0" cellspacing="0">
-            <tr><td style="padding:36px 40px 40px 40px;">
-
-              <!-- Tag -->
-              <p style="margin:0 0 16px 0;font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:#60a5fa;">${nudge.tag}</p>
-
-              <!-- Headline -->
-              <p style="margin:0 0 24px 0;font-size:24px;font-weight:700;color:#f5f5f7;line-height:1.3;">${headlineText}</p>
-
-              <!-- Divider -->
-              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
-                <tr><td style="border-top:1px solid #3a3a3c;font-size:0;line-height:0;">&nbsp;</td></tr>
-              </table>
-
-              <!-- Greeting -->
-              <p style="margin:0 0 14px 0;font-size:15px;font-weight:500;color:#aeaeb2;">${greeting}</p>
-
-              <!-- Body -->
-              <p style="margin:0 0 32px 0;font-size:15px;color:#d1d1d6;line-height:1.75;">${bodyText}</p>
-
-              <!-- CTA button -->
-              <table cellpadding="0" cellspacing="0">
-                <tr><td style="border-radius:9px;background:#3b82f6;">
-                  <a href="https://examglow.com" style="display:inline-block;padding:13px 28px;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.1px;">
-                    ${nudge.cta} &rarr;
-                  </a>
-                </td></tr>
-              </table>
-
+        <tr><td style="background:#0f0f0f;padding:36px 36px 32px 36px;">
+          <p style="margin:0 0 6px 0;font-size:13px;color:#9ca3af;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">${nudge.tag}</p>
+          <p style="margin:0;font-size:28px;font-weight:800;line-height:1.2;color:#ffffff;font-family:Georgia,'Times New Roman',serif;">${headlineText}</p>
+        </td></tr>
+        <tr><td style="padding:36px 36px 0 36px;">
+          <p style="margin:0 0 6px 0;font-size:13px;color:#6b7280;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">${greeting}</p>
+          <p style="margin:0 0 20px 0;font-size:16px;line-height:1.75;color:#374151;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">${bodyText}</p>
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+            <tr><td style="border-top:1px solid #e5e7eb;font-size:0;line-height:0;">&nbsp;</td></tr>
+          </table>
+          <p style="margin:0 0 28px 0;">
+            <a href="https://examglow.com" style="display:inline-block;padding:14px 28px;background:#111827;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">${nudge.cta} &rarr;</a>
+          </p>
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+            <tr><td style="border-top:1px solid #e5e7eb;font-size:0;line-height:0;">&nbsp;</td></tr>
+          </table>
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:36px;background:#fafafa;border:1px solid #e5e7eb;">
+            <tr><td style="padding:24px;">
+              <img src="${LOGO_URL}" alt="ExamGlow" width="40" height="40" style="display:block;border-radius:10px;margin-bottom:14px;" />
+              <p style="margin:0 0 6px 0;font-size:18px;font-weight:800;color:#111827;font-family:Georgia,'Times New Roman',serif;">ExamGlow</p>
+              <p style="margin:0 0 14px 0;font-size:14px;color:#6b7280;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Your notes, flashcards, quizzes and AI tutor � all in one place.</p>
+              <p style="margin:0;font-size:13px;color:#9ca3af;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Free: 5 chapters &bull; 3 AI messages &nbsp;&nbsp;&bull;&nbsp;&nbsp; Pro: Unlimited everything</p>
             </td></tr>
           </table>
-
         </td></tr>
-
-        <!-- Footer -->
-        <tr><td style="padding:24px 8px 0 8px;">
-          <table width="100%" cellpadding="0" cellspacing="0">
-            <tr>
-              <td style="border-top:1px solid #2c2c2e;padding-top:20px;">
-                <p style="margin:0;font-size:12px;color:#636366;line-height:1.7;text-align:center;">
-                  You're receiving this because you have an ExamGlow account.<br>
-                  To stop receiving these emails, reply with "unsubscribe".
-                </p>
-              </td>
-            </tr>
-          </table>
+        <tr><td style="padding:20px 36px 28px 36px;border-top:1px solid #e5e7eb;">
+          <p style="margin:0;font-size:12px;color:#9ca3af;line-height:1.7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+            You're receiving this because you have an ExamGlow account. To unsubscribe, reply with "unsubscribe".
+          </p>
         </td></tr>
-
       </table>
     </td></tr>
   </table>
 </body>
 </html>`;
-
     return { subjectLine, htmlBody };
   }
 
