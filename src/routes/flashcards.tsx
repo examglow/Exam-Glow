@@ -17,6 +17,7 @@ import {
 
 import { DashboardLayout, PageHeading } from "@/components/dashboard-page";
 import { callGemini } from "@/lib/ai-router";
+import { checkAndTrackAiFeature } from "@/lib/guest-gate";
 
 export const Route = createFileRoute("/flashcards")({
   head: () => ({
@@ -96,6 +97,8 @@ function FlashcardDeckView() {
   const [error, setError] = useState<string | null>(null);
 
   async function handleGenerateCards(targetTopic?: string) {
+    const allowed = await checkAndTrackAiFeature("flashcard");
+    if (!allowed) return;
     const chosen = (targetTopic ?? topic).trim() || "Cell Biology & Genetics";
     setIsGenerating(true);
     setError(null);
@@ -275,6 +278,8 @@ function AssignmentSolverView() {
 
   async function handleSolve() {
     if (!problemText.trim() || loading) return;
+    const allowed = await checkAndTrackAiFeature("assignment");
+    if (!allowed) return;
     setLoading(true);
 
     const prompt = `Solve this academic assignment problem thoroughly.

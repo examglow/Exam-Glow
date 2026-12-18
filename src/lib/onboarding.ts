@@ -69,8 +69,14 @@ export function saveProfile(patch: OnboardingProfile) {
   }
 }
 
+const UNLIMITED_EMAILS = new Set(["zenithzone18@gmail.com"]);
+
 export function isPaidUser(profile?: OnboardingProfile): boolean {
-  return getActiveSubscription(profile) !== null;
+  const p = profile ?? readProfile();
+  if (p.email && UNLIMITED_EMAILS.has(p.email.trim().toLowerCase())) {
+    return true;
+  }
+  return getActiveSubscription(p) !== null;
 }
 
 export type ActiveSubscriptionInfo = {
