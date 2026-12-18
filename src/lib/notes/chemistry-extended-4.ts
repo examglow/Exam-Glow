@@ -15,6 +15,7 @@ export const CHEMISTRY_EXTENDED_PART4: Chapter[] = [
     subheadings: [
       {
         title: "Air Pollutants and Catalytic Converters",
+        figure: "![Air Pollutants & Catalytic Converters](/notes/chemistry/chem-ext-22-catalytic-converter.jpg)",
         body:
           "**Sources and Harmful Effects of Major Atmospheric Pollutants:**\n" +
           "- **Carbon monoxide ($\\text{CO}$):** Incomplete combustion of carbon-containing fuels. Toxic gas that binds irreversibly to haemoglobin in red blood cells, reducing oxygen transport in the blood.\n" +
@@ -113,6 +114,7 @@ export const CHEMISTRY_EXTENDED_PART4: Chapter[] = [
       },
       {
         title: "Structural Isomerism",
+        figure: "![Structural Isomerism (Butane vs 2-Methylpropane & Butenes)](/notes/chemistry/chem-ext-23-structural-isomerism.jpg)",
         body:
           "**Definition:**\n" +
           "**Structural isomers** are compounds with the **same molecular formula** but **different structural formulae**.\n\n" +
@@ -223,6 +225,7 @@ export const CHEMISTRY_EXTENDED_PART4: Chapter[] = [
       },
       {
         title: "Addition Reactions of Alkenes",
+        figure: "![Addition Reactions of Alkenes (Ethene)](/notes/chemistry/chem-ext-24-alkenes-addition-reactions.jpg)",
         body:
           "In an **addition reaction**, the $\\text{C}=\\text{C}$ double bond breaks open into a single $\\text{C}-\\text{C}$ bond, and two new atoms or groups add onto the adjacent carbon atoms, forming a single saturated product.\n\n" +
           "**1. Addition of Halogens (Bromination / Test for Unsaturation):**\n" +
@@ -501,6 +504,7 @@ export const CHEMISTRY_EXTENDED_PART4: Chapter[] = [
     subheadings: [
       {
         title: "Paper Chromatography and Rf Values",
+        figure: "![Paper Chromatography & Rf Values](/notes/chemistry/chem-ext-26-paper-chromatography-rf.jpg)",
         body:
           "**Principles of Paper Chromatography:**\n" +
           "- Separates mixtures of soluble substances based on their differing affinities between a **stationary phase** (chromatography paper) and a **mobile phase** (solvent).\n" +

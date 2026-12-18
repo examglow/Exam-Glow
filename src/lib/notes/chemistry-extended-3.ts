@@ -84,6 +84,7 @@ export const CHEMISTRY_EXTENDED_PART3: Chapter[] = [
     subheadings: [
       {
         title: "Classification of Oxides: Basic, Acidic, Amphoteric & Neutral",
+        figure: "![Classification of Oxides](/notes/chemistry/chem-ext-21-classification-of-oxides.jpg)",
         body:
           "**1. Basic Oxides:**\n" +
           "- Oxides of **metals** (e.g. $\\text{CuO}, \\text{CaO}, \\text{MgO}, \\text{Na}_2\\text{O}$).\n" +
