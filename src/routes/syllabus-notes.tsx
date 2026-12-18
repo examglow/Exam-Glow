@@ -1639,7 +1639,7 @@ export function SyllabusNotesPage() {
     if (!activeChapter || !selectedSubject) return;
     const noteKey = `${selectedSubject.id}:${activeChapter.number}`;
     let cancelled = false;
-    const topicKeys = ch.subheadings.map((s) => `${noteKey}::${s.title}`);
+    const topicKeys = activeChapter.subheadings.map((s) => `${noteKey}::${s.title}`);
     checkAndTrackNoteView(noteKey, topicKeys).then((allowed) => {
       if (!cancelled && !allowed) {
         // Show the paywall modal instead of silently redirecting
