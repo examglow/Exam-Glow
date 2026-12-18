@@ -17,6 +17,14 @@ import { FloatingChat } from "@/components/floating-chat";
 import { ContentProtectionGuard } from "@/components/content-protection";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+// Wake the Render backend on app load so it's ready before any real request.
+// Render's free tier spins down after 15 min of inactivity; cold starts take
+// up to 60 s, which is longer than any of our fetch timeouts.
+function wakeRenderBackend() {
+  const url = "https://exam-glow.onrender.com/health";
+  fetch(url, { signal: AbortSignal.timeout(60000) }).catch(() => {});
+}
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -147,6 +155,10 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const isLoading = useRouterState({ select: (s) => s.isLoading });
+
+  useEffect(() => {
+    wakeRenderBackend();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

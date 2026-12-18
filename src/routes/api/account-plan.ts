@@ -321,7 +321,7 @@ async function readAccountRecord(
       if (sub) qs.set("sub", sub);
       const rRes = await fetch(`${renderUrl}/account?${qs.toString()}`, {
         headers: renderKey ? { "x-api-key": renderKey } : {},
-        signal: AbortSignal.timeout(6000),
+        signal: AbortSignal.timeout(30000),
       });
       if (rRes.ok) {
         const rData = (await rRes.json()) as { found?: boolean; account?: AccountRecord };
@@ -469,7 +469,7 @@ async function writeAccountRecord(record: AccountRecord): Promise<void> {
           ...(renderKey ? { "x-api-key": renderKey } : {}),
         },
         body: jsonStr,
-        signal: AbortSignal.timeout(6000),
+        signal: AbortSignal.timeout(30000),
       });
     } catch (e) {
       console.warn("Render write failed:", e);
@@ -499,7 +499,7 @@ export const Route = createFileRoute("/api/account-plan")({
             try {
               const rRes = await fetch(`${renderUrl}/accounts`, {
                 headers: renderKey ? { "x-api-key": renderKey } : {},
-                signal: AbortSignal.timeout(8000),
+                signal: AbortSignal.timeout(30000),
               });
               if (rRes.ok) {
                 const rData = (await rRes.json()) as { accounts?: AccountRecord[] };
@@ -830,7 +830,7 @@ export const Route = createFileRoute("/api/account-plan")({
                   ...(renderKey ? { "x-api-key": renderKey } : {}),
                 },
                 body: JSON.stringify({ email, sub }),
-                signal: AbortSignal.timeout(6000),
+                signal: AbortSignal.timeout(30000),
               });
             } catch {}
           }

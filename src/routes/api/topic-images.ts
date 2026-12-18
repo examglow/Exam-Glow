@@ -66,7 +66,7 @@ export const Route = createFileRoute("/api/topic-images")({
             const qs = subject ? `?subject=${encodeURIComponent(subject)}` : "";
             const rRes = await fetch(`${renderUrl}/topic-images${qs}`, {
               headers: renderKey ? { "x-api-key": renderKey } : {},
-              signal: AbortSignal.timeout(8000),
+              signal: AbortSignal.timeout(30000),
             });
             if (rRes.ok) {
               const rData = (await rRes.json()) as {
@@ -155,7 +155,7 @@ export const Route = createFileRoute("/api/topic-images")({
                   ...(renderKey ? { "x-api-key": renderKey } : {}),
                 },
                 body: JSON.stringify({ imageKey }),
-                signal: AbortSignal.timeout(6000),
+                signal: AbortSignal.timeout(30000),
               });
             } catch {}
           }
@@ -198,7 +198,7 @@ export const Route = createFileRoute("/api/topic-images")({
                 ...(renderKey ? { "x-api-key": renderKey } : {}),
               },
               body: JSON.stringify({ imageKey, subjectId, chapterNumber, topicTitle, imageData }),
-              signal: AbortSignal.timeout(8000),
+              signal: AbortSignal.timeout(30000),
             });
           } catch {}
         }
