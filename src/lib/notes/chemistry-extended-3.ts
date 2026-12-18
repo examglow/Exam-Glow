@@ -15,6 +15,7 @@ export const CHEMISTRY_EXTENDED_PART3: Chapter[] = [
     subheadings: [
       {
         title: "The Brønsted-Lowry Definition & Proton Transfer",
+        figure: "![Brønsted-Lowry Proton Transfer & Strong vs Weak Acids](/notes/chemistry/chem-ext-15-acids-bases-proton-transfer.jpg)",
         body:
           "**Brønsted-Lowry Definitions:**\n" +
           "- An **acid** is a **proton ($\\text{H}^+$) donor**.\n" +
@@ -161,6 +162,7 @@ export const CHEMISTRY_EXTENDED_PART3: Chapter[] = [
     subheadings: [
       {
         title: "Group VII (The Halogens): Trends & Displacement Mechanisms",
+        figure: "![Group VII Halogens & Transition Elements](/notes/chemistry/chem-ext-17-halogens-transition-elements.jpg)",
         body:
           "**Trends Down Group VII:**\n" +
           "- **State and colour at RTP:**\n" +
@@ -237,6 +239,7 @@ export const CHEMISTRY_EXTENDED_PART3: Chapter[] = [
     subheadings: [
       {
         title: "Structure and Hardness of Pure Metals vs Alloys",
+        figure: "![Pure Metal vs Alloy Lattice Structure](/notes/chemistry/chem-ext-18-alloys-vs-pure-metals.jpg)",
         body:
           "**Structure of Pure Metals:**\n" +
           "- In a pure metal, identical atoms are arranged in neat, regularly packed crystalline layers.\n" +
@@ -308,6 +311,7 @@ export const CHEMISTRY_EXTENDED_PART3: Chapter[] = [
       },
       {
         title: "Rusting, Galvanising & Sacrificial Protection",
+        figure: "![Rusting & Sacrificial Protection](/notes/chemistry/chem-ext-19-rusting-sacrificial-protection.jpg)",
         body:
           "**Conditions Required for Rusting:**\n" +
           "- Rusting is the corrosion of iron and steel.\n" +
@@ -353,6 +357,7 @@ export const CHEMISTRY_EXTENDED_PART3: Chapter[] = [
     subheadings: [
       {
         title: "Extraction of Iron in the Blast Furnace",
+        figure: "![Extraction of Iron (Blast Furnace) & Aluminium (Hall-Héroult)](/notes/chemistry/chem-ext-20-blast-furnace-hall-heroult.jpg)",
         body:
           "**Raw Materials Fed from the Top:**\n" +
           "1. **Iron ore (Haematite, $\\text{Fe}_2\\text{O}_3$):** Source of iron.\n" +
