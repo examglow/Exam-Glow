@@ -15,6 +15,7 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
     subheadings: [
       {
         title: "Solids, Liquids and Gases",
+        figure: "![States of Matter in Everyday Life](/notes/chemistry/chem-core-01-states-of-matter.jpg)",
         body:
           "The three fundamental states of matter differ in their macroscopic properties and particle behaviour:\n\n" +
           "- **Solids:** Have a fixed shape and fixed volume. Particles are tightly packed in a regular lattice arrangement, vibrating about fixed positions. Attractive forces between particles are strong.\n" +
