@@ -151,6 +151,7 @@ export const CHEMISTRY_EXTENDED_PART4: Chapter[] = [
     subheadings: [
       {
         title: "Properties of Alkanes and Photochemical Substitution",
+        figure: "![Photochemical Substitution of Alkanes](/notes/chemistry/chem-ext-27-alkanes-substitution.jpg)",
         body:
           "**Characteristics of Alkanes:**\n" +
           "- General formula: $\\text{C}_n\\text{H}_{2n+2}$.\n" +
@@ -303,6 +304,7 @@ export const CHEMISTRY_EXTENDED_PART4: Chapter[] = [
       },
       {
         title: "Carboxylic Acids and Esterification",
+        figure: "![Esterification: Ethanol + Ethanoic Acid](/notes/chemistry/chem-ext-28-esterification.jpg)",
         body:
           "**Properties of Carboxylic Acids:**\n" +
           "- General formula: $\\text{C}_n\\text{H}_{2n+1}\\text{COOH}$.\n" +
@@ -431,6 +433,7 @@ export const CHEMISTRY_EXTENDED_PART4: Chapter[] = [
     subheadings: [
       {
         title: "Measurement Apparatus and Titration Technique",
+        figure: "![Acid-Base Titration Setup](/notes/chemistry/chem-ext-29-acid-base-titration.jpg)",
         body:
           "**Precision and Selection of Measurement Apparatus:**\n" +
           "- **Time:** Digital stopwatch (to $0.01\\text{ s}$).\n" +

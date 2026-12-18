@@ -182,6 +182,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
       },
       {
         title: "Hydrogen–Oxygen Fuel Cells",
+        figure: "![Hydrogen-Oxygen Fuel Cell](/notes/chemistry/chem-ext-10-fuel-cell.jpg)",
         body:
           "A **fuel cell** is an electrochemical cell that converts the chemical energy of a fuel directly into electrical energy by a continuous chemical reaction with oxygen.\n\n" +
           "**The Hydrogen–Oxygen Fuel Cell:**\n" +
@@ -220,6 +221,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
     subheadings: [
       {
         title: "Reaction Pathway Diagrams and Activation Energy",
+        figure: "![Exothermic vs Endothermic Reaction Pathway Diagrams](/notes/chemistry/chem-ext-11-energetics-reaction-profile.jpg)",
         body:
           "**Activation Energy ($E_a$):** The minimum energy colliding particles must possess in order to react.\n\n" +
           "**Enthalpy Change ($\\Delta H$):** The difference between the energy of the products and the energy of the reactants.\n\n" +
