@@ -70,10 +70,10 @@ export function AdminTopicImages() {
 
   const chapters: Chapter[] = useMemo(() => {
     if (hasCore && level === "core") {
-      if (subjectId === "biology") return BIOLOGY_CORE;
-      if (subjectId === "chemistry") return CHEMISTRY_CORE;
-      if (subjectId === "physics") return PHYSICS_CORE;
-      if (subjectId === "mathematics") return MATHEMATICS_CORE;
+      if (subjectId === "biology") return BIOLOGY_CORE.chapters;
+      if (subjectId === "chemistry") return CHEMISTRY_CORE.chapters;
+      if (subjectId === "physics") return PHYSICS_CORE.chapters;
+      if (subjectId === "mathematics") return MATHEMATICS_CORE.chapters;
     }
     return SYLLABUS_NOTES.find((s) => s.id === subjectId)?.chapters ?? [];
   }, [subjectId, level, hasCore]);
