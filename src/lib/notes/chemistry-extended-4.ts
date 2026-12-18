@@ -381,6 +381,7 @@ export const CHEMISTRY_EXTENDED_PART4: Chapter[] = [
       },
       {
         title: "Condensation Polymerisation: Polyamides and Polyesters",
+        figure: "![Condensation Polymerisation: Nylon & Terylene (PET)](/notes/chemistry/chem-ext-25-condensation-polymerisation.jpg)",
         body:
           "**What is Condensation Polymerisation?**\n" +
           "- Monomers join together with the **elimination of a small molecule** (typically water, $\\text{H}_2\\text{O}$, or hydrogen chloride, $\\text{HCl}$).\n" +
