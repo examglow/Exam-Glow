@@ -52,6 +52,7 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
       },
       {
         title: "Diffusion",
+        figure: "![Diffusion in Liquids and Gases](/notes/chemistry/chem-core-02-diffusion.jpg)",
         body:
           "**Diffusion** is the net movement of particles from a region of higher concentration to a region of lower concentration down a concentration gradient, resulting from the random motion of particles.\n\n" +
           "**Evidence for Diffusion:**\n" +
@@ -83,6 +84,7 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
     subheadings: [
       {
         title: "Elements, Compounds and Mixtures",
+        figure: "![Elements, Compounds and Mixtures](/notes/chemistry/chem-core-03-elements-compounds-mixtures.jpg)",
         body:
           "Chemical substances are classified into three fundamental categories:\n\n" +
           "- **Element:** A pure substance that consists of only one type of atom and cannot be broken down into simpler substances by chemical means. Examples: iron (Fe), oxygen (O₂), copper (Cu).\n" +
@@ -123,6 +125,7 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
     subheadings: [
       {
         title: "Structure of the Atom",
+        figure: "![3D Structure of an Atom](/notes/chemistry/chem-core-04-atomic-structure.jpg)",
         body:
           "An atom consists of a tiny, dense **central nucleus** containing **protons** and **neutrons**, surrounded by **electrons** orbiting in energy levels (electron shells).\n\n" +
           "| Particle | Relative Mass | Relative Charge | Location |\n" +
@@ -203,6 +206,7 @@ export const CHEMISTRY_CORE_PART1: Chapter[] = [
     subheadings: [
       {
         title: "Isotopes",
+        figure: "![Isotopes (Carbon-12 vs Carbon-14)](/notes/chemistry/chem-core-05-isotopes.jpg)",
         body:
           "**Definition:** Isotopes are atoms of the same element that have the **same number of protons** (same atomic number) but **different numbers of neutrons** (different nucleon / mass numbers).\n\n" +
           "**Examples of Isotopes:**\n" +
