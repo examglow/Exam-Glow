@@ -15,6 +15,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
     subheadings: [
       {
         title: "Constructing Ionic Equations",
+        figure: "![Constructing Ionic Equations](/notes/chemistry/chem-ext-08b-ionic-equations.jpg)",
         body:
           "**What is an Ionic Equation?**\n" +
           "An ionic equation shows only the chemical species that actually participate and change in the reaction. Ions that remain unchanged on both sides are called **spectator ions** and are omitted.\n\n" +
