@@ -691,6 +691,20 @@ function ChapterDoc({
 }) {
   const { themeMode } = useAppLayout();
   const [masteredSections, setMasteredSections] = useState<Record<number, boolean>>({});
+  const [uploadedTopicImages, setUploadedTopicImages] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/topic-images?subject=${encodeURIComponent(subjectId)}`)
+      .then((r) => (r.ok ? r.json() : { images: {} }))
+      .then((data: { images?: Record<string, string> }) => {
+        if (!cancelled && data.images) setUploadedTopicImages(data.images);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [subjectId]);
   const [revealedAnswers, setRevealedAnswers] = useState<Record<number, boolean>>({});
   const [expandedExam, setExpandedExam] = useState<Record<number, boolean>>({});
   const [showFlashcards, setShowFlashcards] = useState(false);
@@ -1197,11 +1211,28 @@ function ChapterDoc({
                 {sub.body && <ProseBlock text={sub.body} />}
 
                 {/* Figure / Diagrams (rendered clean and big without container cards) */}
-                {sub.figure ? (
-                  <div className="w-full my-8 sm:my-12">
-                    <ProseBlock text={sub.figure} />
-                  </div>
-                ) : null}
+                {(() => {
+                  const customImg =
+                    uploadedTopicImages[`${subjectId}::extended::${chapter.number}::${sub.title}`] ||
+                    uploadedTopicImages[`${subjectId}::core::${chapter.number}::${sub.title}`] ||
+                    uploadedTopicImages[`${subjectId}::default::${chapter.number}::${sub.title}`];
+                  if (customImg) {
+                    return (
+                      <div className="w-full my-8 sm:my-12">
+                        <img
+                          src={customImg}
+                          alt={sub.title}
+                          className="w-full h-auto rounded-2xl object-cover"
+                        />
+                      </div>
+                    );
+                  }
+                  return sub.figure ? (
+                    <div className="w-full my-8 sm:my-12">
+                      <ProseBlock text={sub.figure} />
+                    </div>
+                  ) : null;
+                })()}
 
                 {/* Group parts (if any) */}
                 {sub.groups && sub.groups.length > 0 && (

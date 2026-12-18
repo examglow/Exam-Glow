@@ -642,6 +642,67 @@ app.post("/send-blast", authMiddleware, async (_req, res) => {
   res.json(result);
 });
 
+async function ensureTopicImagesTable() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS topic_images (
+      image_key TEXT PRIMARY KEY,
+      subject_id TEXT NOT NULL,
+      chapter_number INTEGER NOT NULL,
+      topic_title TEXT NOT NULL,
+      image_data TEXT NOT NULL,
+      updated_at BIGINT NOT NULL
+    );
+  `);
+}
+
+app.get("/topic-images", authMiddleware, async (req, res) => {
+  await ensureTopicImagesTable();
+  const subjectId = req.query.subject ? String(req.query.subject).trim() : "";
+  const { rows } = subjectId
+    ? await pool.query("SELECT * FROM topic_images WHERE subject_id = $1 ORDER BY updated_at DESC", [subjectId])
+    : await pool.query("SELECT * FROM topic_images ORDER BY updated_at DESC");
+  res.json({
+    images: rows.map((r) => ({
+      imageKey: r.image_key,
+      subjectId: r.subject_id,
+      chapterNumber: Number(r.chapter_number),
+      topicTitle: r.topic_title,
+      imageData: r.image_data,
+      updatedAt: Number(r.updated_at) || Date.now(),
+    })),
+  });
+});
+
+app.post("/topic-images", authMiddleware, async (req, res) => {
+  await ensureTopicImagesTable();
+  const b = req.body || {};
+  const imageKey = String(b.imageKey || "").trim();
+  const subjectId = String(b.subjectId || "").trim();
+  const chapterNumber = Number(b.chapterNumber) || 0;
+  const topicTitle = String(b.topicTitle || "").trim();
+  const imageData = String(b.imageData || "").trim();
+  if (!imageKey || !subjectId || !topicTitle || !imageData) {
+    return res.status(400).json({ error: "imageKey, subjectId, topicTitle, and imageData required" });
+  }
+  await pool.query(
+    `INSERT INTO topic_images (image_key, subject_id, chapter_number, topic_title, image_data, updated_at)
+     VALUES ($1,$2,$3,$4,$5,$6)
+     ON CONFLICT (image_key) DO UPDATE SET
+       image_data = EXCLUDED.image_data,
+       updated_at = EXCLUDED.updated_at`,
+    [imageKey, subjectId, chapterNumber, topicTitle, imageData, Date.now()]
+  );
+  res.json({ success: true });
+});
+
+app.delete("/topic-images", authMiddleware, async (req, res) => {
+  await ensureTopicImagesTable();
+  const imageKey = String(req.body?.imageKey || req.query.imageKey || "").trim();
+  if (!imageKey) return res.status(400).json({ error: "imageKey required" });
+  await pool.query("DELETE FROM topic_images WHERE image_key = $1", [imageKey]);
+  res.json({ success: true });
+});
+
 const port = process.env.PORT || 3001;
 app.listen(port, () => {
   console.log(`ExamGlow Render accounts API running on :${port}`);

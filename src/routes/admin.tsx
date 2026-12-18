@@ -24,9 +24,11 @@ import {
   Minimize2,
   Copy,
   Check,
+  Image as ImageIcon,
 } from "lucide-react";
 
 import logoMark from "@/assets/logo-mark.png";
+import { AdminTopicImages } from "@/components/admin-topic-images";
 import { MessageResponse } from "@/components/ai-elements/message";
 import { cleanUnnecessaryDollars } from "@/lib/ai-router";
 import {
@@ -49,7 +51,7 @@ const ADMIN_PASSWORD = "Yumna";
 const ADMIN_AUTH_KEY = "examglow.admin_authed";
 const PLANS = Object.keys(PLAN_LABELS) as PlanLabel[];
 
-type AdminSection = "all" | "paid" | "free" | "revenue";
+type AdminSection = "all" | "paid" | "free" | "revenue" | "images";
 
 function EmailModal({ account, onClose }: { account: AdminAccount; onClose: () => void }) {
   const [subject, setSubject] = useState("");
@@ -830,6 +832,22 @@ Rules:
             <button
               type="button"
               onClick={() => {
+                setSection("images");
+                if (mobile) setMobileNavOpen(false);
+              }}
+              className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium transition cursor-pointer ${
+                section === "images"
+                  ? "bg-zinc-800/90 text-white font-semibold"
+                  : "text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-100"
+              }`}
+            >
+              <ImageIcon className="size-4 text-pink-400" />
+              <span>Topic Images</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
                 setAgentOpen(true);
                 if (mobile) setMobileNavOpen(false);
               }}
@@ -914,13 +932,17 @@ Rules:
                   ? "Paid Users"
                   : section === "free"
                     ? "Free Users"
-                    : "Plans & Revenue"}
+                    : section === "images"
+                      ? "Topic Images"
+                      : "Plans & Revenue"}
             </span>
           </div>
         </header>
 
         <div className="mx-auto max-w-[1200px] px-4 pb-20 pt-5 sm:px-6 lg:px-8">
-          {section === "revenue" ? (
+          {section === "images" ? (
+            <AdminTopicImages />
+          ) : section === "revenue" ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {PLANS.map((p) => {
                 const count = accounts.filter((a) => a.plan === p).length;
