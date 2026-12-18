@@ -400,6 +400,7 @@ export const CHEMISTRY_EXTENDED_PART2: Chapter[] = [
     subheadings: [
       {
         title: "Electron Transfer (OIL RIG) and Oxidation Numbers",
+        figure: "![Redox: Electron Transfer (OIL RIG) & Oxidation Numbers](/notes/chemistry/chem-ext-14b-redox-oil-rig.jpg)",
         body:
           "**Definitions in Terms of Electrons:**\n" +
           "- **Oxidation:** **Loss of electrons**.\n" +
